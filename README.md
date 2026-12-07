@@ -53,9 +53,3 @@ are kept). Tree B is the released `top-down` tree re-described with `describe_tr
 The LATTICE code itself (apply the patch to its commit), the released trees, BRIGHT data (queries, documents; per-query
 results are given by query index), document embeddings, model weights, Hugging Face caches, vLLM server logs and
 run.py's raw logs (which contain BRIGHT text).
-
-## How this work was done
-
-Experiments, analysis code, figures and the report drafts were produced with Claude Code (Anthropic) under the author's
-direction; the research question, the design of every round and all constraints were the author's. See Appendix D of
-`results/STUDY_REPORT.md`.
