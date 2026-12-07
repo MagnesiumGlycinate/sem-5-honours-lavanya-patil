@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summer Project Report - Lavanya Patil | Roll number: 2024112016</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 0 20px;
+    color: #222;
+    line-height: 1.5;
+    background: #ffffff;
+  }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  h2 {
+    font-size: 19px;
+    margin-top: 36px;
+    border-bottom: 1px solid #999;
+    padding-bottom: 4px;
+  }
+  h3 { font-size: 16px; margin-top: 20px; }
+  .meta { color: #555; font-size: 14px; margin-bottom: 24px; }
+  p { margin: 10px 0; }
+  ul, ol { margin: 10px 0; }
+  li { margin-bottom: 6px; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 6px 10px;
+    text-align: left;
+  }
+  th { background: #eee; }
+  td.n { text-align: right; white-space: nowrap; }
+  td:first-child { white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  code {
+    background: #f2f2f2;
+    padding: 1px 5px;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+  }
+  pre {
+    background: #f2f2f2;
+    padding: 10px;
+    overflow-x: auto;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    border: 1px solid #ccc;
+  }
+  .note {
+    background: #fffbe6;
+    border: 1px solid #e0d090;
+    padding: 10px 14px;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .fig { margin: 18px 0; }
+  .fig img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .fig img.half { width: 560px; }
+  .fig img.tall { width: 470px; }
+  .fig img.full { width: 100%; }
+  .cap { font-size: 13px; color: #555; margin-top: 6px; }
+  .small { font-size: 13px; color: #555; }
+  hr { margin: 30px 0; border: none; border-top: 1px solid #ccc; }
+  footer { font-size: 12px; color: #777; margin-top: 40px; }
+  a { color: #1a4faa; }
+</style>
+</head>
+<body>
+
+<h1>What Makes a Good Tree for LLM-Guided Search? A Study of LATTICE's Trees on BRIGHT</h1>
+<p class="meta">Summer Project Report - Lavanya Patil - December 2026 | Roll number: 2024112016<br>
+Robotics Research Center (RRC), IIIT Hyderabad</p>
+
+<p>
+Full write-up of the study in IEEE paper format (9 pages):
+<a href="LATTICE_tree_study_IEEE.pdf" target="_blank">LATTICE_tree_study_IEEE.pdf</a>
+</p>
+
+<h2>Summary</h2>
+<p>
+In this project I studied LATTICE, a retrieval method where an LLM searches a tree of documents to
+find the ones that answer a question. I changed one part of the tree at a time (the node descriptions,
+the bottom groups, how groups are placed in the upper levels, and the shape) and measured what each
+change does on three subsets of the BRIGHT benchmark. Everything ran with an open 4-billion-parameter
+model on a single 16 GB GPU.
+</p>
+<p>
+The main result is that <strong>where groups are placed in the upper levels matters the most</strong>.
+Placing the same groups at random costs 13.8 nDCG@10 points on TheoremQA-Theorems and 27.8 on Biology.
+Grouping the documents at the bottom with k-means, or having a small model write the descriptions,
+costs very little. Cheap k-means upper levels worked on TheoremQA-Theorems but lost recall on Biology,
+so they are not a safe replacement in general. Before the experiments I read the papers that lead up
+to LATTICE (RAPTOR, GraphRAG, RankGPT and BRIGHT); they are summarised in section 2.
+</p>
+
+<p class="small">
+Contents: <a href="#objective">1. Objective</a> &middot; <a href="#papers">2. Papers I read</a> &middot;
+<a href="#did">3. What I did</a> &middot; <a href="#setup">4. Setup</a> &middot;
+<a href="#results">5. Results</a> &middot; <a href="#discussion">6. Discussion</a> &middot;
+<a href="#limits">7. Limitations</a> &middot; <a href="#future">8. Future work</a> &middot;
+<a href="#ai">9. AI tool disclosure</a> &middot; <a href="#refs">10. References</a>
+</p>
+
+<h2 id="objective">1. Objective</h2>
+<p>
+Search methods like BM25 or embedding search work well when the question and the useful document share
+words or meaning. They struggle when the link between them needs reasoning. For example, a maths problem
+may need a certain theorem, but the theorem's text never uses any of the words in the problem.
+</p>
+<p>
+<a href="https://arxiv.org/abs/2510.13217" target="_blank">LATTICE</a> (Gupta et al., 2025) handles this
+differently. It first arranges all the documents into a tree, where every inner node has a short text
+description of what is below it. When a question comes in, an LLM walks down the tree, reads the
+descriptions and decides which branches to open. It is a bit like finding a book in a library by going
+from section to shelf to book.
+</p>
+<p>
+The tree is the costly part, because LATTICE uses an LLM to build it. The paper shows that the choice of
+tree changes the results a lot: on TheoremQA-Theorems their bottom-up tree scores 33.5 nDCG@10 and their
+top-down tree 46.0. But it does not say which property of the tree causes this difference. So my project
+asks two questions:
+</p>
+<ol>
+  <li>Which parts of the tree does the LLM walker actually depend on: the descriptions, how documents are
+  grouped at the bottom, how those groups are placed in the upper levels, or the overall shape?</li>
+  <li>Can a cheap tree, grouped with k-means and described by a small open model, work as well as one
+  built by an LLM?</li>
+</ol>
+
+<h2 id="papers">2. Papers I read</h2>
+<p>
+To understand where LATTICE comes from, I read the papers below. Each one adds an idea that LATTICE
+builds on.
+</p>
+
+<h3>RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval</h3>
+<p class="small">Sarthi et al., ICLR 2024 - <a href="https://arxiv.org/abs/2401.18059" target="_blank">arXiv:2401.18059</a></p>
+<p>
+Normal RAG cuts a document into small chunks and fetches the few chunks closest to the question. This
+fails when the answer is spread over a whole book, because no single chunk holds it. RAPTOR builds a tree
+of summaries from the bottom up. It splits the text into chunks of about 100 tokens, embeds them (SBERT),
+reduces the vectors with UMAP, groups similar chunks with a Gaussian mixture model, and asks an LLM
+(gpt-3.5-turbo) to summarise each group. The same steps are then repeated on the summaries, layer by layer.
+To answer a question, the best method was the "collapsed tree": rank the nodes from all layers together by
+similarity to the question and keep adding them until a 2,000-token budget is full.
+</p>
+<p>
+With GPT-4, RAPTOR reached 82.6% accuracy on QuALITY, about 20 points above the previous best, and 55.7 F1
+on QASPER. In its own ablation, a tree that only groups neighbouring chunks already gets 55.8 on QuALITY
+against 56.6 with RAPTOR's clusters, so part of the gain comes from having summaries at all.
+</p>
+<p>
+<em>Link to my project:</em> RAPTOR's recipe (cluster, summarise, repeat) is how LATTICE builds its
+bottom-up tree.
+</p>
+
+<h3>GraphRAG: From Local to Global</h3>
+<p class="small">Edge et al. (Microsoft Research), 2024 - <a href="https://arxiv.org/abs/2404.16130" target="_blank">arXiv:2404.16130</a></p>
+<p>
+Some questions are about a whole collection, like "what are the main themes in these podcasts?". Normal
+RAG only fetches a few chunks, so it misses the big picture. GraphRAG uses an LLM to pull out entities and
+relationships from every chunk and builds a knowledge graph. It splits the graph into communities at
+several levels with the Leiden algorithm and writes a summary report for every community ahead of time.
+A question is then answered map-reduce style: partial answers from batches of reports, then one final
+answer from the best partial answers.
+</p>
+<p>
+An LLM judge compared answers on 125 questions for each of two datasets. GraphRAG beat normal vector RAG
+on comprehensiveness (72-83% win rate) and diversity (62-82%). Building the graph is expensive, because
+every chunk passes through the LLM at least once.
+</p>
+<p>
+<em>Link to my project:</em> the community reports are another kind of tree of LLM-written summaries over
+groups, similar to LATTICE's node descriptions.
+</p>
+
+<h3>RankGPT: Is ChatGPT Good at Search?</h3>
+<p class="small">Sun et al., EMNLP 2023 - <a href="https://arxiv.org/abs/2304.09542" target="_blank">arXiv:2304.09542</a></p>
+<p>
+RankGPT gives an LLM a numbered list of passages and asks it to write out the ranking directly, like
+[2] &gt; [3] &gt; [1]. An LLM can only read a limited number of passages at once, so to rerank the top 100
+it uses a sliding window of 20 passages that moves 10 places at a time, from the bottom of the list to
+the top.
+</p>
+<p>
+Reranking BM25's top 100 with GPT-4 raised nDCG@10 on TREC-DL19 from 50.58 to 75.59, better than monoT5
+(71.83), a reranker trained for this task. The downsides are cost (about $0.60 per query with GPT-4) and
+sensitivity to the starting order of the list.
+</p>
+<p>
+<em>Link to my project:</em> RankGPT showed that an LLM is a good judge of relevance when it compares
+candidates side by side. LATTICE does the same at every step of its search: the LLM scores a whole set
+of candidates in one call.
+</p>
+
+<h3>BRIGHT: A Benchmark for Reasoning-Intensive Retrieval</h3>
+<p class="small">Su et al., ICLR 2025 - <a href="https://arxiv.org/abs/2407.12883" target="_blank">arXiv:2407.12883</a></p>
+<p>
+BRIGHT is a benchmark where the right document is linked to the question by reasoning, not by shared
+words. It has 12 subsets: 7 from StackExchange (biology, robotics, economics and others), 2 from coding and
+3 from maths. In TheoremQA-Theorems, for example, the query is a maths problem and the relevant document
+is the theorem needed to solve it.
+</p>
+<p>
+Models that do well on normal benchmarks do badly here. SFR-Embedding-Mistral scores 59.0 nDCG@10 on BEIR
+but only 18.3 on BRIGHT. Averaged over all 12 subsets, BM25 gets 14.5 and the best dense models about 22.5.
+</p>
+<p>
+<em>Link to my project:</em> BRIGHT is my test bed. I used Biology, Robotics and TheoremQA-Theorems.
+</p>
+
+<h3>LATTICE: LLM-guided Hierarchical Retrieval</h3>
+<p class="small">Gupta et al., 2025 - <a href="https://arxiv.org/abs/2510.13217" target="_blank">arXiv:2510.13217</a> -
+code: <a href="https://github.com/nilesh2797/llm-guided-hierarchical-search" target="_blank">llm-guided-hierarchical-search</a></p>
+<p>
+LATTICE organises the whole corpus offline into a tree where every inner node has an LLM-written
+description. At query time an LLM searches the tree. In each of 20 iterations it opens the 2 most promising
+nodes and scores their children together with a few already-seen items used for calibration. The scores
+are calibrated so that scores from different calls can be compared, and a node's priority also depends on
+its parent's score. Unopened nodes wait in a priority queue (the frontier).
+</p>
+<p>
+There are two ways to build the tree. Top-down: an LLM splits the corpus into topics again and again.
+Bottom-up: the RAPTOR recipe (embed, cluster, summarise). With Gemini-3-Flash, LATTICE reaches 46.7
+nDCG@10 averaged over BRIGHT's 12 subsets without any training. Building a top-down tree takes about
+6 hours per 100,000 documents, and in the paper's Table 4 the top-down tree beats the bottom-up one
+(46.0 vs 33.5 on TheoremQA-Theorems, 69.4 vs 67.6 on Biology).
+</p>
+<p>
+<em>Link to my project:</em> all my experiments run inside LATTICE's own code. I keep the search fixed
+and change the tree.
+</p>
+
+<h3>How these papers fit together</h3>
+<p>
+RAPTOR and GraphRAG build trees or groups of summaries ahead of time. RankGPT shows that an LLM can judge
+relevance well. BRIGHT gives questions that need reasoning to find the right document. LATTICE combines
+these ideas: an LLM-built tree, and an LLM that walks it. After LATTICE, the same group published
+HSearch-R1 (EMNLP 2026), which trains a small 4B model with reinforcement learning to make the walker's
+decisions at about 50 times lower cost per query. I did not run HSearch-R1, but it is a natural next step
+(section 8).
+</p>
+
+<h2 id="did">3. What I did</h2>
+<p>
+I used a method I call <strong>tree surgery</strong>. I split a tree into four parts (Figure 1):
+</p>
+<ol>
+  <li><strong>Descriptions</strong> - the text on every inner node.</li>
+  <li><strong>Bottom groups</strong> - which documents share the same parent.</li>
+  <li><strong>Top placement</strong> - which groups sit together under the upper nodes.</li>
+  <li><strong>Shape</strong> - how deep the tree is and how many children each node has.</li>
+</ol>
+<p>
+Then I built new trees that change one or two of these parts and keep everything else the same, in some
+cases down to the exact layout of the tree. In total I tested 19 trees (13 of them built by me), with
+23 full runs of the LLM walker over all queries.
+</p>
+<div class="fig">
+  <img class="half" src="figures/fig1_tree_parts.png" alt="The four parts of a semantic tree">
+  <p class="cap">Figure 1. The four parts of a tree that I changed one at a time: (1) descriptions on inner
+  nodes, (2) bottom groups, (3) top placement, (4) shape. The walker starts at the root and opens B = 2
+  nodes per iteration.</p>
+</div>
+
+<p>Every tree was tested in three ways. All three use LATTICE's own search code, and only the scorer changes:</p>
+<ul>
+  <li><strong>Oracle</strong>: a perfect scorer that knows where the right documents are. It tells me whether
+  the right documents can be reached at all.</li>
+  <li><strong>Embedding walker</strong>: scores nodes by embedding similarity. It tells me whether the tree is
+  easy to navigate for a cheap scorer.</li>
+  <li><strong>LLM walker</strong>: LATTICE itself, with Qwen3.5-4B as the LLM.</li>
+</ul>
+
+<p>The work was done in six rounds. I checked the results of each round before starting the next one.</p>
+<div class="scroll">
+<table>
+  <tr><th>Round</th><th>What I tested</th><th>Trees</th></tr>
+  <tr><td>1</td><td>Checks without an LLM: can a perfect scorer reach the gold documents, and does the embedding
+  walker do better on real trees than on shuffled ones? First LLM runs on 50 queries.</td><td>released trees, placebo</td></tr>
+  <tr><td>2</td><td>Descriptions and search settings, on all 76 TheoremQA-Theorems queries</td><td>A, A2, B, C, D</td></tr>
+  <tr><td>3</td><td>Bottom groups vs upper levels (a 2&times;2 design)</td><td>E, F, C5</td></tr>
+  <tr><td>4</td><td>Placement inside the exact same shape; released bottom-up vs hybrid trees on Biology and Robotics</td><td>G-cen, G-desc</td></tr>
+  <tr><td>5</td><td>A fully k-means tree in the same shape, a random-placement placebo, and a rerun with another seed</td><td>H, R, G-cen2</td></tr>
+  <tr><td>6</td><td>Repeating the key tests on Biology</td><td>B-bio, G-cen-bio, F-bio, R-bio</td></tr>
+</table>
+</div>
+
+<h2 id="setup">4. Setup</h2>
+
+<h3>Data</h3>
+<div class="scroll">
+<table>
+  <tr><th>BRIGHT subset</th><th>Queries</th><th>Documents</th><th>Released LATTICE trees</th></tr>
+  <tr><td>Biology</td><td class="n">103</td><td class="n">57,359</td><td>bottom-up, hybrid</td></tr>
+  <tr><td>Robotics</td><td class="n">101</td><td class="n">61,961</td><td>bottom-up, hybrid</td></tr>
+  <tr><td>TheoremQA-Theorems (ThT)</td><td class="n">76</td><td class="n">23,839</td><td>top-down (2 versions)</td></tr>
+</table>
+</div>
+
+<h3>Environment</h3>
+<p>
+Everything ran on RRC's Phoenix server, one GPU per run. I kept LATTICE's default search settings.
+</p>
+<pre>
+walker model:   Qwen3.5-4B (bf16, non-thinking mode), served with vLLM 0.19.0
+GPU:            one NVIDIA RTX A4000 (16 GB) per run
+embeddings:     Qwen3-Embedding-0.6B (for the k-means trees and the embedding walker)
+search:         B = 2 nodes opened per iteration, N = 20 iterations,
+                10 calibration documents per call at the leaf level
+code:           LATTICE at commit d02ee66, released trees from Hugging Face
+compute used:   about 87 GPU-hours in total
+</pre>
+<p>
+I also made two small fixes to LATTICE's runner, both off by default. The code sends no temperature, so
+vLLM used its default of 1.0, and its JSON format setting is ignored by the current vLLM. With temperature 0
+and forced JSON output, unreadable LLM answers went down from 5-8% of calls to 0.1-1.7%. One 76-query run
+makes about 2,960 LLM calls and usually takes 105-157 minutes.
+</p>
+
+<h3>The trees</h3>
+<p>
+Every new tree needs new descriptions, which I wrote with Qwen3.5-4B using LATTICE's own bottom-up summary
+prompt. So that I compare structure and not the description writer, the reference tree on ThT is
+<strong>B</strong>: the released tree A with all 2,420 inner-node descriptions rewritten by the 4B model.
+</p>
+<div class="scroll">
+<table>
+  <tr><th>Tree</th><th>Descriptions</th><th>Bottom groups</th><th>Top placement</th><th>Shape</th></tr>
+  <tr><td>A (released)</td><td>released (LLM)</td><td>LLM-built</td><td>LLM-built</td><td>irregular, documents at depths 3-5</td></tr>
+  <tr><td>B (reference)</td><td>4B model</td><td>same as A</td><td>same as A</td><td>same as A</td></tr>
+  <tr><td>E</td><td>4B model</td><td>k-means</td><td>same as A</td><td>same as A</td></tr>
+  <tr><td>F</td><td>4B model</td><td>same as A</td><td>k-means on group centroids</td><td>regular, depth 5</td></tr>
+  <tr><td>C5</td><td>4B model</td><td>k-means</td><td>k-means</td><td>regular, depth 5</td></tr>
+  <tr><td>C</td><td>4B model</td><td>k-means</td><td>k-means</td><td>regular, depth 4</td></tr>
+  <tr><td>G-cen</td><td>4B model (upper)</td><td>same as A</td><td>size-constrained k-means on centroids</td><td>exactly A's</td></tr>
+  <tr><td>G-desc</td><td>4B model (upper)</td><td>same as A</td><td>size-constrained k-means on description embeddings</td><td>exactly A's</td></tr>
+  <tr><td>H</td><td>4B model</td><td>size-constrained k-means</td><td>size-constrained k-means</td><td>A's, including node sizes</td></tr>
+  <tr><td>R (placebo)</td><td>4B model (upper)</td><td>same as A</td><td>random</td><td>exactly A's</td></tr>
+</table>
+</div>
+<p>
+On Biology the reference <strong>B-bio</strong> is the released hybrid tree (HY) with its 430 upper-node
+descriptions rewritten. G-cen-bio, F-bio and R-bio follow the same recipes as G-cen, F and R, and all four
+keep HY's 2,055 bottom groups.
+</p>
+
+<h3>Metrics</h3>
+<ul>
+  <li><strong>nDCG@10</strong>: how good the top 10 results are, with more credit when the right documents
+  are near the top. Shown on a 0-100 scale.</li>
+  <li><strong>Recall@100</strong>: the share of the right documents that appear anywhere in the top 100.</li>
+</ul>
+
+<h3>How I compared trees</h3>
+<p>
+Every tree is compared with its reference on the same queries. For each comparison I computed a 95%
+confidence interval by bootstrapping over queries (resampling the queries 10,000 times) and a p-value with a
+paired permutation test. Because I made many comparisons, I used Holm's correction so that lucky wins don't
+count. Each result then gets one label:
+</p>
+<ul>
+  <li><strong>established</strong> - the difference survives Holm's correction;</li>
+  <li><strong>no difference</strong> - nothing was found, and I report the largest loss the data can rule out
+  (for example "loss &gt; 3.2 ruled out");</li>
+  <li><strong>suggestive</strong> - looks like a difference, but does not survive the correction, or the
+  analysis was chosen after seeing the data.</li>
+</ul>
+<p>
+With 76 ThT queries, differences smaller than about 6 to 12 points can't be detected reliably, so a
+"no difference" here does not mean "exactly equal".
+</p>
+
+<h2 id="results">5. Results</h2>
+
+<h3>The LLM walker vs normal search</h3>
+<p>
+On Biology and Robotics, LATTICE with the released tree beats flat embedding search and BM25 by 24.7 to
+46.8 nDCG@10 points (established). On ThT it beats BM25 by 36.8 points, but plain dense search is already
+strong there, and the walker's lead over it (+7.19) is only suggestive.
+</p>
+<div class="fig">
+  <img class="half" src="figures/fig3_walker_vs_search.png" alt="LLM walker compared with embedding walker, dense search and BM25">
+  <p class="cap">Figure 2. LLM walker (Qwen3.5-4B, released tree) against the best embedding walker and two
+  methods without a tree (flat dense search and BM25). nDCG@10 on all queries.</p>
+</div>
+<p>
+My open-model results are not below the LATTICE paper's own Qwen3.5-4B numbers (Biology 53.3,
+Robotics 31.8). The released bottom-up and hybrid trees tie on Biology (&minus;0.16) and Robotics (+0.74).
+These two trees share the same bottom groups and only differ above them, and the paper's other trees are
+not released, so I could not reproduce the paper's bottom-up vs top-down gap from the released files.
+</p>
+<div class="note">
+Note on comparing with the paper: the paper's main tree comparison uses Gemini-3-Flash as the walker. I used
+Qwen3.5-4B, so I compare my numbers with the paper's Qwen3.5-4B results only.
+</div>
+
+<h3>Every tree can reach the right documents</h3>
+<p>
+With the perfect scorer, every released tree finds all gold documents within 10 iterations, and every tree
+I built within 12, out of LATTICE's 20 (Figure 3). Even the plain k-means tree C, which loses about
+13 points with the LLM walker, reaches 94% of the gold documents after 5 iterations and 100% after 10.
+Only a placebo with shuffled documents needs longer.
+</p>
+<p>
+So the problem is never that the right documents can't be reached. The difference between trees is how
+well the walker can read the tree and choose the right branch.
+</p>
+<div class="fig">
+  <img class="half" src="figures/fig2_oracle.png" alt="Share of gold documents found by a perfect scorer after N iterations">
+  <p class="cap">Figure 3. Share of gold documents found after N iterations with a perfect scorer. Every
+  real tree gets to 100% well before N = 20.</p>
+</div>
+
+<h3>Which part of the tree matters (ThT)</h3>
+<div class="scroll">
+<table>
+  <tr><th>Tree</th><th>What is different from B</th><th>nDCG@10</th><th>Change vs B [95% CI]</th><th>Result</th><th>Recall@100</th></tr>
+  <tr><td>B</td><td>reference (A's structure, 4B descriptions)</td><td class="n">40.69</td><td>-</td><td>-</td><td class="n">65.84</td></tr>
+  <tr><td>A</td><td>released descriptions</td><td class="n">38.98</td><td class="n">&minus;1.71 [&minus;6.62, +2.91]</td><td>no difference (loss &gt; 5.8 ruled out)</td><td class="n">64.38</td></tr>
+  <tr><td>A2</td><td>released descriptions, run seed 1</td><td class="n">39.90</td><td class="n">&minus;0.79 [&minus;4.73, +3.05]</td><td>no difference (&gt; 4.1)</td><td class="n">61.64</td></tr>
+  <tr><td>D</td><td>released descriptions, calibrated beam</td><td class="n">38.04</td><td class="n">&minus;2.65 [&minus;6.81, +1.19]</td><td>no difference (&gt; 6.1)</td><td class="n">64.38</td></tr>
+  <tr><td>E</td><td>k-means bottom groups</td><td class="n">40.88</td><td class="n">+0.19 [&minus;3.85, +3.93]</td><td>no difference (&gt; 3.2)</td><td class="n">63.39</td></tr>
+  <tr><td>G-cen</td><td>k-means placement (centroids)</td><td class="n">41.27</td><td class="n">+0.58 [&minus;4.37, +5.68]</td><td>no difference (&gt; 3.5)</td><td class="n">61.89</td></tr>
+  <tr><td>G-cen2</td><td>G-cen, run seed 1</td><td class="n">39.22</td><td class="n">&minus;1.47 [&minus;5.53, +2.39]</td><td>no difference (&gt; 4.9)</td><td class="n">61.50</td></tr>
+  <tr><td>H</td><td>all k-means, A's shape and sizes</td><td class="n">37.19</td><td class="n">&minus;3.50 [&minus;11.18, +3.71]</td><td>no difference (&gt; 9.9)</td><td class="n">60.71</td></tr>
+  <tr><td>F</td><td>k-means top, regular depth 5</td><td class="n">35.49</td><td class="n">&minus;5.20 [&minus;10.68, &minus;0.40]</td><td>suggestive</td><td class="n">51.80</td></tr>
+  <tr><td>C5</td><td>all k-means, regular depth 5</td><td class="n">29.19</td><td class="n">&minus;11.50 [&minus;18.60, &minus;4.95]</td><td>established</td><td class="n">47.56</td></tr>
+  <tr><td>G-desc</td><td>k-means placement (description embeddings)</td><td class="n">29.09</td><td class="n">&minus;11.60 [&minus;20.09, &minus;3.88]</td><td>suggestive</td><td class="n">45.44</td></tr>
+  <tr><td>C</td><td>all k-means, regular depth 4</td><td class="n">27.84</td><td class="n">&minus;12.85 [&minus;21.14, &minus;4.88]</td><td>established</td><td class="n">43.77</td></tr>
+  <tr><td>R</td><td>random placement</td><td class="n">26.91</td><td class="n">&minus;13.78 [&minus;22.48, &minus;5.30]</td><td>established</td><td class="n">38.80</td></tr>
+</table>
+</div>
+<p class="small">ThT, LLM walker after 20 iterations, all 76 queries. Labels are for nDCG@10, with Holm's correction over 25 comparisons.</p>
+
+<p>What this table shows:</p>
+<ul>
+  <li><strong>Descriptions and search settings don't matter much.</strong> Released vs 4B-written descriptions
+  (A &minus; B = &minus;1.71), another run seed (A2 &minus; A = +0.92) and a calibrated beam
+  (D &minus; A = &minus;0.93) all come out as "no difference".</li>
+  <li><strong>Plain k-means trees lose.</strong> C loses 12.85 nDCG@10 and 22.07 Recall@100 points, and C5
+  loses 11.50 (established), even though the oracle shows C can reach every gold document. C is reachable
+  but hard to navigate.</li>
+  <li><strong>The loss is in the upper levels.</strong> In the 2&times;2 design, k-means upper levels cost
+  &minus;8.44 [&minus;14.05, &minus;3.32] nDCG@10 (established), while k-means bottom groups cost &minus;3.06
+  (suggestive). Under A's upper levels, k-means bottom groups cost nothing measurable (E &minus; B = +0.19).</li>
+  <li><strong>Placement decides, not whether an LLM was used.</strong> Keeping A's exact shape and placing A's
+  groups with size-constrained k-means on their centroids (the average embedding of each group) costs nothing (G-cen &minus; B = +0.58), even though
+  only 46.5% of the document pairs that share a top-level branch in A still do. Placing the same groups at
+  random (R) loses 13.78 against B and 14.35 against G-cen (established). Clustering on description
+  embeddings instead of centroids (G-desc) loses 20.39 Recall@100 points (established).</li>
+  <li><strong>A fully cheap tree is open.</strong> H (all k-means, with A's shape and node sizes) is not
+  clearly worse than B (&minus;3.50), but the bound is loose: only losses above 9.9 are ruled out.</li>
+  <li><strong>Shape effects are weak.</strong> With the grouping held fixed, A's irregular shape beat regular
+  deep shapes (G-cen &minus; F = +5.78, H &minus; C5 = +8.00), but these don't survive the correction.</li>
+</ul>
+<div class="fig">
+  <img class="full" src="figures/fig4_all_trees.png" alt="Change in nDCG@10 for every tree against its reference, with confidence intervals">
+  <p class="cap">Figure 4. Every tree against its reference: change in nDCG@10 with 95% confidence intervals.
+  Filled dots are established, open circles are "no difference", dashed diamonds are suggestive.
+  Top: ThT (reference B). Bottom: Biology (reference B-bio).</p>
+</div>
+
+<h3>Where the walker goes wrong</h3>
+<p>
+For each query I found the first depth where the walker left every path to a gold document (a "wrong
+turn"). Bad placement shows up right at the top. R and C take a wrong turn at the first level on 18 and
+17 of the 76 ThT queries, against 2 for B (established), and R-bio on 29 of 103 Biology queries, against
+5 for B-bio (established). The regular deep tree F fails lower down instead, at depth 4 (10 queries),
+where it has to choose between about three near-identical sibling groups.
+</p>
+<div class="fig">
+  <img class="tall" src="figures/fig5_wrong_turns.png" alt="Depth of the first wrong turn for each tree">
+  <p class="cap">Figure 5. Depth of the first wrong turn per query (numbers are query counts). A wrong turn
+  at depth 1 or 2 means no gold document is found.</p>
+</div>
+<p>
+I also looked at the score after each iteration (Figure 6). B is close to its final score by iteration
+8-10. After 10 iterations every other tree is behind it (for example A by 4.99 points and G-cen by 5.22),
+and by iteration 20 most of them close part of the gap, but F does not. So good trees may mainly be
+<em>faster</em>. I chose this analysis after looking at the curves, so it is only suggestive.
+</p>
+<div class="fig">
+  <img class="half" src="figures/fig6_by_iteration.png" alt="Mean nDCG@10 on ThT after each iteration">
+  <p class="cap">Figure 6. Mean nDCG@10 on ThT after each iteration. The reference B gets there first;
+  random placement (R) recovers slowly by backing out of wrong branches.</p>
+</div>
+
+<h3>Does it repeat on Biology?</h3>
+<div class="scroll">
+<table>
+  <tr><th>Tree</th><th>What is different from B-bio</th><th>nDCG@10</th><th>Recall@100</th><th>Change in nDCG@10 [95% CI]</th><th>Result</th></tr>
+  <tr><td>HY</td><td>released hybrid tree</td><td class="n">59.76</td><td class="n">76.53</td><td class="n">+3.50 [&minus;0.94, +8.10]</td><td>no difference (&gt; 7.3)</td></tr>
+  <tr><td>B-bio</td><td>reference (HY's structure, 4B upper descriptions)</td><td class="n">56.25</td><td class="n">75.64</td><td>-</td><td>-</td></tr>
+  <tr><td>G-cen-bio</td><td>k-means placement (centroids)</td><td class="n">48.62</td><td class="n">62.88</td><td class="n">&minus;7.64 [&minus;14.45, &minus;0.95]</td><td>suggestive; Recall@100 &minus;12.75 established</td></tr>
+  <tr><td>F-bio</td><td>regular shape, k-means placement</td><td class="n">50.31</td><td class="n">64.71</td><td class="n">&minus;5.94 [&minus;11.60, &minus;0.27]</td><td>suggestive; Recall@100 &minus;10.93 established</td></tr>
+  <tr><td>R-bio</td><td>random placement</td><td class="n">28.41</td><td class="n">33.38</td><td class="n">&minus;27.84 [&minus;36.30, &minus;19.34]</td><td>established</td></tr>
+</table>
+</div>
+<p class="small">Biology, LLM walker after 20 iterations, all 103 queries.</p>
+<p>
+Random placement repeats on Biology and the loss is even bigger (&minus;27.84 nDCG@10). The k-means placement
+result does <em>not</em> repeat: G-cen-bio loses 7.64 nDCG@10 (suggestive) and 12.75 Recall@100
+(established). There is no shape effect on Biology (G-cen-bio &minus; F-bio = &minus;1.70). With a perfect
+scorer, all four Biology trees still reach every gold document within 9 iterations.
+</p>
+
+<h3>Why cheap upper levels worked on one subset but not the other</h3>
+<p>
+The released bottom-up Biology tree also builds its upper levels without an LLM splitting the corpus, and it
+tied the hybrid tree, while G-cen-bio lost recall. I compared how each tree groups the documents with the
+hybrid tree using the adjusted Rand index (ARI), a score of how similar two groupings are (1 means identical, 0 means no better than random). At depth 1 both agree with it equally (0.25). At depth 2 the
+bottom-up tree stays close to it (0.44) and G-cen-bio does not (0.24). Depth 2 is also where G-cen-bio's
+walker goes wrong (15 wrong turns against 9 for B-bio). My best explanation, which is not a proven result,
+is the quality of the mid-level grouping (the embedding used and the freedom to size clusters), not whether
+an LLM built the upper levels.
+</p>
+
+<h3>Cost</h3>
+<p>
+Writing descriptions is the only GPU cost of building a tree here: about 2.2 GPU-hours for a whole ThT tree
+(23,839 documents), or roughly 9.2-9.4 GPU-hours per 100,000 documents on one A4000. The LATTICE paper reports
+about 6 hours per 100,000 documents for its top-down build, with different models and hardware. Rewriting
+only the upper descriptions took 0.22-0.62 GPU-hours, and k-means grouping takes seconds to minutes on a CPU.
+</p>
+<div class="note">
+Note on the reference descriptions: B's descriptions were written by the same 4B model that walks the tree,
+so the walker might read them more easily. The runs with released descriptions are behind B in the middle of
+the search (iterations 8-12) and catch up by iteration 20, while an embedding walker reading the same text
+shows no advantage for B. So a same-model advantage is possible but not established.
+</div>
+
+<h2 id="discussion">6. Discussion</h2>
+<p>
+<strong>What makes a good tree?</strong> For this walker, the tree's job is navigation, not coverage. Every
+tree makes all gold documents reachable; what differs is whether the LLM takes the right branch early. The
+upper levels matter through placement, that is, putting related groups under the same high-level nodes.
+The bottom groups and the description writer matter little, and shape effects are weak (suggestive on ThT,
+absent on Biology).
+</p>
+<p>
+<strong>Can a cheap tree match an LLM-built one?</strong> Partly. k-means bottom groups and descriptions from
+the 4B model are safe substitutes, and on ThT k-means placement in the reference shape was as good as the
+LLM-built placement. On Biology the same recipe lost recall. So cheap upper levels should be checked before
+they are trusted: against the LLM-built tree when one exists, against a random-placement placebo, and at
+more than one iteration budget.
+</p>
+<p>
+<strong>About LATTICE's own comparison.</strong> The released bottom-up and hybrid trees share their bottom
+groups and tie, so the paper's bottom-up vs top-down gap can't be reproduced from the released files. My
+results show where such a gap can come from: upper levels built by clustering generated summaries (G-desc),
+by k-means where it fails (G-cen-bio), or in a regular deep shape (C, F) lose 5 to 13 points.
+</p>
+<p>
+I also found a few places where the released code differs from the paper. For example, the frontier is
+ordered by raw scores rather than calibrated ones (a run with a calibrated beam, D, changed nothing
+measurable). The full list is in Appendix A of the paper.
+</p>
+
+<h2 id="limits">7. Limitations</h2>
+<ul>
+  <li>All LLM results use one walker model, Qwen3.5-4B in non-thinking mode. A stronger walker might handle
+  poor trees better.</li>
+  <li>With 76 and 103 queries, differences below about 6-12 points can't be detected, and three established
+  ThT results are close to the Holm threshold (p = 0.046-0.048).</li>
+  <li>I built one tree per recipe. I measured run-to-run noise (reruns with another seed differ by about
+  2-3 points), but not how much two trees built with the same recipe would differ.</li>
+  <li>Only two subsets were used for tree surgery, and they disagree on k-means placement. Robotics was used
+  only for the released trees.</li>
+  <li>G-cen, G-desc and H copy the LLM-built tree's shape (H also its node sizes).</li>
+  <li>The reference descriptions are written by the same model that walks the tree.</li>
+</ul>
+
+<h2 id="future">8. Future work</h2>
+<ul>
+  <li>Test a second walker model, for example the trained 4B walker from HSearch-R1.</li>
+  <li>Use larger iteration budgets, since good trees seem to be mainly faster.</li>
+  <li>Build several trees per recipe to measure tree-to-tree variation.</li>
+  <li>Try placement methods that keep the mid-level grouping intact, for example better embeddings or more
+  freedom in cluster sizes.</li>
+</ul>
+
+<h2 id="ai">9. AI Tool Disclosure</h2>
+<ul>
+<li>I chose the topic from a short list of ideas suggested by <strong>Claude</strong> (Anthropic's chat
+  assistant). I also used it to understand the papers, plan each round and write the instructions for each
+  round.</li>
+<li><strong>Claude Code</strong> (Anthropic's coding agent, model Claude Opus 5.5) wrote and ran the experiment code on Phoenix, ran
+  the statistics, made the figures and drafted the IEEE paper, following my instructions. The Biology
+  replication and the result labels (established / no difference / suggestive) were its suggestions, which I
+  adopted.</li>
+<li>I set the constraints (open models only, no paid APIs, and the rules for using the shared Phoenix
+  server) and checked the results of every round before approving the next one. All numbers about my
+  experiments come from the saved per-query result files of these runs.</li>
+<li>AI (Claude) was also used to help write this report and make this page.</li>
+</ul>
+
+<h2 id="refs">10. References</h2>
+<ol>
+  <li>P. Sarthi, S. Abdullah, A. Tuli, S. Khanna, A. Goldie and C. D. Manning, "RAPTOR: Recursive Abstractive
+  Processing for Tree-Organized Retrieval," ICLR 2024. <a href="https://arxiv.org/abs/2401.18059" target="_blank">arXiv:2401.18059</a></li>
+  <li>D. Edge et al., "From Local to Global: A Graph RAG Approach to Query-Focused Summarization," 2024.
+  <a href="https://arxiv.org/abs/2404.16130" target="_blank">arXiv:2404.16130</a></li>
+  <li>W. Sun et al., "Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents,"
+  EMNLP 2023. <a href="https://arxiv.org/abs/2304.09542" target="_blank">arXiv:2304.09542</a></li>
+  <li>H. Su et al., "BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval,"
+  ICLR 2025. <a href="https://arxiv.org/abs/2407.12883" target="_blank">arXiv:2407.12883</a></li>
+  <li>N. Gupta, W.-C. Chang, N. Bui, C.-J. Hsieh and I. S. Dhillon, "LLM-guided Hierarchical Retrieval"
+  (LATTICE), 2025. <a href="https://arxiv.org/abs/2510.13217" target="_blank">arXiv:2510.13217</a>; code:
+  <a href="https://github.com/nilesh2797/llm-guided-hierarchical-search" target="_blank">github.com/nilesh2797/llm-guided-hierarchical-search</a></li>
+  <li>N. Gupta, N. Ullah, J. Zhang, R. Babbar and I. S. Dhillon, "HSEARCH-R1: Learning Compact Value Models
+  for LLM-guided Hierarchical Search via RL," EMNLP 2026.
+  <a href="https://aclanthology.org/2026.emnlp-main.2494/" target="_blank">aclanthology.org/2026.emnlp-main.2494</a></li>
+  <li>Qwen3.5-4B (Qwen Team, 2026) and Qwen3-Embedding-0.6B (Zhang et al., 2025,
+  <a href="https://arxiv.org/abs/2506.05176" target="_blank">arXiv:2506.05176</a>); vLLM (Kwon et al.,
+  SOSP 2023); Pyserini (Lin et al., SIGIR 2021).</li>
+</ol>
+
+<hr>
+<footer>
+Lavanya Patil - Roll number 2024112016 - Summer project report, December 2026.
+Full paper: <a href="LATTICE_tree_study_IEEE.pdf">LATTICE_tree_study_IEEE.pdf</a>.
+Data: BRIGHT (<a href="https://huggingface.co/datasets/xlangai/BRIGHT" target="_blank">xlangai/BRIGHT</a>);
+released LATTICE trees from Hugging Face (quicktensor/lattice-bright-trees).
+</footer>
+
+</body>
+</html>
