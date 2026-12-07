@@ -1,0 +1,107 @@
+{
+ "command": "build_round6_bio_trees.py",
+ "subset": "biology",
+ "seed": 0,
+ "reference": "hybrid (released)",
+ "documents": 57359,
+ "leaf_parents": 2055,
+ "upper_nodes_HY": 430,
+ "cap_children_F": 32,
+ "F_depths": {
+  "depth1": 16,
+  "depth2": 280,
+  "depth3": 759
+ },
+ "B-bio": {
+  "leaf_parents_at_same_depth_as_in_HY": 1.0,
+  "doc_pairs_sharing_depth1_subtree_in_HY_kept": 1.0,
+  "doc_depth_hist": {
+   "3": 918,
+   "4": 26375,
+   "5": 28951,
+   "6": 1115
+  },
+  "upper_nodes": 430,
+  "max_branching": 32,
+  "version": "hy-b"
+ },
+ "G-cen-bio": {
+  "leaf_parents_at_same_depth_as_in_HY": 0.4686131386861314,
+  "doc_pairs_sharing_depth1_subtree_in_HY_kept": 0.29358733693941846,
+  "doc_depth_hist": {
+   "3": 1441,
+   "4": 26480,
+   "5": 28496,
+   "6": 942
+  },
+  "upper_nodes": 430,
+  "max_branching": 32,
+  "kmeans_calls": 430,
+  "kmeans_rounds_mean": 2.9348837209302325,
+  "kmeans_rounds_max": 50,
+  "kmeans_calls_at_round_cap_50": 7,
+  "kmeans_cap_hits_n_k": [
+   [
+    5,
+    5
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    22,
+    22
+   ],
+   [
+    16,
+    16
+   ]
+  ],
+  "version": "hy-gcen"
+ },
+ "R-bio": {
+  "leaf_parents_at_same_depth_as_in_HY": 0.4418491484184915,
+  "doc_pairs_sharing_depth1_subtree_in_HY_kept": 0.07644948853952672,
+  "doc_depth_hist": {
+   "3": 1588,
+   "4": 26685,
+   "5": 28089,
+   "6": 997
+  },
+  "upper_nodes": 430,
+  "max_branching": 32,
+  "permutation": "np.random.default_rng(0).permutation(2055), slots filled in DFS order",
+  "version": "hy-r"
+ },
+ "F-bio": {
+  "leaf_parents_at_same_depth_as_in_HY": 0.48661800486618007,
+  "doc_pairs_sharing_depth1_subtree_in_HY_kept": 0.3229488802467966,
+  "doc_depth_hist": {
+   "5": 57359
+  },
+  "upper_nodes": 1056,
+  "max_branching": 32,
+  "version": "hy-f"
+ },
+ "HY_doc_depth_hist": {
+  "3": 918,
+  "4": 26375,
+  "5": 28951,
+  "6": 1115
+ },
+ "checks": "every document exactly once; leaf-parent groups == HY; leaf-parent descriptions == HY (released); upper descriptions empty (written later with Figure 13); B-bio / G-cen-bio / R-bio: topology above the documents == HY and leaf-parent count of every node == HY; F-bio: every leaf-parent at depth 4",
+ "cpu_sec": 22.037532567977905
+}

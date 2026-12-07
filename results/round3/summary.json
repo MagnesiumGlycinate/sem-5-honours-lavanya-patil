@@ -1,0 +1,630 @@
+{
+ "command": "round3_report.py",
+ "runs": {
+  "B": {
+   "nDCG@10": 40.690050035914055,
+   "Recall@100": 65.83646616541353,
+   "llm_calls": 2964,
+   "parse_failures": 8,
+   "prompt_tokens": 15990653,
+   "generation_tokens": 1899135,
+   "wall_sec": 8781,
+   "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8000/v1 WANDB_MODE=disabled python run.py --subset theoremqa_theorems --tree_version top-down-redesc --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 76 --run_seed 0 --llm_temperature 0 --structured_output"
+  },
+  "C": {
+   "nDCG@10": 27.836265481074598,
+   "Recall@100": 43.765664160401,
+   "llm_calls": 2963,
+   "parse_failures": 29,
+   "prompt_tokens": 14446531,
+   "generation_tokens": 1886922,
+   "wall_sec": 8359,
+   "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8000/v1 WANDB_MODE=disabled python run.py --subset theoremqa_theorems --tree_version kmeans --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 76 --run_seed 0 --llm_temperature 0 --structured_output",
+   "vs_B": {
+    "nDCG@10": {
+     "n": 76,
+     "mean_a": 40.690050035914055,
+     "mean_b": 27.836265481074598,
+     "diff_b_minus_a": -12.853784554839455,
+     "se": 4.1087186791097325,
+     "ci95_bootstrap": [
+      -21.142915697541667,
+      -4.883279526968033
+     ],
+     "queries_b_better": 13,
+     "queries_a_better": 26
+    },
+    "Recall@100": {
+     "n": 76,
+     "mean_a": 65.83646616541353,
+     "mean_b": 43.765664160401,
+     "diff_b_minus_a": -22.07080200501253,
+     "se": 5.69578252493595,
+     "ci95_bootstrap": [
+      -33.114035087719294,
+      -11.026785714285726
+     ],
+     "queries_b_better": 9,
+     "queries_a_better": 32
+    }
+   }
+  },
+  "C5": {
+   "nDCG@10": 29.190871451087997,
+   "Recall@100": 47.556390977443606,
+   "llm_calls": 2963,
+   "parse_failures": 19,
+   "prompt_tokens": 10121564,
+   "generation_tokens": 1718915,
+   "wall_sec": 7294,
+   "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8000/v1 WANDB_MODE=disabled python run.py --subset theoremqa_theorems --tree_version kmeans-d5 --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 76 --run_seed 0 --llm_temperature 0 --structured_output",
+   "vs_B": {
+    "nDCG@10": {
+     "n": 76,
+     "mean_a": 40.690050035914055,
+     "mean_b": 29.190871451087997,
+     "diff_b_minus_a": -11.499178584826053,
+     "se": 3.533252086783725,
+     "ci95_bootstrap": [
+      -18.59688061327117,
+      -4.9546437034897055
+     ],
+     "queries_b_better": 11,
+     "queries_a_better": 26
+    },
+    "Recall@100": {
+     "n": 76,
+     "mean_a": 65.83646616541353,
+     "mean_b": 47.556390977443606,
+     "diff_b_minus_a": -18.280075187969924,
+     "se": 6.03982157163455,
+     "ci95_bootstrap": [
+      -29.794016290726816,
+      -6.656876566416044
+     ],
+     "queries_b_better": 10,
+     "queries_a_better": 31
+    }
+   }
+  },
+  "E": {
+   "nDCG@10": 40.8793037616409,
+   "Recall@100": 63.39285714285713,
+   "llm_calls": 2964,
+   "parse_failures": 15,
+   "prompt_tokens": 16342645,
+   "generation_tokens": 1854178,
+   "wall_sec": 7979,
+   "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8000/v1 WANDB_MODE=disabled python run.py --subset theoremqa_theorems --tree_version td-kmleaves --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 76 --run_seed 0 --llm_temperature 0 --structured_output",
+   "vs_B": {
+    "nDCG@10": {
+     "n": 76,
+     "mean_a": 40.690050035914055,
+     "mean_b": 40.8793037616409,
+     "diff_b_minus_a": 0.18925372572684152,
+     "se": 2.0081310095997282,
+     "ci95_bootstrap": [
+      -3.854056570336553,
+      3.9312218010984674
+     ],
+     "queries_b_better": 14,
+     "queries_a_better": 11
+    },
+    "Recall@100": {
+     "n": 76,
+     "mean_a": 65.83646616541353,
+     "mean_b": 63.39285714285713,
+     "diff_b_minus_a": -2.443609022556391,
+     "se": 4.266928027348098,
+     "ci95_bootstrap": [
+      -10.839990601503759,
+      5.702145989974932
+     ],
+     "queries_b_better": 10,
+     "queries_a_better": 11
+    }
+   }
+  },
+  "F": {
+   "nDCG@10": 35.490827757674694,
+   "Recall@100": 51.80137844611528,
+   "llm_calls": 2963,
+   "parse_failures": 14,
+   "prompt_tokens": 9999026,
+   "generation_tokens": 1591552,
+   "wall_sec": 6319,
+   "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8000/v1 WANDB_MODE=disabled python run.py --subset theoremqa_theorems --tree_version kmupper-tdleaves --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 76 --run_seed 0 --llm_temperature 0 --structured_output",
+   "vs_B": {
+    "nDCG@10": {
+     "n": 76,
+     "mean_a": 40.690050035914055,
+     "mean_b": 35.490827757674694,
+     "diff_b_minus_a": -5.199222278239362,
+     "se": 2.6530131908706194,
+     "ci95_bootstrap": [
+      -10.677396174023196,
+      -0.3975471337893117
+     ],
+     "queries_b_better": 12,
+     "queries_a_better": 19
+    },
+    "Recall@100": {
+     "n": 76,
+     "mean_a": 65.83646616541353,
+     "mean_b": 51.80137844611528,
+     "diff_b_minus_a": -14.035087719298243,
+     "se": 4.894626798737851,
+     "ci95_bootstrap": [
+      -23.464912280701753,
+      -4.605263157894736
+     ],
+     "queries_b_better": 5,
+     "queries_a_better": 22
+    }
+   }
+  }
+ },
+ "contrasts": {
+  "E-B": {
+   "nDCG@10": {
+    "n": 76,
+    "mean_a": 40.690050035914055,
+    "mean_b": 40.8793037616409,
+    "diff_b_minus_a": 0.18925372572684152,
+    "se": 2.0081310095997282,
+    "ci95_bootstrap": [
+     -3.854056570336553,
+     3.9312218010984674
+    ],
+    "queries_b_better": 14,
+    "queries_a_better": 11
+   },
+   "Recall@100": {
+    "n": 76,
+    "mean_a": 65.83646616541353,
+    "mean_b": 63.39285714285713,
+    "diff_b_minus_a": -2.443609022556391,
+    "se": 4.266928027348098,
+    "ci95_bootstrap": [
+     -10.839990601503759,
+     5.702145989974932
+    ],
+    "queries_b_better": 10,
+    "queries_a_better": 11
+   },
+   "what": "leaf groups, under A upper levels"
+  },
+  "C5-F": {
+   "nDCG@10": {
+    "n": 76,
+    "mean_a": 35.490827757674694,
+    "mean_b": 29.190871451087997,
+    "diff_b_minus_a": -6.299956306586691,
+    "se": 3.0975646682342313,
+    "ci95_bootstrap": [
+     -12.635592137329622,
+     -0.5655605199808984
+    ],
+    "queries_b_better": 12,
+    "queries_a_better": 18
+   },
+   "Recall@100": {
+    "n": 76,
+    "mean_a": 51.80137844611528,
+    "mean_b": 47.556390977443606,
+    "diff_b_minus_a": -4.244987468671678,
+    "se": 5.130150358145204,
+    "ci95_bootstrap": [
+     -14.3640350877193,
+     5.655936716791963
+    ],
+    "queries_b_better": 14,
+    "queries_a_better": 19
+   },
+   "what": "leaf groups, under k-means upper levels (depth 5)"
+  },
+  "F-B": {
+   "nDCG@10": {
+    "n": 76,
+    "mean_a": 40.690050035914055,
+    "mean_b": 35.490827757674694,
+    "diff_b_minus_a": -5.199222278239362,
+    "se": 2.6530131908706194,
+    "ci95_bootstrap": [
+     -10.677396174023196,
+     -0.3975471337893117
+    ],
+    "queries_b_better": 12,
+    "queries_a_better": 19
+   },
+   "Recall@100": {
+    "n": 76,
+    "mean_a": 65.83646616541353,
+    "mean_b": 51.80137844611528,
+    "diff_b_minus_a": -14.035087719298243,
+    "se": 4.894626798737851,
+    "ci95_bootstrap": [
+     -23.464912280701753,
+     -4.605263157894736
+    ],
+    "queries_b_better": 5,
+    "queries_a_better": 22
+   },
+   "what": "upper levels, with A leaf groups"
+  },
+  "C5-E": {
+   "nDCG@10": {
+    "n": 76,
+    "mean_a": 40.8793037616409,
+    "mean_b": 29.190871451087997,
+    "diff_b_minus_a": -11.688432310552896,
+    "se": 3.8010115854164797,
+    "ci95_bootstrap": [
+     -19.38776572872959,
+     -4.468224465171432
+    ],
+    "queries_b_better": 13,
+    "queries_a_better": 24
+   },
+   "Recall@100": {
+    "n": 76,
+    "mean_a": 63.39285714285713,
+    "mean_b": 47.556390977443606,
+    "diff_b_minus_a": -15.836466165413531,
+    "se": 5.186913873826327,
+    "ci95_bootstrap": [
+     -25.971177944862156,
+     -6.013862781954903
+    ],
+    "queries_b_better": 7,
+    "queries_a_better": 27
+   },
+   "what": "upper levels, with k-means leaf groups"
+  },
+  "C5-C": {
+   "nDCG@10": {
+    "n": 76,
+    "mean_a": 27.836265481074598,
+    "mean_b": 29.190871451087997,
+    "diff_b_minus_a": 1.354605970013404,
+    "se": 4.113670828283541,
+    "ci95_bootstrap": [
+     -6.605422886772945,
+     9.460228319267674
+    ],
+    "queries_b_better": 17,
+    "queries_a_better": 16
+   },
+   "Recall@100": {
+    "n": 76,
+    "mean_a": 43.765664160401,
+    "mean_b": 47.556390977443606,
+    "diff_b_minus_a": 3.7907268170426063,
+    "se": 5.765086363040894,
+    "ci95_bootstrap": [
+     -7.393483709273183,
+     14.645989974937343
+    ],
+    "queries_b_better": 19,
+    "queries_a_better": 12
+   },
+   "what": "depth 4 \u2192 5, same k-means leaf groups"
+  },
+  "main effect: upper levels (k-means \u2212 A)": {
+   "nDCG@10": {
+    "n": 76,
+    "mean_a": 0.0,
+    "mean_b": -8.443827294396126,
+    "diff_b_minus_a": -8.443827294396126,
+    "se": 2.7399026788712617,
+    "ci95_bootstrap": [
+     -14.047731860675189,
+     -3.3157788856539323
+    ],
+    "queries_b_better": 12,
+    "queries_a_better": 32
+   },
+   "Recall@100": {
+    "n": 76,
+    "mean_a": 0.0,
+    "mean_b": -14.935776942355892,
+    "diff_b_minus_a": -14.935776942355892,
+    "se": 3.963701089596909,
+    "ci95_bootstrap": [
+     -22.68190006265664,
+     -7.173598057644118
+    ],
+    "queries_b_better": 8,
+    "queries_a_better": 38
+   },
+   "formula": "[(F + C5) \u2212 (B + E)] / 2"
+  },
+  "main effect: leaf groups (k-means \u2212 A)": {
+   "nDCG@10": {
+    "n": 76,
+    "mean_a": 0.0,
+    "mean_b": -3.0553512904299254,
+    "diff_b_minus_a": -3.0553512904299254,
+    "se": 1.8914891410707462,
+    "ci95_bootstrap": [
+     -6.863782290886261,
+     0.4581920157776511
+    ],
+    "queries_b_better": 17,
+    "queries_a_better": 22
+   },
+   "Recall@100": {
+    "n": 76,
+    "mean_a": 0.0,
+    "mean_b": -3.3442982456140355,
+    "diff_b_minus_a": -3.3442982456140355,
+    "se": 3.541576139918127,
+    "ci95_bootstrap": [
+     -10.142543859649122,
+     3.5635964912280693
+    ],
+    "queries_b_better": 16,
+    "queries_a_better": 23
+   },
+   "formula": "[(E + C5) \u2212 (B + F)] / 2"
+  },
+  "interaction: upper \u00d7 leaf groups": {
+   "nDCG@10": {
+    "n": 76,
+    "mean_a": 0.0,
+    "mean_b": -6.489210032313531,
+    "diff_b_minus_a": -6.489210032313531,
+    "se": 3.5977867318761323,
+    "ci95_bootstrap": [
+     -13.922398448619978,
+     0.27374828783919347
+    ],
+    "queries_b_better": 15,
+    "queries_a_better": 24
+   },
+   "Recall@100": {
+    "n": 76,
+    "mean_a": 0.0,
+    "mean_b": -1.8013784461152884,
+    "diff_b_minus_a": -1.8013784461152884,
+    "se": 6.235317855261482,
+    "ci95_bootstrap": [
+     -13.973605889724313,
+     10.416666666666666
+    ],
+    "queries_b_better": 17,
+    "queries_a_better": 22
+   },
+   "formula": "(C5 \u2212 F) \u2212 (E \u2212 B)"
+  },
+  "depth 4 \u2192 5 (same k-means leaf groups)": {
+   "nDCG@10": {
+    "n": 76,
+    "mean_a": 0.0,
+    "mean_b": 1.354605970013404,
+    "diff_b_minus_a": 1.354605970013404,
+    "se": 4.113670828283541,
+    "ci95_bootstrap": [
+     -6.605422886772945,
+     9.460228319267674
+    ],
+    "queries_b_better": 17,
+    "queries_a_better": 16
+   },
+   "Recall@100": {
+    "n": 76,
+    "mean_a": 0.0,
+    "mean_b": 3.7907268170426063,
+    "diff_b_minus_a": 3.7907268170426063,
+    "se": 5.765086363040894,
+    "ci95_bootstrap": [
+     -7.393483709273183,
+     14.645989974937343
+    ],
+    "queries_b_better": 19,
+    "queries_a_better": 12
+   },
+   "formula": "C5 \u2212 C"
+  }
+ },
+ "trees": {
+  "B": {
+   "walker_desc": {
+    "nDCG@10": 22.90372960774415,
+    "Recall@100": 37.65664160401003,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree top-down-redesc --scorer emb-desc --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round2/walker_theoremqa_theorems_top-down-redesc_desc.json"
+   },
+   "walker_centroid": {
+    "nDCG@10": 30.71621758125846,
+    "Recall@100": 52.41228070175438,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree top-down-redesc --scorer emb-centroid --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round2/walker_theoremqa_theorems_top-down-redesc_centroid.json"
+   }
+  },
+  "C": {
+   "walker_desc": {
+    "nDCG@10": 14.72783349521167,
+    "Recall@100": 24.279448621553883,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree kmeans --scorer emb-desc --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round2/walker_theoremqa_theorems_kmeans_desc.json"
+   },
+   "walker_centroid": {
+    "nDCG@10": 18.165806285671795,
+    "Recall@100": 33.99122807017543,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree kmeans --scorer emb-centroid --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round2/walker_theoremqa_theorems_kmeans_centroid.json"
+   }
+  },
+  "C5": {
+   "walker_desc": {
+    "nDCG@10": 5.925267316067793,
+    "Recall@100": 10.307017543859649,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree kmeans-d5 --scorer emb-desc --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round3/walker_theoremqa_theorems_kmeans-d5_desc.json"
+   },
+   "walker_centroid": {
+    "nDCG@10": 16.98220452432233,
+    "Recall@100": 27.19298245614035,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree kmeans-d5 --scorer emb-centroid --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round3/walker_theoremqa_theorems_kmeans-d5_centroid.json"
+   }
+  },
+  "E": {
+   "walker_desc": {
+    "nDCG@10": 29.794799043573963,
+    "Recall@100": 46.60087719298246,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree td-kmleaves --scorer emb-desc --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round3/walker_theoremqa_theorems_td-kmleaves_desc.json"
+   },
+   "walker_centroid": {
+    "nDCG@10": 31.08680134705911,
+    "Recall@100": 48.90350877192982,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree td-kmleaves --scorer emb-centroid --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round3/walker_theoremqa_theorems_td-kmleaves_centroid.json"
+   }
+  },
+  "F": {
+   "walker_desc": {
+    "nDCG@10": 16.82868129685229,
+    "Recall@100": 22.478070175438596,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree kmupper-tdleaves --scorer emb-desc --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round3/walker_theoremqa_theorems_kmupper-tdleaves_desc.json"
+   },
+   "walker_centroid": {
+    "nDCG@10": 17.64826694193747,
+    "Recall@100": 25.32894736842105,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree kmupper-tdleaves --scorer emb-centroid --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round3/walker_theoremqa_theorems_kmupper-tdleaves_centroid.json"
+   }
+  }
+ },
+ "build": {
+  "B": {
+   "prompt_tokens": 6127372,
+   "completion_tokens": 3514985,
+   "calls": 2458,
+   "finish": {
+    "stop": 2420,
+    "length": 38
+   },
+   "failed_nodes": 0,
+   "fallback_short_nodes": 5,
+   "api_errors": 0,
+   "resumed_nodes": 0,
+   "resumed_fallback_short_nodes": 0,
+   "wall_sec": 7925.117747306824,
+   "nodes": 2420,
+   "first_try_ok": 2396,
+   "prompt": "fig13",
+   "item_tokens": 300,
+   "max_tokens": 6144,
+   "temperature": 0,
+   "model": "Qwen/Qwen3.5-4B",
+   "mean_completion_tokens_first_try": 1407.0330578512396,
+   "in_version": "top-down",
+   "out_version": "top-down-redesc",
+   "pilot": 0,
+   "seed": 0
+  },
+  "C": {
+   "prompt_tokens": 6227103,
+   "completion_tokens": 3661662,
+   "calls": 2534,
+   "finish": {
+    "stop": 2475,
+    "length": 59
+   },
+   "failed_nodes": 0,
+   "fallback_short_nodes": 8,
+   "api_errors": 0,
+   "resumed_nodes": 0,
+   "resumed_fallback_short_nodes": 0,
+   "wall_sec": 8025.914180994034,
+   "nodes": 2475,
+   "first_try_ok": 2437,
+   "prompt": "fig13",
+   "item_tokens": 300,
+   "max_tokens": 6144,
+   "temperature": 0,
+   "model": "Qwen/Qwen3.5-4B",
+   "mean_completion_tokens_first_try": 1410.0080808080809,
+   "in_version": "kmeans-nodesc",
+   "out_version": "kmeans",
+   "pilot": 0,
+   "seed": 0
+  },
+  "C5": {
+   "prompt_tokens": 6625445,
+   "completion_tokens": 3983537,
+   "calls": 3267,
+   "finish": {
+    "stop": 3213,
+    "length": 54
+   },
+   "failed_nodes": 0,
+   "fallback_short_nodes": 9,
+   "api_errors": 0,
+   "resumed_nodes": 0,
+   "resumed_fallback_short_nodes": 0,
+   "wall_sec": 8393.14309334755,
+   "nodes": 3213,
+   "first_try_ok": 3184,
+   "prompt": "fig13",
+   "item_tokens": 300,
+   "max_tokens": 6144,
+   "temperature": 0,
+   "model": "Qwen/Qwen3.5-4B",
+   "mean_completion_tokens_first_try": 1185.0,
+   "in_version": "kmeans-d5-nodesc",
+   "out_version": "kmeans-d5",
+   "pilot": 0,
+   "seed": 0
+  },
+  "E": {
+   "prompt_tokens": 6151013,
+   "completion_tokens": 3519081,
+   "calls": 2462,
+   "finish": {
+    "stop": 2420,
+    "length": 42
+   },
+   "failed_nodes": 0,
+   "fallback_short_nodes": 5,
+   "api_errors": 0,
+   "resumed_nodes": 0,
+   "resumed_fallback_short_nodes": 0,
+   "wall_sec": 8056.852997541428,
+   "nodes": 2420,
+   "first_try_ok": 2394,
+   "prompt": "fig13",
+   "item_tokens": 300,
+   "max_tokens": 6144,
+   "temperature": 0,
+   "model": "Qwen/Qwen3.5-4B",
+   "mean_completion_tokens_first_try": 1402.060743801653,
+   "in_version": "td-kmleaves-nodesc",
+   "out_version": "td-kmleaves",
+   "pilot": 0,
+   "seed": 0
+  },
+  "F": {
+   "prompt_tokens": 6592581,
+   "completion_tokens": 3983691,
+   "calls": 3230,
+   "finish": {
+    "stop": 3174,
+    "length": 56
+   },
+   "failed_nodes": 0,
+   "fallback_short_nodes": 12,
+   "api_errors": 0,
+   "resumed_nodes": 0,
+   "resumed_fallback_short_nodes": 0,
+   "wall_sec": 8838.533425092697,
+   "nodes": 3174,
+   "first_try_ok": 3144,
+   "prompt": "fig13",
+   "item_tokens": 300,
+   "max_tokens": 6144,
+   "temperature": 0,
+   "model": "Qwen/Qwen3.5-4B",
+   "mean_completion_tokens_first_try": 1197.3471959672338,
+   "in_version": "kmupper-tdleaves-nodesc",
+   "out_version": "kmupper-tdleaves",
+   "pilot": 0,
+   "seed": 0
+  }
+ },
+ "upper_effect_reading": "grouping"
+}

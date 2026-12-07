@@ -1,0 +1,11 @@
+{
+ "command": "tree_diff.py robotics bottom-up hybrid",
+ "subset": "robotics",
+ "a": "bottom-up",
+ "b": "hybrid",
+ "docs": 61961,
+ "leaves_with_different_path": 61961,
+ "internal_a": 4752,
+ "internal_b": 4754,
+ "internal_desc_differs_same_registry_pos": 4752
+}

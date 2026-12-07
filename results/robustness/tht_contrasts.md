@@ -1,0 +1,31 @@
+### theoremqa_theorems, LLM walker, iteration 20: family L (25 contrasts, 76 queries)
+
+| contrast | what changes | nDCG@10 diff [95% CI] | 90% CI | loss ruled out beyond | MDE (80%) | p | p Holm | label (nDCG@10) | Recall@100 diff [95% CI] | p Holm (R@100) | label (Recall@100) | better / worse / tied |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A − B | released vs Qwen3.5-4B descriptions, A's structure | -1.71 [-6.62, +2.91] | [-5.79, +2.22] | 5.8 | 6.9 | 0.5131 | 1.0000 | **no difference, bounded** | -1.46 [-9.43, +6.58] | 1.0000 | **no difference, bounded** | 15 / 15 / 46 |
+| A2 − B | released descriptions, run seed 1 | -0.79 [-4.73, +3.05] | [-4.06, +2.49] | 4.1 | 5.7 | 0.6930 | 1.0000 | **no difference, bounded** | -4.20 [-11.98, +3.56] | 1.0000 | **no difference, bounded** | 17 / 14 / 45 |
+| D − B | released descriptions, calibrated beam | -2.65 [-6.81, +1.19] | [-6.07, +0.60] | 6.1 | 5.7 | 0.2045 | 1.0000 | **no difference, bounded** | -1.46 [-8.73, +6.00] | 1.0000 | **no difference, bounded** | 13 / 11 / 52 |
+| E − B | k-means bottom groups | +0.19 [-3.85, +3.93] | [-3.17, +3.41] | 3.2 | 5.6 | 0.9282 | 1.0000 | **no difference, bounded** | -2.44 [-10.84, +5.70] | 1.0000 | **no difference, bounded** | 14 / 11 / 51 |
+| F − B | k-means top, regular depth-5 shape | -5.20 [-10.68, -0.40] | [-9.65, -1.02] | 9.6 | 7.4 | 0.0504 | 0.8063 | **suggestive** | -14.04 [-23.46, -4.61] | 0.0774 | **suggestive** | 12 / 19 / 45 |
+| C5 − B | k-means everywhere, regular depth 5 | -11.50 [-18.60, -4.95] | [-17.31, -6.00] | 17.3 | 9.9 | 0.0020 | 0.0460 | **established** | -18.28 [-29.79, -6.66] | 0.0684 | **suggestive** | 11 / 26 / 39 |
+| C − B | k-means everywhere, regular depth 4 | -12.85 [-21.14, -4.88] | [-19.75, -6.06] | 19.8 | 11.5 | 0.0014 | 0.0336 | **established** | -22.07 [-33.11, -11.03] | 0.0025 | **established** | 13 / 26 / 37 |
+| G-cen − B | k-means placement on centroids, A's shape | +0.58 [-4.37, +5.68] | [-3.50, +4.87] | 3.5 | 7.1 | 0.8267 | 1.0000 | **no difference, bounded** | -3.95 [-13.38, +5.04] | 1.0000 | **no difference, bounded** | 16 / 13 / 47 |
+| G-cen2 − B | G-cen, run seed 1 | -1.47 [-5.53, +2.39] | [-4.85, +1.75] | 4.9 | 5.7 | 0.4774 | 1.0000 | **no difference, bounded** | -4.34 [-14.14, +5.26] | 1.0000 | **no difference, bounded** | 13 / 14 / 49 |
+| G-desc − B | k-means placement on description embeddings, A's shape | -11.60 [-20.09, -3.88] | [-18.76, -4.96] | 18.8 | 11.8 | 0.0060 | 0.1080 | **suggestive** | -20.39 [-31.14, -9.76] | 0.0147 | **established** | 15 / 23 / 38 |
+| H − B | k-means everywhere, A's shape and sizes | -3.50 [-11.18, +3.71] | [-9.93, +2.60] | 9.9 | 10.9 | 0.3665 | 1.0000 | **no difference, bounded** | -5.12 [-16.34, +6.03] | 1.0000 | **no difference, bounded** | 19 / 20 / 37 |
+| R − B | random placement, A's shape | -13.78 [-22.48, -5.30] | [-21.16, -6.69] | 21.2 | 12.4 | 0.0022 | 0.0484 | **established** | -27.04 [-39.69, -13.82] | 0.0048 | **established** | 15 / 25 / 36 |
+| A2 − A | run seed 1 vs 0 on A (noise) | +0.92 [-2.70, +5.02] | [-2.16, +4.29] | 2.2 | 5.6 | 0.6602 | 1.0000 | **no difference, bounded** | -2.74 [-8.77, +3.07] | 1.0000 | **no difference, bounded** | 14 / 12 / 50 |
+| G-cen2 − G-cen | run seed 1 vs 0 on G-cen (noise) | -2.04 [-6.26, +1.83] | [-5.52, +1.23] | 5.5 | 5.7 | 0.3359 | 1.0000 | **no difference, bounded** | -0.39 [-7.96, +7.27] | 1.0000 | **no difference, bounded** | 10 / 16 / 50 |
+| C − A | k-means tree vs released tree (round 2) | -11.14 [-19.02, -3.86] | [-17.67, -4.92] | 17.7 | 10.8 | 0.0036 | 0.0720 | **suggestive** | -20.61 [-31.36, -10.20] | 0.0088 | **established** | 16 / 25 / 35 |
+| D − A | calibrated vs raw beam (round 2) | -0.93 [-3.61, +1.73] | [-3.15, +1.30] | 3.2 | 3.9 | 0.5085 | 1.0000 | **no difference, bounded** | +0.00 [-5.26, +5.05] | 1.0000 | **no difference, bounded** | 10 / 11 / 55 |
+| upper levels, main effect | k-means − A upper levels: (F + C5 − B − E) / 2 | -8.44 [-14.05, -3.32] | [-13.03, -4.05] | 13.0 | 7.7 | 0.0022 | 0.0484 | **established** | -14.94 [-22.68, -7.17] | 0.0048 | **established** | 12 / 32 / 32 |
+| leaf groups, main effect | k-means − A leaf groups: (E + C5 − B − F) / 2 | -3.06 [-6.86, +0.46] | [-6.23, -0.06] | 6.2 | 5.3 | 0.1103 | 1.0000 | **suggestive** | -3.34 [-10.14, +3.56] | 1.0000 | **no difference, bounded** | 17 / 22 / 37 |
+| interaction | upper × leaf groups: C5 − F − E + B | -6.49 [-13.92, +0.27] | [-12.59, -0.70] | 12.6 | 10.1 | 0.0730 | 1.0000 | **suggestive** | -1.80 [-13.97, +10.42] | 1.0000 | **no difference, bounded** | 15 / 24 / 37 |
+| C5 − C | depth 5 vs 4 within the regular k-means shape | +1.35 [-6.61, +9.46] | [-5.39, +8.05] | 5.4 | 11.5 | 0.7521 | 1.0000 | **no difference, bounded** | +3.79 [-7.39, +14.65] | 1.0000 | **no difference, bounded** | 17 / 16 / 43 |
+| G-cen − F | shape: A's vs regular depth 5, k-means top | +5.78 [-1.11, +12.80] | [+0.10, +11.59] | 0.0 | 10.0 | 0.1118 | 1.0000 | **suggestive** | +10.09 [+1.21, +19.19] | 0.4680 | **suggestive** | 21 / 12 / 43 |
+| G-desc − G-cen | clustering vectors: description embeddings vs centroids | -12.18 [-20.87, -4.10] | [-19.32, -5.43] | 19.3 | 12.0 | 0.0047 | 0.0893 | **suggestive** | -16.45 [-27.30, -5.92] | 0.0816 | **suggestive** | 13 / 24 / 39 |
+| H − G-cen | k-means bottom groups under a k-means top, A's shape | -4.08 [-12.64, +4.10] | [-11.22, +2.71] | 11.2 | 11.9 | 0.3416 | 1.0000 | **no difference, bounded** | -1.17 [-12.14, +9.65] | 1.0000 | **no difference, bounded** | 21 / 22 / 33 |
+| R − G-cen | random vs k-means placement | -14.35 [-22.92, -6.22] | [-21.51, -7.46] | 21.5 | 11.9 | 0.0007 | 0.0175 | **established** | -23.09 [-36.25, -9.49] | 0.0147 | **established** | 13 / 29 / 34 |
+| H − C5 | all k-means: A's shape and sizes vs regular depth 5 | +8.00 [+1.81, +14.22] | [+2.85, +13.13] | 0.0 | 8.8 | 0.0140 | 0.2380 | **suggestive** | +13.16 [+3.40, +22.92] | 0.2240 | **suggestive** | 21 / 13 / 42 |
+
+Labels: established = Holm p < 0.05 over the family; suggestive = not established but the 95% or 90% CI excludes 0; no difference, bounded = the 90% CI includes 0, and a loss larger than "loss ruled out beyond" is rejected by a one-sided test at 5%. p: paired sign-flip permutation test (10,000 flips, seed 0). MDE = 2.80 × SD / √76.

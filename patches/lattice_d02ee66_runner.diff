@@ -1,0 +1,90 @@
+diff --git a/src/hyperparams.py b/src/hyperparams.py
+index c540d60..5ce372c 100644
+--- a/src/hyperparams.py
++++ b/src/hyperparams.py
+@@ -86,6 +86,12 @@ class HyperParams(argparse.Namespace):
+         parser.add_argument('--load_existing', default=False, action='store_true') 
+         parser.add_argument('--num_threads', type=int, default=os.cpu_count())
+         parser.add_argument('--suffix', type=str, default='')
++        # lattice_trees pilot additions (all default off, so default runs and their file names are unchanged)
++        parser.add_argument('--run_seed', type=int, default=None, help='re-seed numpy and torch after import (run.py seeds numpy with 42)')
++        parser.add_argument('--llm_temperature', type=float, default=None)
++        parser.add_argument('--llm_max_tokens', type=int, default=None)
++        parser.add_argument('--structured_output', default=False, action='store_true', help='vllm: constrain output to the traversal JSON schema')
++        parser.add_argument('--calibrated_beam', default=False, action='store_true', help='build path relevance from calibrated scores instead of raw local_relevance')
+         
+         # Parse arguments
+         parsed_args = parser.parse_args(args.split() if args else None)
+diff --git a/src/llm_apis.py b/src/llm_apis.py
+index 34b3de7..e23ed4a 100644
+--- a/src/llm_apis.py
++++ b/src/llm_apis.py
+@@ -686,10 +686,11 @@ class VllmAPI(LanguageModelAPI):
+             # Prepare extra_body for guided generation
+             extra_body = config_params.get('extra_body', {})
+ 
++            # vLLM >= 0.12 takes `structured_outputs`; the old `guided_json` key is silently ignored by its server
+             if isinstance(response_schema, dict):
+-                extra_body['guided_json'] = response_schema
++                extra_body['structured_outputs'] = {'json': response_schema}
+             elif isinstance(response_schema, str):
+-                extra_body['guided_json'] = json.loads(response_schema)
++                extra_body['structured_outputs'] = {'json': json.loads(response_schema)}
+ 
+             # Optionally specify the backend (outlines, lm-format-enforcer, or xgrammar)
+             # If not specified, vLLM will use its default
+diff --git a/src/run.py b/src/run.py
+index be61508..2550c01 100644
+--- a/src/run.py
++++ b/src/run.py
+@@ -32,6 +32,10 @@ np.random.seed(42)
+ 
+ #region Setup
+ hp = HyperParams.from_args()
++if hp.RUN_SEED is not None:
++    import torch
++    np.random.seed(hp.RUN_SEED)
++    torch.manual_seed(hp.RUN_SEED)
+ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ RESULTS_DIR = f'{BASE_DIR}/results/{hp.DATASET}/{hp.SUBSET}/'
+ os.makedirs(RESULTS_DIR, exist_ok=True)
+@@ -73,13 +77,16 @@ llm_api_kwargs = {
+     'response_schema': get_traversal_prompt_response_constraint(bool(hp.REASONING_IN_TRAVERSAL_PROMPT)),
+     'staggering_delay': hp.LLM_API_STAGGERING_DELAY,
+     # 'temperature': 0.8,
++    **({'temperature': hp.LLM_TEMPERATURE} if hp.LLM_TEMPERATURE is not None else {}),
++    **({'max_tokens': hp.LLM_MAX_TOKENS} if hp.LLM_MAX_TOKENS is not None else {}),
+     'thinking_config': types.ThinkingConfig(thinking_budget=hp.REASONING_IN_TRAVERSAL_PROMPT),
+ }
+ 
+ if hp.LLM_API_BACKEND == 'vllm':
+     llm_api_kwargs.pop('response_mime_type')
+     llm_api_kwargs.pop('thinking_config')
+-    llm_api_kwargs.pop('response_schema')
++    if not hp.STRUCTURED_OUTPUT:
++        llm_api_kwargs.pop('response_schema')
+ 
+ if hp.LOAD_EXISTING and os.path.exists(f'{RESULTS_DIR}/all_eval_sample_dicts-{hp}.pkl'):
+   all_eval_samples, all_eval_metric_dfs = load_exp(RESULTS_DIR, hp, semantic_root_node, node_registry, logger)
+diff --git a/src/tree_objects.py b/src/tree_objects.py
+index 3e8f223..715b1a1 100644
+--- a/src/tree_objects.py
++++ b/src/tree_objects.py
+@@ -239,6 +239,7 @@ class InferSample(object):
+     self.max_rerank_size = max_rerank_size
+     self.num_iters = 0
+     self.search_with_path_relevance = hp.SEARCH_WITH_PATH_RELEVANCE
++    self.calibrated_beam = bool(hp.CALIBRATED_BEAM)
+     self.num_leaf_calib = hp.NUM_LEAF_CALIB
+     self.logger = logger
+ 
+@@ -402,6 +403,9 @@ class InferSample(object):
+   def update_relevances(self, node):
+     if node.parent:
+       node.calibrated_relevance = float(self.calib_model.theta[node.registry_idx])
++      if self.calibrated_beam:
++        # parents are updated before children (top-down recursion), so the parent's path relevance is already calibrated
++        node.path_relevance = chain_path_rel_fn(node.calibrated_relevance * (not node.excluded), node.parent.path_relevance, node.relevance_chain_factor)
+ 
+     if node.child:
+       for child in node.child:

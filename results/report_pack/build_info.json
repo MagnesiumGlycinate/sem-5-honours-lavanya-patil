@@ -1,0 +1,26 @@
+{
+ "command": "build_report_pack.py",
+ "tht_runs": [
+  "A",
+  "A2",
+  "D",
+  "B",
+  "E",
+  "F",
+  "C5",
+  "C",
+  "Gcen",
+  "Gcen2",
+  "Gdesc",
+  "H",
+  "R"
+ ],
+ "bio_round6_runs": [
+  "HYB",
+  "HYG",
+  "HYR",
+  "HYF"
+ ],
+ "n_labelled_claims": 184,
+ "n_measurements": 23
+}

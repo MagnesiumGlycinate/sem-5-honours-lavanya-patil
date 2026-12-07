@@ -1,0 +1,10 @@
+1. Setup: biology replication of rounds 4–5, all 103 queries, round-2 protocol (Qwen3.5-4B, T=0, structured outputs, seed 0); four trees keeping the released hybrid tree's (HY) 2,055 leaf groups and descriptions, upper nodes described by Qwen3.5-4B; GPUs 1 and 2 (GPU 0 untouched), Dec 6 23:57 → Dec 7 05:58; all four runs exit 0, parse failures 0.6–1.4%.
+2. Trees (asserted: every document once, leaf groups and descriptions == HY): B-bio = HY's placement (reference); G-cen-bio = k-means on centroids in HY's topology; R-bio = random placement (seed 0); F-bio = regular 16/280/759 shape with k-means placement.
+3. LLM walker nDCG@10 / Recall@100: HY 59.76 / 76.53, B-bio 56.25 / 75.64, G-cen-bio 48.62 / 62.88, F-bio 50.31 / 64.71, R-bio 28.41 / 33.38 (paired bootstrap, 10,000 resamples, seed 0).
+4. Random placement replicates [established]: R-bio − B-bio −27.84 [−36.30, −19.34], R-bio − G-cen-bio −20.21 [−29.36, −10.90]; first-level wrong turns 29 vs 5 of 103.
+5. k-means placement does not replicate: G-cen-bio − B-bio −7.64 [−14.45, −0.95] nDCG@10 [suggestive, Holm p 0.12], −12.75 [−20.99, −4.58] Recall@100 [established], vs +0.58 on ThT [bounded].
+6. No shape effect on biology: G-cen-bio − F-bio −1.70 [−8.40, +4.88] [bounded, loss > 7.3 ruled out]; F-bio − B-bio −5.94 nDCG@10 [suggestive], −10.93 Recall@100 [established], like F − B on ThT (pooled −5.54, Q = 0.04).
+7. Upper-node description writer: B-bio − HY −3.50 [−8.10, +0.94] [bounded, loss > 7.3 ruled out]; the 4B walker did not gain from its own model's text here.
+8. Mechanism: oracle 100% of gold by N = 7–9 on all four trees [established]; G-cen-bio's losses are at depth 2 (15 vs 9 queries) rather than depth 1 (4 vs 5); its centroid embedding walker shows no loss [bounded], so cheap checks did not foresee it.
+9. Evidence labels now cover every finding in STUDY_REPORT.md and report_pack/claims.md (58 established, 69 bounded, 57 suggestive; 23 unlabelled measurements); headline uses only established and bounded findings.
+10. Cost: upper descriptions 0.39–0.62 GPU-h per tree, LLM runs 129–165 min, ≈ 11.2 GPU-h for round 6 (≈ 87 GPU-h for the project).

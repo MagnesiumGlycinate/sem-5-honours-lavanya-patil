@@ -1,0 +1,109 @@
+{
+ "command": "part3_paired.py",
+ "bootstrap_seed": 0,
+ "bootstrap_samples": 10000,
+ "pairs": [
+  {
+   "subset": "biology",
+   "tree_a": "bottom-up",
+   "tree_b": "hybrid",
+   "metric": "nDCG@10",
+   "n": 50,
+   "mean_a": 55.808867642603616,
+   "mean_b": 59.38620863907661,
+   "diff_b_minus_a": 3.577340996472989,
+   "se": 4.652277001914811,
+   "ci95_bootstrap": [
+    -5.44382256189531,
+    12.515042079924289
+   ],
+   "queries_b_better": 21,
+   "queries_a_better": 16
+  },
+  {
+   "subset": "biology",
+   "tree_a": "bottom-up",
+   "tree_b": "hybrid",
+   "metric": "Recall@100",
+   "n": 50,
+   "mean_a": 77.11111111111111,
+   "mean_b": 79.44444444444444,
+   "diff_b_minus_a": 2.333333333333333,
+   "se": 4.269811765992361,
+   "ci95_bootstrap": [
+    -5.733333333333333,
+    10.700833333333321
+   ],
+   "queries_b_better": 9,
+   "queries_a_better": 6
+  },
+  {
+   "subset": "robotics",
+   "tree_a": "bottom-up",
+   "tree_b": "hybrid",
+   "metric": "nDCG@10",
+   "n": 50,
+   "mean_a": 35.53113916982438,
+   "mean_b": 29.52281029011431,
+   "diff_b_minus_a": -6.008328879710064,
+   "se": 4.747869151932185,
+   "ci95_bootstrap": [
+    -15.224508603177883,
+    3.1496397696456584
+   ],
+   "queries_b_better": 10,
+   "queries_a_better": 19
+  },
+  {
+   "subset": "robotics",
+   "tree_a": "bottom-up",
+   "tree_b": "hybrid",
+   "metric": "Recall@100",
+   "n": 50,
+   "mean_a": 63.13632119514472,
+   "mean_b": 57.24415584415585,
+   "diff_b_minus_a": -5.89216535098888,
+   "se": 7.937070179969432,
+   "ci95_bootstrap": [
+    -21.10516488413547,
+    9.396876114081989
+   ],
+   "queries_b_better": 10,
+   "queries_a_better": 13
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "tree_a": "top-down",
+   "tree_b": "top-down-after-dynamic-updates",
+   "metric": "nDCG@10",
+   "n": 50,
+   "mean_a": 34.12905371094169,
+   "mean_b": 38.43977987605152,
+   "diff_b_minus_a": 4.310726165109826,
+   "se": 2.715199719999596,
+   "ci95_bootstrap": [
+    -0.9945736728587667,
+    9.614958364819868
+   ],
+   "queries_b_better": 13,
+   "queries_a_better": 7
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "tree_a": "top-down",
+   "tree_b": "top-down-after-dynamic-updates",
+   "metric": "Recall@100",
+   "n": 50,
+   "mean_a": 62.0,
+   "mean_b": 65.0,
+   "diff_b_minus_a": 3.0,
+   "se": 4.854808028926832,
+   "ci95_bootstrap": [
+    -6.666666666666665,
+    12.333333333333336
+   ],
+   "queries_b_better": 9,
+   "queries_a_better": 6
+  }
+ ]
+}

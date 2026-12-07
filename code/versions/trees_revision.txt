@@ -1,0 +1,1 @@
+quicktensor/lattice-bright-trees@65694bf4756e802a9402e55eff4bd83240a4ab11

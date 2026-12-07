@@ -1,0 +1,10 @@
+| subset | run | tree | run seed | n queries | nDCG@10 | Recall@100 | nDCG@10 − HY [95% CI] | Recall@100 − HY [95% CI] | label (nDCG@10) | label (Recall@100) | LLM calls | parse failure % | prompt tokens | generated tokens | wall min | run dir |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| biology | HY | hybrid | 0 | 103 | 59.76 | 76.53 | — | — | — | — | 4017 | 0.57 | 13987845 | 2441424 | 152 | results/part3/biology_hybrid_n103_Qwen_Qwen3.5-4B_HY |
+| biology | BU | bottom-up | 0 | 103 | 59.60 | 78.71 | -0.16 [-4.65, +4.33] | +2.18 [-3.17, +7.65] | no difference, bounded (loss > 3.9 ruled out) | no difference, bounded (loss > 2.3 ruled out) | 4017 | 0.25 | 12456985 | 2417515 | 134 | results/part3/biology_bottom-up_n103_Qwen_Qwen3.5-4B_BU |
+| biology | HY2 | hybrid | 1 | 103 | 56.97 | 74.69 | -2.78 [-6.62, +0.79] | -1.84 [-6.34, +2.56] | no difference, bounded (loss > 6.0 ruled out) | no difference, bounded (loss > 5.6 ruled out) | 4017 | 0.82 | 13951642 | 2436891 | 149 | results/part3/biology_hybrid_n103_Qwen_Qwen3.5-4B_HY2 |
+| robotics | HY | hybrid | 0 | 101 | 37.07 | 56.15 | — | — | — | — | 3939 | 0.99 | 12478523 | 2705733 | 242 | results/part3/robotics_hybrid_n101_Qwen_Qwen3.5-4B_HY |
+| robotics | BU | bottom-up | 0 | 101 | 37.81 | 62.63 | +0.74 [-5.67, +7.10] | +6.48 [-1.84, +15.02] | no difference, bounded (loss > 4.7 ruled out) | no difference, bounded (loss > 0.7 ruled out) | 3939 | 1.73 | 13319849 | 2447559 | 182 | results/part3/robotics_bottom-up_n101_Qwen_Qwen3.5-4B_BU |
+| robotics | HY2 | hybrid | 1 | 101 | 36.32 | 60.28 | -0.75 [-7.27, +5.79] | +4.13 [-2.52, +10.86] | no difference, bounded (loss > 6.3 ruled out) | no difference, bounded (loss > 1.5 ruled out) | 3938 | 0.76 | 12394031 | 2684356 | 244 | results/part3/robotics_hybrid_n101_Qwen_Qwen3.5-4B_HY2 |
+
+Released trees, all queries, round-2 protocol. HY2 was added by the seed-1 rule fixed in NEXT.md before the runs (results/round4/seed1_rule_<subset>.json). Paper Table 2 (Qwen3.5-4B): biology 53.3, robotics 31.8.

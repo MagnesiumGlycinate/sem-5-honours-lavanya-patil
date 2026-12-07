@@ -1,0 +1,2383 @@
+{
+ "command": "part2_paired.py",
+ "bootstrap_seed": 0,
+ "bootstrap_samples": 10000,
+ "rows": [
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker bottom-up desc",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 16.34819986347571,
+   "mean_b": 18.968603661999058,
+   "diff_b_minus_a": 2.620403798523347,
+   "se": 3.2206244212774675,
+   "ci95_bootstrap": [
+    -3.4721131585888543,
+    8.870797633899492
+   ],
+   "queries_b_better": 14,
+   "queries_a_better": 7
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker bottom-up desc",
+   "a": "flat dense",
+   "n": 103,
+   "mean_a": 12.949774557642225,
+   "mean_b": 16.95845084577779,
+   "diff_b_minus_a": 4.008676288135561,
+   "se": 1.9770806049904133,
+   "ci95_bootstrap": [
+    0.25508820996066023,
+    7.927840615639804
+   ],
+   "queries_b_better": 28,
+   "queries_a_better": 10
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker bottom-up centroid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 16.34819986347571,
+   "mean_b": 15.39438257527091,
+   "diff_b_minus_a": -0.9538172882048046,
+   "se": 2.152203697484584,
+   "ci95_bootstrap": [
+    -5.6067751964825066,
+    2.7521578415761074
+   ],
+   "queries_b_better": 9,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker bottom-up centroid",
+   "a": "flat dense",
+   "n": 103,
+   "mean_a": 12.949774557642225,
+   "mean_b": 14.712201290524948,
+   "diff_b_minus_a": 1.762426732882722,
+   "se": 1.5781664995591214,
+   "ci95_bootstrap": [
+    -1.3792145220565428,
+    4.764235302689732
+   ],
+   "queries_b_better": 21,
+   "queries_a_better": 10
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker hybrid desc",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 16.34819986347571,
+   "mean_b": 15.752179538985162,
+   "diff_b_minus_a": -0.5960203244905492,
+   "se": 2.976371742233259,
+   "ci95_bootstrap": [
+    -6.60531036570684,
+    5.006374796865521
+   ],
+   "queries_b_better": 12,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker hybrid desc",
+   "a": "flat dense",
+   "n": 103,
+   "mean_a": 12.949774557642225,
+   "mean_b": 17.57752002660895,
+   "diff_b_minus_a": 4.627745468966726,
+   "se": 1.9178509198142364,
+   "ci95_bootstrap": [
+    0.7126113174825195,
+    8.306934955537406
+   ],
+   "queries_b_better": 31,
+   "queries_a_better": 9
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker hybrid centroid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 16.34819986347571,
+   "mean_b": 12.855659570858915,
+   "diff_b_minus_a": -3.4925402926167974,
+   "se": 2.2149563640452405,
+   "ci95_bootstrap": [
+    -8.1864155885461,
+    0.4245924260920597
+   ],
+   "queries_b_better": 8,
+   "queries_a_better": 11
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker hybrid centroid",
+   "a": "flat dense",
+   "n": 103,
+   "mean_a": 12.949774557642225,
+   "mean_b": 13.563903274927704,
+   "diff_b_minus_a": 0.6141287172854739,
+   "se": 1.635101962669136,
+   "ci95_bootstrap": [
+    -2.5928686451858765,
+    3.770188704800501
+   ],
+   "queries_b_better": 21,
+   "queries_a_better": 14
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker bottom-up desc",
+   "a": "walker bottom-up centroid",
+   "n": 50,
+   "mean_a": 15.39438257527091,
+   "mean_b": 18.968603661999058,
+   "diff_b_minus_a": 3.574221086728152,
+   "se": 2.7168913118957962,
+   "ci95_bootstrap": [
+    -1.1790921866166817,
+    9.321655494707729
+   ],
+   "queries_b_better": 13,
+   "queries_a_better": 5
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker bottom-up desc",
+   "a": "walker bottom-up centroid",
+   "n": 103,
+   "mean_a": 14.712201290524948,
+   "mean_b": 16.95845084577779,
+   "diff_b_minus_a": 2.246249555252839,
+   "se": 1.9594686628635871,
+   "ci95_bootstrap": [
+    -1.4535194370526208,
+    6.212084760208064
+   ],
+   "queries_b_better": 22,
+   "queries_a_better": 14
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker hybrid desc",
+   "a": "walker hybrid centroid",
+   "n": 50,
+   "mean_a": 12.855659570858915,
+   "mean_b": 15.752179538985162,
+   "diff_b_minus_a": 2.896519968126248,
+   "se": 2.339924751440315,
+   "ci95_bootstrap": [
+    -1.5659860624703632,
+    7.390795384522927
+   ],
+   "queries_b_better": 12,
+   "queries_a_better": 4
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker hybrid desc",
+   "a": "walker hybrid centroid",
+   "n": 103,
+   "mean_a": 13.563903274927704,
+   "mean_b": 17.57752002660895,
+   "diff_b_minus_a": 4.01361675168125,
+   "se": 1.6320914986077824,
+   "ci95_bootstrap": [
+    0.7679616115114203,
+    7.231389535237089
+   ],
+   "queries_b_better": 28,
+   "queries_a_better": 10
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker hybrid desc",
+   "a": "walker bottom-up desc",
+   "n": 50,
+   "mean_a": 18.968603661999058,
+   "mean_b": 15.752179538985162,
+   "diff_b_minus_a": -3.2164241230138964,
+   "se": 2.6317942158236463,
+   "ci95_bootstrap": [
+    -8.87285183560809,
+    1.1738332862590004
+   ],
+   "queries_b_better": 5,
+   "queries_a_better": 7
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker hybrid desc",
+   "a": "walker bottom-up desc",
+   "n": 103,
+   "mean_a": 16.95845084577779,
+   "mean_b": 17.57752002660895,
+   "diff_b_minus_a": 0.6190691808311648,
+   "se": 1.7377632442088715,
+   "ci95_bootstrap": [
+    -2.894487696802562,
+    3.8752455554880347
+   ],
+   "queries_b_better": 17,
+   "queries_a_better": 11
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker hybrid centroid",
+   "a": "walker bottom-up centroid",
+   "n": 50,
+   "mean_a": 15.39438257527091,
+   "mean_b": 12.855659570858915,
+   "diff_b_minus_a": -2.538723004411993,
+   "se": 1.4730088242622026,
+   "ci95_bootstrap": [
+    -5.537459980115095,
+    0.08360012278559496
+   ],
+   "queries_b_better": 9,
+   "queries_a_better": 7
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker hybrid centroid",
+   "a": "walker bottom-up centroid",
+   "n": 103,
+   "mean_a": 14.712201290524948,
+   "mean_b": 13.563903274927704,
+   "diff_b_minus_a": -1.1482980155972473,
+   "se": 1.4056090805611903,
+   "ci95_bootstrap": [
+    -3.788540359251099,
+    1.6060222739033363
+   ],
+   "queries_b_better": 16,
+   "queries_a_better": 12
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker bottom-up centroid",
+   "a": "walker placebo centroid",
+   "n": 50,
+   "mean_a": 0.0,
+   "mean_b": 15.39438257527091,
+   "diff_b_minus_a": 15.39438257527091,
+   "se": 3.442338797636691,
+   "ci95_bootstrap": [
+    9.094584748942106,
+    22.42039126520601
+   ],
+   "queries_b_better": 19,
+   "queries_a_better": 0
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker bottom-up centroid",
+   "a": "walker placebo centroid",
+   "n": 103,
+   "mean_a": 0.8644466504777686,
+   "mean_b": 14.712201290524948,
+   "diff_b_minus_a": 13.84775464004718,
+   "se": 2.425371945786142,
+   "ci95_bootstrap": [
+    9.32648521610573,
+    18.69248626650423
+   ],
+   "queries_b_better": 37,
+   "queries_a_better": 2
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker hybrid centroid",
+   "a": "walker placebo centroid",
+   "n": 50,
+   "mean_a": 0.0,
+   "mean_b": 12.855659570858915,
+   "diff_b_minus_a": 12.855659570858915,
+   "se": 3.522777072556295,
+   "ci95_bootstrap": [
+    6.473660256585284,
+    20.193106531666324
+   ],
+   "queries_b_better": 14,
+   "queries_a_better": 0
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker hybrid centroid",
+   "a": "walker placebo centroid",
+   "n": 103,
+   "mean_a": 0.8644466504777686,
+   "mean_b": 13.563903274927704,
+   "diff_b_minus_a": 12.699456624449933,
+   "se": 2.487077433880309,
+   "ci95_bootstrap": [
+    8.042041230882843,
+    17.77292612387175
+   ],
+   "queries_b_better": 30,
+   "queries_a_better": 2
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "LLM bottom-up",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 16.34819986347571,
+   "mean_b": 55.808867642603616,
+   "diff_b_minus_a": 39.460667779127895,
+   "se": 5.903891306020537,
+   "ci95_bootstrap": [
+    28.089837084780935,
+    50.91666704760053
+   ],
+   "queries_b_better": 38,
+   "queries_a_better": 5
+  },
+  {
+   "subset": "biology",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "LLM hybrid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 16.34819986347571,
+   "mean_b": 59.38620863907661,
+   "diff_b_minus_a": 43.038008775600886,
+   "se": 5.956821436807378,
+   "ci95_bootstrap": [
+    31.476270451733043,
+    54.289795353823855
+   ],
+   "queries_b_better": 40,
+   "queries_a_better": 4
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker bottom-up desc",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 45.213945119208276,
+   "mean_b": 43.9051282051282,
+   "diff_b_minus_a": -1.308816914080072,
+   "se": 5.665323301675383,
+   "ci95_bootstrap": [
+    -12.378482905982906,
+    9.656432748538009
+   ],
+   "queries_b_better": 11,
+   "queries_a_better": 12
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker bottom-up desc",
+   "a": "flat dense",
+   "n": 103,
+   "mean_a": 43.28346850447004,
+   "mean_b": 42.94747323873537,
+   "diff_b_minus_a": -0.3359952657346623,
+   "se": 3.858280342247394,
+   "ci95_bootstrap": [
+    -7.76217495599841,
+    7.210707290069835
+   ],
+   "queries_b_better": 25,
+   "queries_a_better": 23
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker bottom-up centroid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 45.213945119208276,
+   "mean_b": 49.737381916329284,
+   "diff_b_minus_a": 4.523436797121009,
+   "se": 4.545045703068564,
+   "ci95_bootstrap": [
+    -4.163785425101214,
+    13.428130904183533
+   ],
+   "queries_b_better": 13,
+   "queries_a_better": 7
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker bottom-up centroid",
+   "a": "flat dense",
+   "n": 103,
+   "mean_a": 43.28346850447004,
+   "mean_b": 48.853098017635574,
+   "diff_b_minus_a": 5.5696295131655384,
+   "se": 3.278192991437404,
+   "ci95_bootstrap": [
+    -0.7220467071961696,
+    11.992871578685326
+   ],
+   "queries_b_better": 31,
+   "queries_a_better": 13
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker hybrid desc",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 45.213945119208276,
+   "mean_b": 32.561268556005395,
+   "diff_b_minus_a": -12.65267656320288,
+   "se": 5.796976708666411,
+   "ci95_bootstrap": [
+    -23.885526315789477,
+    -1.3409514170040489
+   ],
+   "queries_b_better": 8,
+   "queries_a_better": 19
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker hybrid desc",
+   "a": "flat dense",
+   "n": 103,
+   "mean_a": 43.28346850447004,
+   "mean_b": 39.43103651586022,
+   "diff_b_minus_a": -3.8524319886098115,
+   "se": 3.653087843630171,
+   "ci95_bootstrap": [
+    -10.921709106909669,
+    3.0957880761151046
+   ],
+   "queries_b_better": 21,
+   "queries_a_better": 27
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker hybrid centroid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 45.213945119208276,
+   "mean_b": 34.447908232118756,
+   "diff_b_minus_a": -10.766036887089518,
+   "se": 5.85130614923495,
+   "ci95_bootstrap": [
+    -22.02575910931174,
+    0.24112685560054
+   ],
+   "queries_b_better": 8,
+   "queries_a_better": 17
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker hybrid centroid",
+   "a": "flat dense",
+   "n": 103,
+   "mean_a": 43.28346850447004,
+   "mean_b": 40.13652503177286,
+   "diff_b_minus_a": -3.1469434726971763,
+   "se": 4.207886675215619,
+   "ci95_bootstrap": [
+    -11.173450881997125,
+    5.045688226353786
+   ],
+   "queries_b_better": 26,
+   "queries_a_better": 27
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker bottom-up desc",
+   "a": "walker bottom-up centroid",
+   "n": 50,
+   "mean_a": 49.737381916329284,
+   "mean_b": 43.9051282051282,
+   "diff_b_minus_a": -5.83225371120108,
+   "se": 5.2463312899096035,
+   "ci95_bootstrap": [
+    -16.658087044534412,
+    4.000026990553306
+   ],
+   "queries_b_better": 8,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker bottom-up desc",
+   "a": "walker bottom-up centroid",
+   "n": 103,
+   "mean_a": 48.853098017635574,
+   "mean_b": 42.94747323873537,
+   "diff_b_minus_a": -5.905624778900201,
+   "se": 3.686306178843427,
+   "ci95_bootstrap": [
+    -13.098194515414749,
+    1.1903554629666013
+   ],
+   "queries_b_better": 12,
+   "queries_a_better": 17
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker hybrid desc",
+   "a": "walker hybrid centroid",
+   "n": 50,
+   "mean_a": 34.447908232118756,
+   "mean_b": 32.561268556005395,
+   "diff_b_minus_a": -1.8866396761133593,
+   "se": 4.908077303011463,
+   "ci95_bootstrap": [
+    -11.308114035087716,
+    7.475860323886635
+   ],
+   "queries_b_better": 6,
+   "queries_a_better": 9
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker hybrid desc",
+   "a": "walker hybrid centroid",
+   "n": 103,
+   "mean_a": 40.13652503177286,
+   "mean_b": 39.43103651586022,
+   "diff_b_minus_a": -0.7054885159126337,
+   "se": 4.111887148979592,
+   "ci95_bootstrap": [
+    -8.782298586271503,
+    7.216990618817393
+   ],
+   "queries_b_better": 14,
+   "queries_a_better": 18
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker hybrid desc",
+   "a": "walker bottom-up desc",
+   "n": 50,
+   "mean_a": 43.9051282051282,
+   "mean_b": 32.561268556005395,
+   "diff_b_minus_a": -11.343859649122805,
+   "se": 5.730096427005593,
+   "ci95_bootstrap": [
+    -22.800263157894737,
+    -0.4
+   ],
+   "queries_b_better": 4,
+   "queries_a_better": 13
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker hybrid desc",
+   "a": "walker bottom-up desc",
+   "n": 103,
+   "mean_a": 42.94747323873537,
+   "mean_b": 39.43103651586022,
+   "diff_b_minus_a": -3.5164367228751483,
+   "se": 3.9473628745655263,
+   "ci95_bootstrap": [
+    -11.235138817918582,
+    3.97547266223812
+   ],
+   "queries_b_better": 13,
+   "queries_a_better": 18
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker hybrid centroid",
+   "a": "walker bottom-up centroid",
+   "n": 50,
+   "mean_a": 49.737381916329284,
+   "mean_b": 34.447908232118756,
+   "diff_b_minus_a": -15.289473684210526,
+   "se": 5.215651603766691,
+   "ci95_bootstrap": [
+    -25.93390350877193,
+    -5.945307017543865
+   ],
+   "queries_b_better": 5,
+   "queries_a_better": 12
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker hybrid centroid",
+   "a": "walker bottom-up centroid",
+   "n": 103,
+   "mean_a": 48.853098017635574,
+   "mean_b": 40.13652503177286,
+   "diff_b_minus_a": -8.716572985862715,
+   "se": 3.9647136752995893,
+   "ci95_bootstrap": [
+    -16.257026060296372,
+    -0.944345086016013
+   ],
+   "queries_b_better": 14,
+   "queries_a_better": 22
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker bottom-up centroid",
+   "a": "walker placebo centroid",
+   "n": 50,
+   "mean_a": 0.0,
+   "mean_b": 49.737381916329284,
+   "diff_b_minus_a": 49.737381916329284,
+   "se": 6.192634691699898,
+   "ci95_bootstrap": [
+    37.63321524966262,
+    61.791329284750326
+   ],
+   "queries_b_better": 32,
+   "queries_a_better": 0
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker bottom-up centroid",
+   "a": "walker placebo centroid",
+   "n": 103,
+   "mean_a": 1.2135922330097086,
+   "mean_b": 48.853098017635574,
+   "diff_b_minus_a": 47.63950578462587,
+   "se": 4.60320913202657,
+   "ci95_bootstrap": [
+    38.527401635155854,
+    56.51884916735453
+   ],
+   "queries_b_better": 63,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker hybrid centroid",
+   "a": "walker placebo centroid",
+   "n": 50,
+   "mean_a": 0.0,
+   "mean_b": 34.447908232118756,
+   "diff_b_minus_a": 34.447908232118756,
+   "se": 5.930046031244828,
+   "ci95_bootstrap": [
+    23.081241565452093,
+    46.096008771929824
+   ],
+   "queries_b_better": 24,
+   "queries_a_better": 0
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker hybrid centroid",
+   "a": "walker placebo centroid",
+   "n": 103,
+   "mean_a": 1.2135922330097086,
+   "mean_b": 40.13652503177286,
+   "diff_b_minus_a": 38.92293279876315,
+   "se": 4.59514816465963,
+   "ci95_bootstrap": [
+    29.9257432228817,
+    47.73637206346711
+   ],
+   "queries_b_better": 51,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "LLM bottom-up",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 45.213945119208276,
+   "mean_b": 77.11111111111111,
+   "diff_b_minus_a": 31.89716599190284,
+   "se": 6.5251541880424,
+   "ci95_bootstrap": [
+    19.065350877192984,
+    44.29755060728745
+   ],
+   "queries_b_better": 28,
+   "queries_a_better": 6
+  },
+  {
+   "subset": "biology",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "LLM hybrid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 45.213945119208276,
+   "mean_b": 79.44444444444444,
+   "diff_b_minus_a": 34.23049932523617,
+   "se": 6.624878730540768,
+   "ci95_bootstrap": [
+    21.464095816464237,
+    47.08992914979757
+   ],
+   "queries_b_better": 30,
+   "queries_a_better": 5
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker bottom-up desc",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 11.293585293416585,
+   "mean_b": 16.684312807567512,
+   "diff_b_minus_a": 5.390727514150926,
+   "se": 2.4802982494750925,
+   "ci95_bootstrap": [
+    0.7572528894092635,
+    10.348384868286155
+   ],
+   "queries_b_better": 14,
+   "queries_a_better": 3
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker bottom-up desc",
+   "a": "flat dense",
+   "n": 101,
+   "mean_a": 12.376587356377785,
+   "mean_b": 16.146503343648728,
+   "diff_b_minus_a": 3.769915987270944,
+   "se": 1.6201464545188813,
+   "ci95_bootstrap": [
+    0.7222998831648519,
+    6.996074524520624
+   ],
+   "queries_b_better": 22,
+   "queries_a_better": 7
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker bottom-up centroid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 11.293585293416585,
+   "mean_b": 13.526280737383447,
+   "diff_b_minus_a": 2.232695443966861,
+   "se": 3.2874767345370053,
+   "ci95_bootstrap": [
+    -4.174563358909064,
+    8.525804400725347
+   ],
+   "queries_b_better": 12,
+   "queries_a_better": 5
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker bottom-up centroid",
+   "a": "flat dense",
+   "n": 101,
+   "mean_a": 12.376587356377785,
+   "mean_b": 14.085622528043055,
+   "diff_b_minus_a": 1.7090351716652714,
+   "se": 2.31755194318632,
+   "ci95_bootstrap": [
+    -2.9157471871699148,
+    6.116018908128796
+   ],
+   "queries_b_better": 24,
+   "queries_a_better": 11
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker hybrid desc",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 11.293585293416585,
+   "mean_b": 13.744624889026646,
+   "diff_b_minus_a": 2.451039595610058,
+   "se": 2.551957590559486,
+   "ci95_bootstrap": [
+    -2.559092401722532,
+    7.47259844615678
+   ],
+   "queries_b_better": 11,
+   "queries_a_better": 4
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker hybrid desc",
+   "a": "flat dense",
+   "n": 101,
+   "mean_a": 12.376587356377785,
+   "mean_b": 15.171102714033237,
+   "diff_b_minus_a": 2.794515357655453,
+   "se": 1.6245861927444305,
+   "ci95_bootstrap": [
+    -0.3206687649417696,
+    5.949617175570607
+   ],
+   "queries_b_better": 20,
+   "queries_a_better": 7
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker hybrid centroid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 11.293585293416585,
+   "mean_b": 16.363723236984068,
+   "diff_b_minus_a": 5.07013794356748,
+   "se": 2.8960303598442114,
+   "ci95_bootstrap": [
+    -0.45608851200615924,
+    10.83297302094358
+   ],
+   "queries_b_better": 14,
+   "queries_a_better": 5
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker hybrid centroid",
+   "a": "flat dense",
+   "n": 101,
+   "mean_a": 12.376587356377785,
+   "mean_b": 16.201118283266283,
+   "diff_b_minus_a": 3.824530926888496,
+   "se": 1.9128558385641412,
+   "ci95_bootstrap": [
+    0.12500097005586872,
+    7.500776665311874
+   ],
+   "queries_b_better": 25,
+   "queries_a_better": 9
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker bottom-up desc",
+   "a": "walker bottom-up centroid",
+   "n": 50,
+   "mean_a": 13.526280737383447,
+   "mean_b": 16.684312807567512,
+   "diff_b_minus_a": 3.1580320701840656,
+   "se": 4.14793178902547,
+   "ci95_bootstrap": [
+    -4.724403614870256,
+    11.201134424470204
+   ],
+   "queries_b_better": 12,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker bottom-up desc",
+   "a": "walker bottom-up centroid",
+   "n": 101,
+   "mean_a": 14.085622528043055,
+   "mean_b": 16.146503343648728,
+   "diff_b_minus_a": 2.0608808156056724,
+   "se": 2.5951887192927496,
+   "ci95_bootstrap": [
+    -2.78593700558511,
+    7.255804258416941
+   ],
+   "queries_b_better": 19,
+   "queries_a_better": 18
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker hybrid desc",
+   "a": "walker hybrid centroid",
+   "n": 50,
+   "mean_a": 16.363723236984068,
+   "mean_b": 13.744624889026646,
+   "diff_b_minus_a": -2.619098347957423,
+   "se": 2.5531408340220465,
+   "ci95_bootstrap": [
+    -7.832220917802043,
+    2.037380070009387
+   ],
+   "queries_b_better": 7,
+   "queries_a_better": 10
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker hybrid desc",
+   "a": "walker hybrid centroid",
+   "n": 101,
+   "mean_a": 16.201118283266283,
+   "mean_b": 15.171102714033237,
+   "diff_b_minus_a": -1.0300155692330433,
+   "se": 1.8753876130390674,
+   "ci95_bootstrap": [
+    -4.640723102248164,
+    2.634718593605053
+   ],
+   "queries_b_better": 12,
+   "queries_a_better": 18
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker hybrid desc",
+   "a": "walker bottom-up desc",
+   "n": 50,
+   "mean_a": 16.684312807567512,
+   "mean_b": 13.744624889026646,
+   "diff_b_minus_a": -2.939687918540868,
+   "se": 1.9836428234213352,
+   "ci95_bootstrap": [
+    -7.225821544645741,
+    0.4391959988732193
+   ],
+   "queries_b_better": 5,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker hybrid desc",
+   "a": "walker bottom-up desc",
+   "n": 101,
+   "mean_a": 16.146503343648728,
+   "mean_b": 15.171102714033237,
+   "diff_b_minus_a": -0.9754006296154907,
+   "se": 1.0839222729821467,
+   "ci95_bootstrap": [
+    -3.2336391416402503,
+    0.9060883194033508
+   ],
+   "queries_b_better": 11,
+   "queries_a_better": 11
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker hybrid centroid",
+   "a": "walker bottom-up centroid",
+   "n": 50,
+   "mean_a": 13.526280737383447,
+   "mean_b": 16.363723236984068,
+   "diff_b_minus_a": 2.8374424996006207,
+   "se": 3.030202594570756,
+   "ci95_bootstrap": [
+    -2.5095515270949753,
+    9.061967843714221
+   ],
+   "queries_b_better": 9,
+   "queries_a_better": 7
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker hybrid centroid",
+   "a": "walker bottom-up centroid",
+   "n": 101,
+   "mean_a": 14.085622528043055,
+   "mean_b": 16.201118283266283,
+   "diff_b_minus_a": 2.115495755223225,
+   "se": 2.078950974924622,
+   "ci95_bootstrap": [
+    -1.7131953680601077,
+    6.331033776973389
+   ],
+   "queries_b_better": 17,
+   "queries_a_better": 15
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker bottom-up centroid",
+   "a": "walker placebo centroid",
+   "n": 50,
+   "mean_a": 1.2262943855309167,
+   "mean_b": 13.526280737383447,
+   "diff_b_minus_a": 12.299986351852532,
+   "se": 3.9750710102406717,
+   "ci95_bootstrap": [
+    5.102118133186472,
+    20.489501504264908
+   ],
+   "queries_b_better": 15,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker bottom-up centroid",
+   "a": "walker placebo centroid",
+   "n": 101,
+   "mean_a": 0.6070764284806518,
+   "mean_b": 14.085622528043055,
+   "diff_b_minus_a": 13.478546099562402,
+   "se": 2.8472842605588697,
+   "ci95_bootstrap": [
+    8.200052724238327,
+    19.153647734560018
+   ],
+   "queries_b_better": 29,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker hybrid centroid",
+   "a": "walker placebo centroid",
+   "n": 50,
+   "mean_a": 1.2262943855309167,
+   "mean_b": 16.363723236984068,
+   "diff_b_minus_a": 15.137428851453153,
+   "se": 4.4891142719605375,
+   "ci95_bootstrap": [
+    6.932431510935486,
+    24.412435664077215
+   ],
+   "queries_b_better": 16,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker hybrid centroid",
+   "a": "walker placebo centroid",
+   "n": 101,
+   "mean_a": 0.6070764284806518,
+   "mean_b": 16.201118283266283,
+   "diff_b_minus_a": 15.594041854785628,
+   "se": 3.117263956467644,
+   "ci95_bootstrap": [
+    9.828285392530022,
+    21.824690703038435
+   ],
+   "queries_b_better": 31,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "LLM bottom-up",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 11.293585293416585,
+   "mean_b": 35.53113916982438,
+   "diff_b_minus_a": 24.23755387640779,
+   "se": 6.292992605209342,
+   "ci95_bootstrap": [
+    12.016995105615669,
+    36.66214503915728
+   ],
+   "queries_b_better": 24,
+   "queries_a_better": 6
+  },
+  {
+   "subset": "robotics",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "LLM hybrid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 11.293585293416585,
+   "mean_b": 29.52281029011431,
+   "diff_b_minus_a": 18.22922499669773,
+   "se": 5.471578679726536,
+   "ci95_bootstrap": [
+    7.8908830655230515,
+    28.846599508282388
+   ],
+   "queries_b_better": 22,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker bottom-up desc",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 37.08424843130726,
+   "mean_b": 50.33406593406594,
+   "diff_b_minus_a": 13.24981750275868,
+   "se": 7.635336605830481,
+   "ci95_bootstrap": [
+    -1.5051031321619552,
+    27.93345068330362
+   ],
+   "queries_b_better": 18,
+   "queries_a_better": 10
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker bottom-up desc",
+   "a": "flat dense",
+   "n": 101,
+   "mean_a": 34.23462083333953,
+   "mean_b": 46.01616173252748,
+   "diff_b_minus_a": 11.781540899187958,
+   "se": 4.8201578085591015,
+   "ci95_bootstrap": [
+    2.714434888867038,
+    21.05258775177237
+   ],
+   "queries_b_better": 33,
+   "queries_a_better": 18
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker bottom-up centroid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 37.08424843130726,
+   "mean_b": 44.253323147440796,
+   "diff_b_minus_a": 7.169074716133541,
+   "se": 6.683897054217235,
+   "ci95_bootstrap": [
+    -5.854069900687548,
+    19.821921036479853
+   ],
+   "queries_b_better": 16,
+   "queries_a_better": 10
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker bottom-up centroid",
+   "a": "flat dense",
+   "n": 101,
+   "mean_a": 34.23462083333953,
+   "mean_b": 39.65288642632847,
+   "diff_b_minus_a": 5.418265592988948,
+   "se": 4.409317044204111,
+   "ci95_bootstrap": [
+    -3.353063616531874,
+    14.168432082380829
+   ],
+   "queries_b_better": 31,
+   "queries_a_better": 19
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker hybrid desc",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 37.08424843130726,
+   "mean_b": 47.95873015873016,
+   "diff_b_minus_a": 10.874481727422904,
+   "se": 6.9794280809793054,
+   "ci95_bootstrap": [
+    -2.5715384125678256,
+    24.403431029754554
+   ],
+   "queries_b_better": 18,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker hybrid desc",
+   "a": "flat dense",
+   "n": 101,
+   "mean_a": 34.23462083333953,
+   "mean_b": 47.76363350620776,
+   "diff_b_minus_a": 13.529012672868234,
+   "se": 4.826143951833554,
+   "ci95_bootstrap": [
+    4.10332014132247,
+    22.930940893593778
+   ],
+   "queries_b_better": 37,
+   "queries_a_better": 15
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker hybrid centroid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 37.08424843130726,
+   "mean_b": 39.919504025386374,
+   "diff_b_minus_a": 2.8352555940791238,
+   "se": 5.210427637920571,
+   "ci95_bootstrap": [
+    -7.595199490052431,
+    12.720929119899704
+   ],
+   "queries_b_better": 13,
+   "queries_a_better": 9
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker hybrid centroid",
+   "a": "flat dense",
+   "n": 101,
+   "mean_a": 34.23462083333953,
+   "mean_b": 39.04673919234199,
+   "diff_b_minus_a": 4.81211835900246,
+   "se": 3.9538103910952844,
+   "ci95_bootstrap": [
+    -2.9279812596644277,
+    12.410248111107167
+   ],
+   "queries_b_better": 29,
+   "queries_a_better": 18
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker bottom-up desc",
+   "a": "walker bottom-up centroid",
+   "n": 50,
+   "mean_a": 44.253323147440796,
+   "mean_b": 50.33406593406594,
+   "diff_b_minus_a": 6.08074278662514,
+   "se": 8.009218279442543,
+   "ci95_bootstrap": [
+    -9.345844155844155,
+    21.457875457875456
+   ],
+   "queries_b_better": 14,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker bottom-up desc",
+   "a": "walker bottom-up centroid",
+   "n": 101,
+   "mean_a": 39.65288642632847,
+   "mean_b": 46.01616173252748,
+   "diff_b_minus_a": 6.363275306199011,
+   "se": 5.44222246086764,
+   "ci95_bootstrap": [
+    -4.065797820893918,
+    17.04140159491062
+   ],
+   "queries_b_better": 26,
+   "queries_a_better": 18
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker hybrid desc",
+   "a": "walker hybrid centroid",
+   "n": 50,
+   "mean_a": 39.919504025386374,
+   "mean_b": 47.95873015873016,
+   "diff_b_minus_a": 8.039226133343782,
+   "se": 5.920633236378064,
+   "ci95_bootstrap": [
+    -3.0940409916880496,
+    19.55793676911324
+   ],
+   "queries_b_better": 11,
+   "queries_a_better": 5
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker hybrid desc",
+   "a": "walker hybrid centroid",
+   "n": 101,
+   "mean_a": 39.04673919234199,
+   "mean_b": 47.76363350620776,
+   "diff_b_minus_a": 8.716894313865776,
+   "se": 4.279777544789271,
+   "ci95_bootstrap": [
+    0.5473753904155775,
+    17.084264147164554
+   ],
+   "queries_b_better": 21,
+   "queries_a_better": 11
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker hybrid desc",
+   "a": "walker bottom-up desc",
+   "n": 50,
+   "mean_a": 50.33406593406594,
+   "mean_b": 47.95873015873016,
+   "diff_b_minus_a": -2.375335775335775,
+   "se": 5.398541552545431,
+   "ci95_bootstrap": [
+    -12.786324786324785,
+    8.158992673992671
+   ],
+   "queries_b_better": 4,
+   "queries_a_better": 6
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker hybrid desc",
+   "a": "walker bottom-up desc",
+   "n": 101,
+   "mean_a": 46.01616173252748,
+   "mean_b": 47.76363350620776,
+   "diff_b_minus_a": 1.7474717736802767,
+   "se": 4.269532616938397,
+   "ci95_bootstrap": [
+    -6.59192852058315,
+    9.739143702670203
+   ],
+   "queries_b_better": 14,
+   "queries_a_better": 12
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker hybrid centroid",
+   "a": "walker bottom-up centroid",
+   "n": 50,
+   "mean_a": 44.253323147440796,
+   "mean_b": 39.919504025386374,
+   "diff_b_minus_a": -4.333819122054416,
+   "se": 5.759554165610902,
+   "ci95_bootstrap": [
+    -15.52647450588627,
+    6.523964760729458
+   ],
+   "queries_b_better": 7,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker hybrid centroid",
+   "a": "walker bottom-up centroid",
+   "n": 101,
+   "mean_a": 39.65288642632847,
+   "mean_b": 39.04673919234199,
+   "diff_b_minus_a": -0.606147233986488,
+   "se": 3.8741398218199516,
+   "ci95_bootstrap": [
+    -8.252784392854284,
+    6.936636520794934
+   ],
+   "queries_b_better": 15,
+   "queries_a_better": 13
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker bottom-up centroid",
+   "a": "walker placebo centroid",
+   "n": 50,
+   "mean_a": 1.0,
+   "mean_b": 44.253323147440796,
+   "diff_b_minus_a": 43.253323147440796,
+   "se": 6.90407891508146,
+   "ci95_bootstrap": [
+    30.246937866055514,
+    57.12608097784569
+   ],
+   "queries_b_better": 25,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker bottom-up centroid",
+   "a": "walker placebo centroid",
+   "n": 101,
+   "mean_a": 0.49504950495049505,
+   "mean_b": 39.65288642632847,
+   "diff_b_minus_a": 39.15783692137798,
+   "se": 4.619914403291104,
+   "ci95_bootstrap": [
+    30.01246763331795,
+    48.19501824131994
+   ],
+   "queries_b_better": 47,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker hybrid centroid",
+   "a": "walker placebo centroid",
+   "n": 50,
+   "mean_a": 1.0,
+   "mean_b": 39.919504025386374,
+   "diff_b_minus_a": 38.919504025386374,
+   "se": 6.701356983411719,
+   "ci95_bootstrap": [
+    25.956021135727017,
+    51.886437484084546
+   ],
+   "queries_b_better": 24,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker hybrid centroid",
+   "a": "walker placebo centroid",
+   "n": 101,
+   "mean_a": 0.49504950495049505,
+   "mean_b": 39.04673919234199,
+   "diff_b_minus_a": 38.551689687391494,
+   "se": 4.61390101839908,
+   "ci95_bootstrap": [
+    29.65775087528145,
+    47.50910553240198
+   ],
+   "queries_b_better": 47,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "LLM bottom-up",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 37.08424843130726,
+   "mean_b": 63.13632119514472,
+   "diff_b_minus_a": 26.05207276383747,
+   "se": 6.629205857873798,
+   "ci95_bootstrap": [
+    13.373768780239368,
+    39.05666666666666
+   ],
+   "queries_b_better": 21,
+   "queries_a_better": 7
+  },
+  {
+   "subset": "robotics",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "LLM hybrid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 37.08424843130726,
+   "mean_b": 57.24415584415585,
+   "diff_b_minus_a": 20.15990741284859,
+   "se": 8.1336527523439,
+   "ci95_bootstrap": [
+    4.3977858416093705,
+    35.901309327926974
+   ],
+   "queries_b_better": 21,
+   "queries_a_better": 9
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker top-down desc",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 31.855768419061736,
+   "mean_b": 23.697261010688717,
+   "diff_b_minus_a": -8.15850740837302,
+   "se": 4.901645733537243,
+   "ci95_bootstrap": [
+    -17.953984157803855,
+    1.0144771482431167
+   ],
+   "queries_b_better": 9,
+   "queries_a_better": 12
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker top-down desc",
+   "a": "flat dense",
+   "n": 76,
+   "mean_a": 31.791590137762768,
+   "mean_b": 22.106798227375528,
+   "diff_b_minus_a": -9.68479191038724,
+   "se": 3.8983966377091273,
+   "ci95_bootstrap": [
+    -17.68669833381754,
+    -2.3127966136729734
+   ],
+   "queries_b_better": 14,
+   "queries_a_better": 18
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker top-down centroid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 31.855768419061736,
+   "mean_b": 28.73625463601338,
+   "diff_b_minus_a": -3.119513783048358,
+   "se": 2.922720187503795,
+   "ci95_bootstrap": [
+    -9.17980613621746,
+    1.98591723276187
+   ],
+   "queries_b_better": 8,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker top-down centroid",
+   "a": "flat dense",
+   "n": 76,
+   "mean_a": 31.791590137762768,
+   "mean_b": 30.71621758125846,
+   "diff_b_minus_a": -1.0753725565043022,
+   "se": 2.2364060301209516,
+   "ci95_bootstrap": [
+    -5.673842914807771,
+    2.984737162328668
+   ],
+   "queries_b_better": 17,
+   "queries_a_better": 11
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker top-down-after-dynamic-updates desc",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 31.855768419061736,
+   "mean_b": 21.93168648843464,
+   "diff_b_minus_a": -9.924081930627098,
+   "se": 5.0154202485368415,
+   "ci95_bootstrap": [
+    -19.84970456835938,
+    -0.4970974668715685
+   ],
+   "queries_b_better": 9,
+   "queries_a_better": 14
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker top-down-after-dynamic-updates desc",
+   "a": "flat dense",
+   "n": 76,
+   "mean_a": 31.791590137762768,
+   "mean_b": 21.232614248021743,
+   "diff_b_minus_a": -10.558975889741024,
+   "se": 3.9793722561565246,
+   "ci95_bootstrap": [
+    -18.675515814027467,
+    -3.0583590445887827
+   ],
+   "queries_b_better": 14,
+   "queries_a_better": 20
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker top-down-after-dynamic-updates centroid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 31.855768419061736,
+   "mean_b": 29.14685480414973,
+   "diff_b_minus_a": -2.7089136149120088,
+   "se": 2.931508057637332,
+   "ci95_bootstrap": [
+    -8.820164389147719,
+    2.4306729827506532
+   ],
+   "queries_b_better": 9,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker top-down-after-dynamic-updates centroid",
+   "a": "flat dense",
+   "n": 76,
+   "mean_a": 31.791590137762768,
+   "mean_b": 30.74802271010172,
+   "diff_b_minus_a": -1.0435674276610498,
+   "se": 2.2110305564474633,
+   "ci95_bootstrap": [
+    -5.607046151777387,
+    3.0269345159556553
+   ],
+   "queries_b_better": 17,
+   "queries_a_better": 11
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker top-down desc",
+   "a": "walker top-down centroid",
+   "n": 50,
+   "mean_a": 28.73625463601338,
+   "mean_b": 23.697261010688717,
+   "diff_b_minus_a": -5.03899362532466,
+   "se": 4.811207911153599,
+   "ci95_bootstrap": [
+    -14.67043391816221,
+    4.146293679696963
+   ],
+   "queries_b_better": 7,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker top-down desc",
+   "a": "walker top-down centroid",
+   "n": 76,
+   "mean_a": 30.71621758125846,
+   "mean_b": 22.106798227375528,
+   "diff_b_minus_a": -8.609419353882936,
+   "se": 4.0254606126233154,
+   "ci95_bootstrap": [
+    -16.87230732428949,
+    -1.0463559440975028
+   ],
+   "queries_b_better": 9,
+   "queries_a_better": 17
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker top-down-after-dynamic-updates desc",
+   "a": "walker top-down-after-dynamic-updates centroid",
+   "n": 50,
+   "mean_a": 29.14685480414973,
+   "mean_b": 21.93168648843464,
+   "diff_b_minus_a": -7.21516831571509,
+   "se": 4.6392892104903725,
+   "ci95_bootstrap": [
+    -16.54412885792792,
+    1.4224368730615324
+   ],
+   "queries_b_better": 5,
+   "queries_a_better": 10
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker top-down-after-dynamic-updates desc",
+   "a": "walker top-down-after-dynamic-updates centroid",
+   "n": 76,
+   "mean_a": 30.74802271010172,
+   "mean_b": 21.232614248021743,
+   "diff_b_minus_a": -9.515408462079973,
+   "se": 3.8651570710359393,
+   "ci95_bootstrap": [
+    -17.386485642997638,
+    -2.291490921461097
+   ],
+   "queries_b_better": 7,
+   "queries_a_better": 18
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker top-down-after-dynamic-updates desc",
+   "a": "walker top-down desc",
+   "n": 50,
+   "mean_a": 23.697261010688717,
+   "mean_b": 21.93168648843464,
+   "diff_b_minus_a": -1.7655745222540806,
+   "se": 1.447325319094793,
+   "ci95_bootstrap": [
+    -4.802343753114811,
+    0.9081106076748569
+   ],
+   "queries_b_better": 1,
+   "queries_a_better": 5
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker top-down-after-dynamic-updates desc",
+   "a": "walker top-down desc",
+   "n": 76,
+   "mean_a": 22.106798227375528,
+   "mean_b": 21.232614248021743,
+   "diff_b_minus_a": -0.8741839793537844,
+   "se": 1.0006086440448307,
+   "ci95_bootstrap": [
+    -2.9328572442196483,
+    0.9963401477355521
+   ],
+   "queries_b_better": 2,
+   "queries_a_better": 5
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker top-down-after-dynamic-updates centroid",
+   "a": "walker top-down centroid",
+   "n": 50,
+   "mean_a": 28.73625463601338,
+   "mean_b": 29.14685480414973,
+   "diff_b_minus_a": 0.4106001681363488,
+   "se": 1.6061837830255183,
+   "ci95_bootstrap": [
+    -2.703670534209718,
+    3.7399723796351068
+   ],
+   "queries_b_better": 2,
+   "queries_a_better": 3
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker top-down-after-dynamic-updates centroid",
+   "a": "walker top-down centroid",
+   "n": 76,
+   "mean_a": 30.71621758125846,
+   "mean_b": 30.74802271010172,
+   "diff_b_minus_a": 0.03180512884325263,
+   "se": 1.172420713478885,
+   "ci95_bootstrap": [
+    -2.202300016114216,
+    2.3964466115101106
+   ],
+   "queries_b_better": 3,
+   "queries_a_better": 7
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker top-down centroid",
+   "a": "walker placebo centroid",
+   "n": 50,
+   "mean_a": 2.7737056144690833,
+   "mean_b": 28.73625463601338,
+   "diff_b_minus_a": 25.962549021544294,
+   "se": 5.1648870520010455,
+   "ci95_bootstrap": [
+    16.31720528144067,
+    36.18413005418362
+   ],
+   "queries_b_better": 22,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker top-down centroid",
+   "a": "walker placebo centroid",
+   "n": 76,
+   "mean_a": 2.6315789473684212,
+   "mean_b": 30.71621758125846,
+   "diff_b_minus_a": 28.084638633890037,
+   "se": 4.1181836450789655,
+   "ci95_bootstrap": [
+    20.316400302869095,
+    36.200306430609245
+   ],
+   "queries_b_better": 38,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "walker top-down-after-dynamic-updates centroid",
+   "a": "walker placebo centroid",
+   "n": 50,
+   "mean_a": 2.7737056144690833,
+   "mean_b": 29.14685480414973,
+   "diff_b_minus_a": 26.373149189680642,
+   "se": 5.079566079402453,
+   "ci95_bootstrap": [
+    16.909474461052582,
+    36.26565677300019
+   ],
+   "queries_b_better": 22,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "all",
+   "b": "walker top-down-after-dynamic-updates centroid",
+   "a": "walker placebo centroid",
+   "n": 76,
+   "mean_a": 2.6315789473684212,
+   "mean_b": 30.74802271010172,
+   "diff_b_minus_a": 28.116443762733297,
+   "se": 4.05804143717369,
+   "ci95_bootstrap": [
+    20.53061048994701,
+    36.22298934037242
+   ],
+   "queries_b_better": 37,
+   "queries_a_better": 1
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "LLM top-down",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 31.855768419061736,
+   "mean_b": 34.12905371094169,
+   "diff_b_minus_a": 2.2732852918799513,
+   "se": 5.615158559007445,
+   "ci95_bootstrap": [
+    -8.729290352910084,
+    13.092824401289423
+   ],
+   "queries_b_better": 19,
+   "queries_a_better": 12
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "nDCG@10",
+   "scope": "first50",
+   "b": "LLM top-down-after-dynamic-updates",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 31.855768419061736,
+   "mean_b": 38.43977987605152,
+   "diff_b_minus_a": 6.584011456989776,
+   "se": 5.5930878362944725,
+   "ci95_bootstrap": [
+    -4.321357884586314,
+    17.54607637763134
+   ],
+   "queries_b_better": 19,
+   "queries_a_better": 15
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker top-down desc",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 61.83333333333333,
+   "mean_b": 43.0,
+   "diff_b_minus_a": -18.833333333333332,
+   "se": 6.101977301180904,
+   "ci95_bootstrap": [
+    -31.0,
+    -7.333333333333334
+   ],
+   "queries_b_better": 5,
+   "queries_a_better": 14
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker top-down desc",
+   "a": "flat dense",
+   "n": 76,
+   "mean_a": 61.16854636591478,
+   "mean_b": 38.86278195488722,
+   "diff_b_minus_a": -22.305764411027567,
+   "se": 5.3133300032617194,
+   "ci95_bootstrap": [
+    -32.942904135338345,
+    -12.045739348370928
+   ],
+   "queries_b_better": 7,
+   "queries_a_better": 27
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker top-down centroid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 61.83333333333333,
+   "mean_b": 50.5,
+   "diff_b_minus_a": -11.333333333333336,
+   "se": 5.7477196503603345,
+   "ci95_bootstrap": [
+    -22.833333333333336,
+    -0.5
+   ],
+   "queries_b_better": 5,
+   "queries_a_better": 11
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker top-down centroid",
+   "a": "flat dense",
+   "n": 76,
+   "mean_a": 61.16854636591478,
+   "mean_b": 52.41228070175438,
+   "diff_b_minus_a": -8.7562656641604,
+   "se": 4.445509327652514,
+   "ci95_bootstrap": [
+    -17.74749373433584,
+    -0.10964912280701729
+   ],
+   "queries_b_better": 8,
+   "queries_a_better": 16
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker top-down-after-dynamic-updates desc",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 61.83333333333333,
+   "mean_b": 42.0,
+   "diff_b_minus_a": -19.83333333333333,
+   "se": 7.178048231743331,
+   "ci95_bootstrap": [
+    -34.0,
+    -6.166666666666668
+   ],
+   "queries_b_better": 5,
+   "queries_a_better": 16
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker top-down-after-dynamic-updates desc",
+   "a": "flat dense",
+   "n": 76,
+   "mean_a": 61.16854636591478,
+   "mean_b": 40.17857142857142,
+   "diff_b_minus_a": -20.98997493734336,
+   "se": 6.12927794677124,
+   "ci95_bootstrap": [
+    -32.83208020050125,
+    -9.038220551378444
+   ],
+   "queries_b_better": 9,
+   "queries_a_better": 28
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker top-down-after-dynamic-updates centroid",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 61.83333333333333,
+   "mean_b": 54.33333333333333,
+   "diff_b_minus_a": -7.5,
+   "se": 6.495463269382733,
+   "ci95_bootstrap": [
+    -20.33333333333333,
+    5.166666666666668
+   ],
+   "queries_b_better": 6,
+   "queries_a_better": 10
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker top-down-after-dynamic-updates centroid",
+   "a": "flat dense",
+   "n": 76,
+   "mean_a": 61.16854636591478,
+   "mean_b": 56.46929824561403,
+   "diff_b_minus_a": -4.6992481203007515,
+   "se": 5.107104383621517,
+   "ci95_bootstrap": [
+    -14.692982456140351,
+    5.263549498746862
+   ],
+   "queries_b_better": 11,
+   "queries_a_better": 15
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker top-down desc",
+   "a": "walker top-down centroid",
+   "n": 50,
+   "mean_a": 50.5,
+   "mean_b": 43.0,
+   "diff_b_minus_a": -7.5,
+   "se": 6.389874714437925,
+   "ci95_bootstrap": [
+    -20.166666666666664,
+    5.0
+   ],
+   "queries_b_better": 5,
+   "queries_a_better": 8
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker top-down desc",
+   "a": "walker top-down centroid",
+   "n": 76,
+   "mean_a": 52.41228070175438,
+   "mean_b": 38.86278195488722,
+   "diff_b_minus_a": -13.549498746867165,
+   "se": 5.186384033009907,
+   "ci95_bootstrap": [
+    -24.013157894736842,
+    -3.6172462406015202
+   ],
+   "queries_b_better": 6,
+   "queries_a_better": 16
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker top-down-after-dynamic-updates desc",
+   "a": "walker top-down-after-dynamic-updates centroid",
+   "n": 50,
+   "mean_a": 54.33333333333333,
+   "mean_b": 42.0,
+   "diff_b_minus_a": -12.333333333333336,
+   "se": 5.769770310255562,
+   "ci95_bootstrap": [
+    -24.0,
+    -1.3333333333333337
+   ],
+   "queries_b_better": 3,
+   "queries_a_better": 9
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker top-down-after-dynamic-updates desc",
+   "a": "walker top-down-after-dynamic-updates centroid",
+   "n": 76,
+   "mean_a": 56.46929824561403,
+   "mean_b": 40.17857142857142,
+   "diff_b_minus_a": -16.290726817042607,
+   "se": 4.736366907602145,
+   "ci95_bootstrap": [
+    -25.846647869674182,
+    -7.299498746867167
+   ],
+   "queries_b_better": 4,
+   "queries_a_better": 17
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker top-down-after-dynamic-updates desc",
+   "a": "walker top-down desc",
+   "n": 50,
+   "mean_a": 43.0,
+   "mean_b": 42.0,
+   "diff_b_minus_a": -1.0,
+   "se": 3.48010216963685,
+   "ci95_bootstrap": [
+    -8.333333333333332,
+    5.333333333333334
+   ],
+   "queries_b_better": 4,
+   "queries_a_better": 3
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker top-down-after-dynamic-updates desc",
+   "a": "walker top-down desc",
+   "n": 76,
+   "mean_a": 38.86278195488722,
+   "mean_b": 40.17857142857142,
+   "diff_b_minus_a": 1.3157894736842106,
+   "se": 2.626212852541743,
+   "ci95_bootstrap": [
+    -3.952850877192978,
+    6.140350877192983
+   ],
+   "queries_b_better": 8,
+   "queries_a_better": 4
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker top-down-after-dynamic-updates centroid",
+   "a": "walker top-down centroid",
+   "n": 50,
+   "mean_a": 50.5,
+   "mean_b": 54.33333333333333,
+   "diff_b_minus_a": 3.833333333333334,
+   "se": 3.6203788278497675,
+   "ci95_bootstrap": [
+    -3.333333333333334,
+    10.837499999999942
+   ],
+   "queries_b_better": 7,
+   "queries_a_better": 2
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker top-down-after-dynamic-updates centroid",
+   "a": "walker top-down centroid",
+   "n": 76,
+   "mean_a": 52.41228070175438,
+   "mean_b": 56.46929824561403,
+   "diff_b_minus_a": 4.05701754385965,
+   "se": 2.728332239532907,
+   "ci95_bootstrap": [
+    -1.31578947368421,
+    9.429824561403509
+   ],
+   "queries_b_better": 11,
+   "queries_a_better": 4
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker top-down centroid",
+   "a": "walker placebo centroid",
+   "n": 50,
+   "mean_a": 3.0,
+   "mean_b": 50.5,
+   "diff_b_minus_a": 47.5,
+   "se": 6.173281982125796,
+   "ci95_bootstrap": [
+    35.5,
+    59.49999999999999
+   ],
+   "queries_b_better": 30,
+   "queries_a_better": 0
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker top-down centroid",
+   "a": "walker placebo centroid",
+   "n": 76,
+   "mean_a": 2.6315789473684212,
+   "mean_b": 52.41228070175438,
+   "diff_b_minus_a": 49.78070175438596,
+   "se": 4.913912114226134,
+   "ci95_bootstrap": [
+    40.24122807017543,
+    59.320175438596486
+   ],
+   "queries_b_better": 49,
+   "queries_a_better": 0
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "walker top-down-after-dynamic-updates centroid",
+   "a": "walker placebo centroid",
+   "n": 50,
+   "mean_a": 3.0,
+   "mean_b": 54.33333333333333,
+   "diff_b_minus_a": 51.33333333333333,
+   "se": 6.474089294993272,
+   "ci95_bootstrap": [
+    38.33333333333333,
+    64.0
+   ],
+   "queries_b_better": 30,
+   "queries_a_better": 0
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "all",
+   "b": "walker top-down-after-dynamic-updates centroid",
+   "a": "walker placebo centroid",
+   "n": 76,
+   "mean_a": 2.6315789473684212,
+   "mean_b": 56.46929824561403,
+   "diff_b_minus_a": 53.83771929824561,
+   "se": 5.140427593583567,
+   "ci95_bootstrap": [
+    43.75,
+    63.706140350877185
+   ],
+   "queries_b_better": 48,
+   "queries_a_better": 0
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "LLM top-down",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 61.83333333333333,
+   "mean_b": 62.0,
+   "diff_b_minus_a": 0.1666666666666663,
+   "se": 7.43638935380035,
+   "ci95_bootstrap": [
+    -14.333333333333332,
+    14.666666666666664
+   ],
+   "queries_b_better": 13,
+   "queries_a_better": 10
+  },
+  {
+   "subset": "theoremqa_theorems",
+   "metric": "Recall@100",
+   "scope": "first50",
+   "b": "LLM top-down-after-dynamic-updates",
+   "a": "flat dense",
+   "n": 50,
+   "mean_a": 61.83333333333333,
+   "mean_b": 65.0,
+   "diff_b_minus_a": 3.166666666666666,
+   "se": 6.887869319620714,
+   "ci95_bootstrap": [
+    -10.0,
+    16.499999999999996
+   ],
+   "queries_b_better": 10,
+   "queries_a_better": 7
+  }
+ ]
+}

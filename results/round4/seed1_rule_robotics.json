@@ -1,0 +1,24 @@
+{
+ "command": "seed1_rule.py robotics 101",
+ "subset": "robotics",
+ "n": 101,
+ "bottom_up_minus_hybrid_nDCG@10": {
+  "n": 101,
+  "mean_a": 37.06693049016134,
+  "mean_b": 37.806075455886436,
+  "diff_b_minus_a": 0.7391449657250913,
+  "se": 3.293629635362286,
+  "ci95_bootstrap": [
+   -5.670674070666036,
+   7.103573423127451
+  ],
+  "queries_b_better": 27,
+  "queries_a_better": 26
+ },
+ "rule": "Decide whether a subset needs a seed-1 (noise-floor) hybrid run, by the NEXT.md rule agreed before the runs:\nadd it only if the paired bottom-up \u2212 hybrid nDCG@10 difference lands near the noise level, operationalised as\n  |difference| < 4 nDCG@10 (the ThT seed-to-seed level), or\n  the 95% CI excludes 0 but its bound nearest 0 is within 1 nDCG@10 of 0 (\"only just excludes 0\").",
+ "seed1_run": "True",
+ "files": [
+  "/scratch2/lavanya.patil/lattice_trees/repo/results/BRIGHT/robotics/all_eval_metrics-S=robotics-TV=bottom-up-TPV=5-RInTP=-1-NumLC=10-PlTau=5.0-RCF=0.5-LlmApiB=vllm-Llm=Qwen__Qwen3.5-4B-NumI=20-NumES=101-MaxBS=2-RunS=0-LlmT=0.0-SO=True.pkl",
+  "/scratch2/lavanya.patil/lattice_trees/repo/results/BRIGHT/robotics/all_eval_metrics-S=robotics-TV=hybrid-TPV=5-RInTP=-1-NumLC=10-PlTau=5.0-RCF=0.5-LlmApiB=vllm-Llm=Qwen__Qwen3.5-4B-NumI=20-NumES=101-MaxBS=2-RunS=0-LlmT=0.0-SO=True.pkl"
+ ]
+}

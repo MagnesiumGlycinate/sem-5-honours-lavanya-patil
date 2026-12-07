@@ -1,0 +1,438 @@
+{
+ "command": "describe_tree.py --in_version top-down --prompt fig13 --pilot 40 --out_json /scratch2/lavanya.patil/lattice_trees/results/round2/describe_pilot_fig13.json",
+ "stats": {
+  "prompt_tokens": 108953,
+  "completion_tokens": 76765,
+  "calls": 41,
+  "finish": {
+   "stop": 39,
+   "length": 2
+  },
+  "failed_nodes": 1,
+  "wall_sec": 550.2173552513123,
+  "nodes": 40,
+  "first_try_ok": 39,
+  "prompt": "fig13",
+  "item_tokens": 300,
+  "max_tokens": 6144,
+  "temperature": 0,
+  "model": "Qwen/Qwen3.5-4B",
+  "mean_completion_tokens_first_try": 1611.925,
+  "in_version": "top-down",
+  "out_version": null,
+  "pilot": 40,
+  "seed": 0
+ },
+ "calls": [
+  {
+   "n_children": 2,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 35.774420738220215,
+   "prompt_tokens": 673,
+   "completion_tokens": 430,
+   "summary": "The target node cluster encompasses two distinct but related pillars of algebraic topology: the formal definition of the category of n-dimensional cobordism (nCob), which treats (n-1)-dimensional topological manifolds as objects and cobordisms as morphisms via glueing, and the specific calculation of the de Rham cohomology of the n-sphere (S^n), which yields integer groups (Z or Z^2) in dimensions 0 and n, and vanishes elsewhere, a result provable via the Mayer\u2013Vietoris sequence."
+  },
+  {
+   "n_children": 6,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 54.859020471572876,
+   "prompt_tokens": 1262,
+   "completion_tokens": 867,
+   "summary": "This cluster defines and explores fundamental concepts in differential geometry and Riemannian geometry. It begins with the scalar measure of surface bending via **Gaussian curvature** (product of principal curvatures) and the tensorial measure of manifold curvature via the **Riemann-Christoffel tensor** (defined by the Levi-Civita connection). It then introduces structural symmetry concepts, defining **homogeneous Riemannian manifolds** (transitive isometry groups) and their local **isotropy representations** (action on tangent spaces). Finally, it applies these geometric principles to **Riemann surfaces**, asserting the uniqueness of the **Riemann sphere** as an elliptic surface and the existence of constant curvature metrics on all such surfaces."
+  },
+  {
+   "n_children": 7,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 59.05632209777832,
+   "prompt_tokens": 2217,
+   "completion_tokens": 937,
+   "summary": "This cluster of nodes provides a comprehensive toolkit for evaluating and analyzing **series and sequences**, ranging from fundamental convergence proofs to specific summation formulas. Key topics include the **convergence of squared linear combinations** of sequences using **Cauchy's inequality**, the **infinite sum of arithmetic-geometric sequences** under specific ratio constraints, and the **sum of reciprocals** with digit-based restrictions. Additionally, the set details **finite sum formulas** for **powers of integers** (specifically fifth and seventh powers) often expressed via **triangular numbers**, and the mechanism of **telescoping series** for simplifying partial sums. Collectively, these nodes address the core problems of summation theory, convergence criteria, and algebraic simplification in real analysis."
+  },
+  {
+   "n_children": 7,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 60.2414345741272,
+   "prompt_tokens": 2133,
+   "completion_tokens": 980,
+   "summary": "This cluster defines and analyzes topological rings, specifically focusing on the properties of non-Archimedean structures. It begins with the definition of a topologically nilpotent element in a Hausdorff topological ring and the general definition of a topological ring requiring continuous operations. Key theorems demonstrate that non-Archimedean normed division rings are totally disconnected due to the clopen nature of their open balls, and that regular representations of units are homeomorphisms. These abstract results are concretely applied to p-adic numbers (Q_p), where open balls and spheres are shown to be instances of normed division ring definitions, and the space is summarized as being Hausdorff, second-countable, totally disconnected, and locally compact."
+  },
+  {
+   "n_children": 7,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 62.76113486289978,
+   "prompt_tokens": 1736,
+   "completion_tokens": 1017,
+   "summary": "This target node cluster provides a comprehensive overview of **Ideal Theory** in commutative algebra, covering definitions and theorems regarding **ideals** in **commutative rings**, **integral domains**, and the **integers**. Key concepts include the **contraction** of ideals via ring homomorphisms, the properties of **invertible** and **fractional ideals** and their **products**, the equivalence of **integral ideals** in the ring of **integers** with standard ideals, the link between **divisibility** and **principal ideal** inclusion, the characterization of the **nilradical** using **prime** and **maximal ideals**, and the structure of **quotient groups** formed by ideals as **coset spaces**. These definitions and theorems establish the algebraic framework for understanding how ideals behave under operations, mappings, and quotient constructions."
+  },
+  {
+   "n_children": 6,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 64.13933372497559,
+   "prompt_tokens": 1884,
+   "completion_tokens": 1032,
+   "summary": "This cluster of nodes represents core results in **Measure Theory** and **Functional Analysis**, centered on the behavior of integrals and function spaces. It includes **Jensen's Inequality** for both **concave** and **convex** functions, which relate the integral of a transformed function to the transformation of the integral's weighted average over a **measure space**; **Fatou's Lemma**, which bounds the integral of a sequence's limit inferior; the **characterization of absolute continuity** for **signed measures** via the Jordan decomposition; the **Cauchy-Bunyakovsky-Schwarz Inequality** within **Lebesgue 2-space** ($L^2$); and the **Riesz-Fischer Theorem**, which establishes the **completeness** of **Lebesgue $p$-spaces** ($L^p$). These theorems are essential for understanding convergence, inequalities, and the topological structure of spaces of measurable functions."
+  },
+  {
+   "n_children": 9,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 66.0974063873291,
+   "prompt_tokens": 1150,
+   "completion_tokens": 1051,
+   "summary": "This cluster defines fundamental concepts in abstract algebra, primarily centered on the construction of algebraic structures using sets and binary operations (ranging from one to two operations). It details specific operations such as the left and right operations, which map results to the left or right operand respectively, and the corresponding left-hand and right-hand products. The cluster also covers structural properties like the Latin square property, which ensures the existence of unique solutions for equations within the structure, and extends to advanced topics in commutative algebra, including the equivalence of definitions for integral elements of algebra within commutative rings with unity."
+  },
+  {
+   "n_children": 8,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 67.57555532455444,
+   "prompt_tokens": 1226,
+   "completion_tokens": 1085,
+   "summary": "This cluster of nodes provides a rigorous mathematical foundation in general topology, centering on the definition and implications of **paracompact spaces** (Definition [2]). It establishes **countably paracompactness** (Definition [0]) as a restricted version involving countable covers and defines the technical prerequisites for covering space theory, including **evenly covered sets** (Definition [1]), **covering maps** (Definition [4]), and **precise refinements** (Definition [3]). The cluster further defines a **universal cover** (Definition [5]) and proves two critical theorems: that all **compact spaces** (Theorem [7]) and **irrational number spaces** (Theorem [6]) are inherently paracompact, linking these topological properties to finite subcovers and metric space structures respectively."
+  },
+  {
+   "n_children": 8,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 69.48720288276672,
+   "prompt_tokens": 2348,
+   "completion_tokens": 1111,
+   "summary": "This cluster of nodes provides a comprehensive overview of **topological properties related to compactness and connectedness**, specifically analyzing their behavior under **product spaces** and **linear orderings**. It begins with the **definition of a component** as the maximal connected set in a topological space. It then contrasts the behavior of **weakly locally compact spaces**, noting that while **finite products** preserve this property, **infinite products** do not necessarily do so. Similarly, it establishes that **finite products of sigma-compact spaces** remain sigma-compact, whereas infinite products may not. The cluster also details the **preservation of various compactness properties** (including locally compact, sequentially compact, and paracompact) under **projection mappings** from a product space to its factors. Finally, it explores the interplay between **order theory and topology**, proving that in a **linearly ordered space**, **Dedekind completeness** is equivalent to the **Heine-Borel property** (every closed bounded subset being compact), and provides a counterexample of a subset that is order-complete and closed yet not compact."
+  },
+  {
+   "n_children": 8,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 71.89186096191406,
+   "prompt_tokens": 1384,
+   "completion_tokens": 1147,
+   "summary": "This cluster of nodes provides a comprehensive overview of the theoretical foundations of differential topology and geometry, centering on the structure of manifolds and fiber bundles. It begins with the local definitions of **Manifold Charts and Atlases**, establishing **local coordinate maps** and **transition maps** that define a **differentiable structure**. This local perspective extends into the global theory of **Fiber Bundles** and **Vector Bundles**, detailing components like the **total space**, **base space**, and **local trivializations**, while also introducing **Sheaf Theory** through **\u00e9tal\u00e9 spaces** and **sections**. The cluster further addresses the classification of manifolds by dimension and curvature, the embedding and immersion of these structures via the **Whitney theorems**, and the specific study of **Knot Theory** in 3D space, including the **trefoil knot** and **intersection numbers**, thereby bridging abstract algebraic structures with concrete geometric and topological applications."
+  },
+  {
+   "n_children": 9,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 73.11148309707642,
+   "prompt_tokens": 1719,
+   "completion_tokens": 1176,
+   "summary": "This cluster of nodes provides a comprehensive glossary of definitions essential for navigating formal logic and proof theory. It covers the syntactic structure of **alpha-formulas** and their decomposition into **A1** and **A2** components, the concept of **axiom schemata** which allow infinite axiom generation within a **formal language**, and the absolute contradiction known as **Bottom** (**bot**). The set also defines the outcome of reasoning (**conclusion**), the logical relationships of **necessary** and **sufficient conditions** within **conditional statements**, the theorem of the **corresponding conditional** derived from **sequents**, the structural components of a **labeled tree** containing a **hypothesis set**, and the distinction between **metasymbols** used in a **metalanguage** to describe the **object language**. Collectively, these definitions establish the vocabulary required to construct, analyze, and interpret logical arguments and formal systems."
+  },
+  {
+   "n_children": 12,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 78.51161646842957,
+   "prompt_tokens": 2528,
+   "completion_tokens": 1266,
+   "summary": "This cluster of nodes comprehensively covers the theory of abelian groups, starting with the formal definition of the category of abelian groups and the fundamental requirement that all elements commute. It includes specific characterizations such as the equivalence between a group and its opposite group, the fact that all cyclic groups are abelian, and the preservation of abelian structure in subgroups. The set also provides concrete examples, including the real numbers under addition and the trivial group, while exploring advanced structural properties like totally ordered abelian groups and the universal property of abelianization. Additionally, it defines specialized types like divisible abelian groups and establishes conditions where elements being self-inverse implies commutativity."
+  },
+  {
+   "n_children": 10,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 81.37490606307983,
+   "prompt_tokens": 3023,
+   "completion_tokens": 1294,
+   "summary": "This collection of nodes provides a comprehensive overview of the decimal expansions of reciprocals for various integers, ranging from simple cases like 99 (0.01) to complex prime properties. Key examples include 103, the smallest prime with a period exactly one-third of its maximum; 131 and 61, which possess maximum periods; and 142,857, a famous cyclic number. Several nodes highlight the embedding of binary sequences (powers of 2) in decimal expansions, seen in 19, 49, and 98. Other entries demonstrate unique digit patterns, such as the consecutive sequence in 1/81 and the uniform digit distribution in 1/61, while others rely on standard long division proofs to establish their periods."
+  },
+  {
+   "n_children": 13,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 82.28285264968872,
+   "prompt_tokens": 2766,
+   "completion_tokens": 1310,
+   "summary": "This cluster defines fundamental concepts in real analysis regarding continuity and discontinuity. It begins with precise definitions of left-continuity and right-continuity based on one-sided limits, followed by the general definition of discontinuity and its classification into finite types (removable and jump). The cluster then explores piecewise continuous functions, offering multiple definitions ranging from continuity on open sub-intervals to the inclusion of one-sided limits at subdivision points, and extending these concepts to the entire real line. It further characterizes step functions (including the Heaviside step function) and the rectangle function, culminating in theorems that analyze the continuity of the Heaviside function and provide a counterexample showing that bounded piecewise continuity does not guarantee the existence of one-sided limits."
+  },
+  {
+   "n_children": 16,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 85.25067019462585,
+   "prompt_tokens": 5002,
+   "completion_tokens": 1362,
+   "summary": "This cluster of nodes provides a comprehensive theoretical framework for the preservation of continuity and limits under arithmetic operations across varying mathematical structures. It begins with the topological characterization of everywhere continuous real-valued functions via neighborhood preimages, then establishes the Sum, Product, and Quotient rules for limits in metric spaces. It further extends these combination theorems to continuous mappings on metric spaces, detailing how sums, products, and quotients of continuous functions remain continuous (with appropriate domain restrictions for quotients). Finally, the cluster generalizes these principles to abstract algebraic structures, proving the Sum, Product, and Translation rules for continuous mappings between topological spaces and normed division rings, as well as between topological division rings and topological rings, thereby unifying the behavior of function operations in both concrete and abstract topological contexts."
+  },
+  {
+   "n_children": 13,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 89.33731126785278,
+   "prompt_tokens": 2341,
+   "completion_tokens": 1444,
+   "summary": "This cluster of nodes provides a comprehensive definition of **Affine Geometry**, centering on the concept of an **affine space** $\tuple {\text{EE}, +, -}$. It establishes the foundational operations of **affine addition** and **subtraction**, and introduces the critical structure of an **affine frame** (an origin point and a basis for the difference space), which enables the definition of **coordinates** and **affine transformations**. The set further details specific sub-structures like **affine subspaces** and **affine products**, alongside metric concepts like the **position-ratio**. Finally, it defines the **standard affine space** and proves the closure property that the product of affine spaces remains an affine space, effectively outlining the algebraic framework required to navigate and reason within affine geometric contexts."
+  },
+  {
+   "n_children": 13,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 89.59199357032776,
+   "prompt_tokens": 1833,
+   "completion_tokens": 1458,
+   "summary": "This node cluster provides a comprehensive overview of **curves** in **analytic geometry**, ranging from basic definitions (e.g., a **curved line** is not straight, a **plane curve** embeds in 2D, a **space curve** in 3D) to specific examples like the **folium of Descartes** (defined by both Cartesian and parametric forms), the **logarithmic spiral**, and the **cycloid**. It also covers the concept of a **one-parameter family of curves** and the **arc length** of complex curves, presenting theorems that calculate the total length of a **cycloid** ($8a$) and a **nephroid** ($12a$) using parametric integration."
+  },
+  {
+   "n_children": 11,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 89.97942423820496,
+   "prompt_tokens": 1957,
+   "completion_tokens": 1463,
+   "summary": "This cluster defines the rigorous architecture of First-Order Predicate Logic, beginning with the **Foundational Logic Definitions** (axioms, premises, propositions) and **Formal Language & Syntax** (alphabet, WFFs, operator precedence). It establishes the core mechanisms of **Quantification** through the **Existential & Unique Quantification** (\u2203, \u2203!) and **Universal Quantification** (\u2200), alongside the critical distinction of **Variables, Scope, and Binding** (free vs. bound). The cluster then details the **Truth Evaluation & Assignment** processes within **Semantic Interpretation & Models** (structures, universes of discourse, semantic consequence), distinguishing between **Identity** and **Predication**. It further integrates **Categorical Statements** and their logical relations, extends into **Advanced Model Theory** (\u0141o\u015b's theorem, ultraproducts), and demonstrates **Logic in Specialized Domains** like arithmetic and temporal logic, providing a complete map from syntactic formation to semantic interpretation and specialized application."
+  },
+  {
+   "n_children": 13,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 90.17418241500854,
+   "prompt_tokens": 1542,
+   "completion_tokens": 1473,
+   "summary": "This node cluster provides a comprehensive reference for the dimensions of various physical quantities in physics, serving as a foundational resource for dimensional analysis. It begins by defining fundamental dimensions such as Mass (M), Time (T), and Length (L), and derived dimensions including Area (L^2), Volume (L^3), Density (M L^-3), Displacement (L), Force (M L T^-2), Linear Momentum (M L T^-1), Power (M L^2 T^-3), and Rate (T^-1). The cluster further illustrates the application of these principles by deriving the dimensions of specific physical constants: the Gravitational Constant (G) is shown to be M^-1 L^3 T^-2 via Newton's Law of Universal Gravitation, and the Spring Force Constant (k) is determined to be M T^-2 through Hooke's Law. Each entry strictly adheres to a format that links the physical quantity to its symbolic dimension and, where applicable, the underlying physical law or definition."
+  },
+  {
+   "n_children": 13,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 90.50077867507935,
+   "prompt_tokens": 3633,
+   "completion_tokens": 1475,
+   "summary": "This cluster of nodes comprehensively defines and explores the concept of **completeness** in **metric spaces**. It begins with the formal **Definition:Completion**, establishing the conditions for extending a metric space into a complete one, and the **Completion Theorem** which guarantees this extension is unique up to **isometry**. The nodes clarify that while **isometries** preserve completeness, **homeomorphisms** do not, illustrated by the counterexample of **positive integers** under a **scaled Euclidean metric** versus the usual metric. The collection provides concrete instances of complete spaces, including **Euclidean space** ($\\R^m$), the **complex plane** ($\\C$), **discrete spaces**, and the **Hilbert sequence space** ($\\ell^2$), often by reducing them to the completeness of the **real number line**. It also offers the **Completeness Criterion** for determining completeness via dense subsets and the critical theorem that a subspace of a complete space is complete if and only if it is **closed**."
+  },
+  {
+   "n_children": 13,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 90.99577689170837,
+   "prompt_tokens": 3179,
+   "completion_tokens": 1490,
+   "summary": "This cluster defines the mathematical foundations of computability theory, centering on the distinction between Primitive Recursive Functions (PRF) and Recursive Functions. It begins with formal definitions of PRF through primitive recursion (for one, partial, and several variables) and establishes Recursive Functions as the closure of PRF under substitution, primitive recursion, and minimization. The set includes theorems proving that PRF is closed under set operations (complement, intersection, union), variable permutation, and function combination, and demonstrates that specific functions like the Maximum function are PRF. Crucially, it addresses the minimization operator, showing its equivalence on relations versus total functions and its computability within URM models. Finally, it introduces the Ackermann-P\u00e9ter function as a definitive example of a total computable function that lies outside the class of Primitive Recursive Functions, thereby illustrating the strict hierarchy between these two classes of computable functions."
+  },
+  {
+   "n_children": 13,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 93.44176506996155,
+   "prompt_tokens": 1936,
+   "completion_tokens": 1547,
+   "summary": "This cluster of nodes provides a comprehensive overview of **Regular Graphs** in Graph Theory, focusing heavily on **3-regular (cubic) graphs**. It begins with the core definition of a **cubic graph** and an **Ore graph**, then details specific named examples: the **Petersen graph**, the graphs of the **Platonic solids** (Cube, Dodecahedron, Icosahedron, Octahedron, Tetrahedron), noting their specific regularities (3, 5, 4, and 3 respectively). The cluster also establishes the theoretical underpinnings for these structures through theorems regarding **cycle partitions in even graphs**, the **regularity of complete graphs**, and the **handshake lemma** derived formulas for calculating the **size (number of edges)** of any **r-regular graph** based on its order and degree."
+  },
+  {
+   "n_children": 11,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 94.40281367301941,
+   "prompt_tokens": 3061,
+   "completion_tokens": 1572,
+   "summary": "This cluster of nodes represents a comprehensive collection of **Euclidean construction theorems** and **impossibility proofs** found in Euclid's *Elements*. The primary focus is on the **geometric construction of figures** using only a compass and straightedge, including the creation of **inscribed squares** in right-angled triangles (both sharing the right angle and lying on the hypotenuse), the construction of **proportional lines** (fourth and mean proportionals), **parallel lines**, **isosceles triangles** with specific angle ratios, **parallelograms** equivalent in area to triangles or polygons, and **similar polygons**. These constructions rely heavily on principles of **similarity**, **parallelism**, and **angle properties**. The set concludes with a critical **impossibility proof** demonstrating that **squaring the circle** is impossible because the required length involves the transcendental number $\boldsymbol{\text{pi}}$, which cannot be constructed as an algebraic number of degree 2. All nodes are categorized under **Euclidean Geometry**, **Triangle/Polygon Construction**, and **Proof**, serving as a navigational guide to the logical steps required to build or disprove geometric figures."
+  },
+  {
+   "n_children": 13,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 96.02026581764221,
+   "prompt_tokens": 3396,
+   "completion_tokens": 1621,
+   "summary": "This collection of nodes provides a comprehensive overview of fundamental concepts in **general topology** and **real analysis**, specifically focusing on the properties of **open sets**, **closed sets**, and **limit points** within the **Euclidean topology** of the real numbers ($\\mathbb{R}$) and the real plane ($\\mathbb{R}^2$). Key topics include the **category of open sets** as an order structure, the **equivalent definitions of the Cantor set** (via base-3 expansions and nested intervals), and the **closure properties** of various subsets: the **integer reciprocal space** (closure is $A \\cup \\{0\\}$), the **intersection of rationals and irrationals** (empty closure), **irrational intervals** (closure is the full closed interval), and the **set of irrational numbers** (closure is $\\mathbb{R}$). The nodes also address the **non-closedness of the rationals**, the **openness of Cartesian products of open intervals**, the **closed nature of the Cantor set**, and the **topological characterization of polygon boundaries** as **Jordan curves**. Additionally, it covers the **removal of points from open sets** in metric spaces and the **measure-theoretic construction of the Smith-Volterra-Cantor set**, illustrating the interplay between density, nowhere dense sets, and topological closure."
+  },
+  {
+   "n_children": 15,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 100.01596188545227,
+   "prompt_tokens": 3663,
+   "completion_tokens": 1738,
+   "summary": "This cluster of nodes comprehensively defines and characterizes **vector subspaces** within the context of **linear algebra** and **scalar product spaces**. It begins with foundational **definitions** for specific types of subspaces: the **nondegenerate subspace** (defined by nondegenerate scalar product restrictions), the **trivial vector space** (containing only the zero vector), the **proper subspace** (a strict subset), and the **zero subspace** (the singleton set containing the zero vector). The cluster establishes rigorous **verification criteria** through the **One-Step Vector Subspace Test** (closure under affine combinations) and the **Two-Step Vector Subspace Test** (closure under scalar multiplication and addition), explicitly proving that the **zero subspace** satisfies these tests. Furthermore, it details **closure properties** demonstrating that subspaces are closed under **setwise addition** (forming their sum) and **intersection** (forming their intersection). The nodes also address **dimensional theory**, asserting that the dimension of a **proper subspace** is strictly less than its superspace and providing equivalent characterizations for subspaces of dimension $n-1$ (such as being the kernel of a linear form). Finally, it applies these concepts to specific cases, such as proving the **null space** of a matrix is a subspace and classifying all subspaces of a **2D real vector space** as the whole space, the zero subspace, or a line through the origin."
+  },
+  {
+   "n_children": 5,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 101.08230972290039,
+   "prompt_tokens": 1410,
+   "completion_tokens": 773,
+   "summary": "This cluster of nodes provides foundational definitions for **time series analysis** and **stochastic processes**, centering on the concept of **stationarity**. It details the **autocovariance coefficient** (covariance at lag k) and the resulting **autocovariance matrix** (a Toeplitz structure). Furthermore, it defines **linear filters** applied to white noise processes, establishing the criteria for **stability** (absolute summability of weights) and the **transfer function** (operator representation via the backshift operator B). Finally, it introduces the **sample variance** as a measure of dispersion for the process, linking these concepts to the statistical properties of generated time series data."
+  },
+  {
+   "n_children": 14,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 101.26991009712219,
+   "prompt_tokens": 2583,
+   "completion_tokens": 1766,
+   "summary": "This cluster of nodes comprehensively defines and explores the properties of the **complex conjugate** ($\\overline{z}$) for a complex number $z = a + ib$. It begins with the core **definition** of conjugation as negating the imaginary part and formalizes it as a mapping. The set extends to **geometric applications**, specifically deriving **Cartesian coordinates** from conjugate pairs. It further establishes **vector algebra** operations in the complex plane, defining the **dot product** and **cross product** explicitly using conjugates. The nodes also clarify the concept of a **negative complex number** and **primitives** in complex calculus. Finally, the cluster presents key **theorems** demonstrating that conjugation commutes with **polynomials** (with real coefficients), the **gamma function**, and yields **real values** when applied to products ($z\\overline{z} = |z|^2$) or sums ($z + \\overline{z} = 2\\text{Re}(z)$). All entries consistently utilize the notation $\\overline{z}$ and rely on the interplay between complex multiplication, real/imaginary parts, and the complex plane."
+  },
+  {
+   "n_children": 12,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 103.87491369247437,
+   "prompt_tokens": 2880,
+   "completion_tokens": 1653,
+   "summary": "This node cluster represents the core curriculum for solving linear second-order ordinary differential equations (LSODEs). It begins with **ODE Definitions & Classification**, establishing the mathematical framework for order, linearity, and degree. The central pillar consists of **Constant Coefficient Homogeneous ODEs** and **Auxiliary Equation Root Analysis**, which determine the general solution form based on distinct, repeated, or complex roots. For non-homogeneous cases, the cluster details two primary methods: the **Method of Undetermined Coefficients** (including resonance cases) and **Variation of Parameters**, alongside the theoretical necessity of **Solution Structure & Linear Independence** (Wronskian). The scope extends beyond pure algebraic solution to **Boundary Value Problems & Sturm-Liouville Theory** (eigenvalues, orthogonality) and **Dynamical Systems & Stability** (equilibrium, Lyapunov). It further bridges to **Physical Oscillations & Damping**, modeling real-world systems like underdamped oscillators, and includes **Special Equations & Advanced Methods** (Legendre, Airy, Riccati, PDEs) and **Cauchy-Euler Equations** for variable coefficients, all grounded in **Related Analytical Concepts** from mathematical analysis."
+  },
+  {
+   "n_children": 16,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 104.48004961013794,
+   "prompt_tokens": 3153,
+   "completion_tokens": 1865,
+   "summary": "This cluster defines and characterizes **boundedness** and **compactness** within the **real numbers** ($\\R$). It begins with formal definitions of a **bounded set** (both below and above) and a **compact real interval** (closed interval $[a, b]$). The core theme is the **Heine-Borel Theorem**, which establishes that a subset of $\\R$ is **compact** if and only if it is **closed** and **bounded**. This is supported by theorems proving that non-closed sets are not compact, that closed intervals are compact, and that any closed and bounded set is compact. The cluster further explores the **properties of boundedness**, demonstrating that subsets of bounded sets inherit these bounds and that finite unions of bounded sets remain bounded, while noting that the set of **integers** is not bounded. Finally, it defines compactness topologically via the **finite subcover** property of open neighborhoods."
+  },
+  {
+   "n_children": 18,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 109.55705618858337,
+   "prompt_tokens": 2893,
+   "completion_tokens": 2016,
+   "summary": "This cluster of nodes provides a comprehensive foundational overview of **Module Theory**, specifically focusing on the structural properties of **R-modules** over a ring **R**. The core theme revolves around **generators** and **generated submodules**, detailing definitions such as a **generating set** (or **spanning set**), the **submodule generated by a subset** (defined via intersection or **linear combinations**), and the **equivalence** of these definitions. Closely linked to generation is the concept of **Noetherian modules**, which are characterized by being **finitely generated**, satisfying the **ascending chain condition (ACC)** on submodules, or satisfying the **maximal condition** on submodules. The cluster also covers related structural elements including **faithful modules** (where the **annihilator** is zero), **proper submodules**, the **support** of a module (via **localization** at prime ideals), and theorems regarding the **annihilator** as a submodule of the **algebraic dual** and the **transitivity of finite generation** across ring extensions. Finally, it establishes basic existence theorems, such as the **null module** being a submodule of any module."
+  },
+  {
+   "n_children": 9,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 111.40187335014343,
+   "prompt_tokens": 2122,
+   "completion_tokens": 986,
+   "summary": "This cluster of nodes provides a foundational overview of ring and field theory, establishing definitions for division subrings and prime subfields while rigorously proving the equivalence between maximal ideals and quotient rings being fields (in commutative settings) or division rings (in general settings). It covers the existence of maximal ideals via Krull's Theorem, the uniqueness of ideal structures in fields (only two ideals), and the guaranteed presence of a prime subfield within any field, thereby linking the concepts of minimality, maximality, and quotient structures."
+  },
+  {
+   "n_children": 24,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 116.89696907997131,
+   "prompt_tokens": 4115,
+   "completion_tokens": 2254,
+   "summary": "This cluster of nodes provides a comprehensive set of definitions and theorems from Category Theory, centering on the structural properties of morphisms and objects. It begins with foundational definitions of constants, epimorphisms (right-cancellable), monomorphisms (left-cancellable), and the epi-mono factorization, alongside related concepts like sections, retractions, and the morphism category. The set further defines special objects such as terminal objects (unique up to isomorphism), initial objects, zero objects, and constants. It includes specific theorems demonstrating how these concepts manifest in concrete categories: morphisms in preorder categories are both epic and monic; the empty set is initial in Set while singletons are terminal; the greatest element in an order category is terminal; and the identity morphism serves as both initial in the coslice category and terminal in the slice category. Additionally, it touches upon algebraic structures, defining zero morphisms in preadditive categories, the cancellability of monoid identities, and the normal subgroup property of canonical injections in group direct products. Finally, it concludes with two definitions of abelian categories, characterizing them by the relationship between kernels/cokernels and the isomorphism between coimage and image."
+  },
+  {
+   "n_children": 14,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 119.37345099449158,
+   "prompt_tokens": 3180,
+   "completion_tokens": 1590,
+   "summary": "This cluster defines and explores the multifaceted nature of polynomials across algebraic structures. It begins with foundational definitions: a constant polynomial as an embedded ring element, the formal derivative as a coefficient-based operation, Lagrange basis polynomials for interpolation, and the partial fraction expansion for rational functions. It further distinguishes between abstract polynomial objects (defined via evaluation homomorphisms into rings or free monoids) and concrete function spaces (real polynomials of bounded degree). Theoretically, the set establishes critical properties of polynomials in field extensions, proving that minimal polynomials for algebraic elements are both unique and irreducible. Finally, it addresses the arithmetic structure of polynomials over fields like the rationals, demonstrating that every rational polynomial can be uniquely decomposed into a content and a primitive polynomial, alongside the verification that formal derivatives obey the Leibniz product rule."
+  },
+  {
+   "n_children": 11,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 123.21375465393066,
+   "prompt_tokens": 3160,
+   "completion_tokens": 1430,
+   "summary": "This cluster of nodes provides a comprehensive mathematical treatment of **epimorphisms** and **quotient structures** in abstract algebra. It begins with the **Definition:Epimorphism**, identifying surjective homomorphisms as epic, and applies this to the specific case of the **canonical epimorphism** from integers to integers modulo m. The nodes then establish the theoretical framework for **quotient structures** by defining **semigroups with respect to equivalence relations** and proving that congruence modulo natural numbers is a valid **equivalence relation** compatible with operations. Subsequent theorems demonstrate that **quotient mappings** (canonical surjections) are always **epimorphisms**, and that operations on these quotients preserve structure, resulting in new **semigroups** and **monoids**. Finally, the cluster concludes with the **Unique Isomorphism Theorem**, which rigorously links any epimorphism to a unique isomorphism between the quotient of its domain and its codomain, solidifying the relationship between surjective mappings and quotient constructions."
+  },
+  {
+   "n_children": 23,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 130.29618525505066,
+   "prompt_tokens": 5509,
+   "completion_tokens": 2717,
+   "summary": "This cluster of nodes provides a comprehensive mathematical framework for **Normed Division Rings**, detailing their definition as division rings equipped with a norm function and the induced metric $d(x,y) = \\|x-y\\|$. A central theme is the distinction and equivalence between **Archimedean** and **non-Archimedean** norms, rigorously proving that a norm is non-Archimedean if and only if the induced metric satisfies the ultrametric inequality. The nodes explore the profound topological implications of non-Archimedean norms, demonstrating that spheres are **clopen** sets and establishing the **max-norm property** for sums and differences in ultrametric spaces. Additionally, the cluster bridges analysis and algebra by defining **valuation rings** and **valuation ideals** induced by non-Archimedean norms, proving that these ideals are maximal and that the resulting quotient rings are division rings, thereby characterizing the induced structure as a **local ring**. The content also covers the continuity of norm and algebraic operations, provides necessary and sufficient conditions for norms on rational numbers (specifically power functions), and validates the **p-adic norm** as a canonical example of a norm on the rationals."
+  },
+  {
+   "n_children": 20,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 135.85107469558716,
+   "prompt_tokens": 3494,
+   "completion_tokens": 2055,
+   "summary": "This cluster provides rigorous mathematical definitions for the complex inverse trigonometric and hyperbolic functions, specifically arccsc, arccos, arccot, Arcsch, Arcosh, arcsec, arcsin, and arctan. Each function is defined in two ways: first, as a multifunction representing the set of all complex numbers w such that the corresponding trigonometric function equals z; and second, as a principal branch formula utilizing the complex natural logarithm and square roots. The multifunctional definitions further decompose the logarithmic term into components involving the modulus and argument of the inner expression, explicitly adding integer multiples of \u03c0 (or 2\u03c0) to capture the periodic nature of the inverse functions across the complex plane."
+  },
+  {
+   "n_children": 21,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 152.555513381958,
+   "prompt_tokens": 3519,
+   "completion_tokens": 2245,
+   "summary": "This cluster of nodes provides a comprehensive overview of topological connectedness, starting with the definition of a **continuum** (compact, connected set) and **degenerate connected spaces** (singletons). It introduces specific concepts like **dispersion points**, **quasicomponents**, and **ultraconnected spaces** (defined via disjoint closed sets or closures of points). A significant portion of the content addresses the nuanced relationships between local and global connectedness properties, presenting theorems that **locally arc-connected spaces are locally path-connected**, while simultaneously proving that these properties are not equivalent (e.g., locally arc-connected does not imply arc-connected, and locally path-connected does not imply locally arc-connected). The cluster further explores the interplay between connectedness and separation axioms, demonstrating that **scattered T1 spaces are totally disconnected**, **scattered spaces are T0**, and that **totally disconnected spaces are totally pathwise disconnected**. Finally, it establishes that a space combining **total disconnectedness** and **local connectedness** must be **discrete**, and uses the **Cantor space** as a counterexample to show it is not scattered."
+  },
+  {
+   "n_children": 24,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 154.36440420150757,
+   "prompt_tokens": 3830,
+   "completion_tokens": 2631,
+   "summary": "This target node cluster provides a comprehensive set of definitions for complex inverse hyperbolic functions, including cosecant, cosine, cotangent, secant, sine, and tangent. The definitions are presented in two forms: as multifunctions mapping complex numbers to their pre-images under the respective hyperbolic functions, and as explicit formulas involving the complex natural logarithm, square roots, and arguments. Key distinctions are made regarding domains, such as the exclusion of real numbers +/-1 for cotangent and tangent, and the handling of singularities. The cluster further includes definitions for the principal branches of these functions, ensuring single-valuedness, and establishes theorems proving the equivalence between the set-theoretic and logarithmic definitions for the inverse cotangent and tangent functions. Additionally, it defines rational functions on the complex plane and contrasts the nature of real versus complex inverse hyperbolic functions."
+  },
+  {
+   "n_children": 29,
+   "attempt": 0,
+   "finish": "stop",
+   "ok": true,
+   "sec": 160.5671947002411,
+   "prompt_tokens": 7391,
+   "completion_tokens": 3006,
+   "summary": "This cluster of nodes provides a comprehensive overview of advanced Number Theory and Real Analysis, centering on the classification of real numbers. It begins with definitions of key concepts such as Brun's constant (sum of twin prime reciprocals), incommensurability, and infinity. The core of the set consists of rigorous theorems proving the irrationality and transcendence of fundamental constants like Euler's number ($e$), Pi ($\\pi$), and their powers ($e^r$, $\\pi^2$, $2^{\\sqrt{2}}$, $e^{\\pi}$). It also covers the Lambert W function and the Omega constant, demonstrating their transcendental nature. The nodes further explore the behavior of logarithms, proving that $\\log_{10} 2$ and logarithms of non-perfect powers are irrational, and establish that the sum of a rational and irrational number is irrational. Finally, the set details the properties of continued fractions, showing that infinite simple continued fractions converge to irrationals and describing the periodic expansion of irrational square roots, alongside specific sequences of best rational approximations for $\\sqrt{2}$."
+  },
+  {
+   "n_children": 3,
+   "attempt": 0,
+   "finish": "length",
+   "ok": false,
+   "sec": 242.79788064956665,
+   "prompt_tokens": 1061,
+   "completion_tokens": 6144,
+   "summary": ""
+  },
+  {
+   "n_children": 3,
+   "attempt": 1,
+   "finish": "length",
+   "ok": false,
+   "sec": 307.2451500892639,
+   "prompt_tokens": 1061,
+   "completion_tokens": 12288,
+   "summary": ""
+  }
+ ]
+}

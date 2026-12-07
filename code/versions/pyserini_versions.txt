@@ -1,0 +1,2 @@
+pyjnius==1.7.0
+pyserini==2.3.0

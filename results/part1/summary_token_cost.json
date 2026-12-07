@@ -1,0 +1,51 @@
+{
+ "command": "summary_token_cost.py",
+ "theoremqa_theorems/top-down": {
+  "docs": 23839,
+  "internal": 2421,
+  "leaf_parent_internal": 2162,
+  "input_tokens_total": 8228627,
+  "output_tokens_total": 438054,
+  "input_tokens_leaf_parent": 7790715,
+  "input_tokens_per_node_median": 2597.0,
+  "input_tokens_per_node_max": 27182,
+  "output_tokens_per_node_mean": 180.93928128872366,
+  "leaf_tokens_mean": 326.80544485926424
+ },
+ "biology/hybrid": {
+  "docs": 57359,
+  "internal": 2485,
+  "leaf_parent_internal": 2055,
+  "input_tokens_total": 5706981,
+  "output_tokens_total": 321664,
+  "input_tokens_leaf_parent": 5385431,
+  "input_tokens_per_node_median": 2054.0,
+  "input_tokens_per_node_max": 13679,
+  "output_tokens_per_node_mean": 129.44225352112676,
+  "leaf_tokens_mean": 93.88990393835319
+ },
+ "biology/bottom-up": {
+  "docs": 57359,
+  "internal": 2480,
+  "leaf_parent_internal": 2055,
+  "input_tokens_total": 5174435,
+  "output_tokens_total": 313070,
+  "input_tokens_leaf_parent": 4861370,
+  "input_tokens_per_node_median": 1801.5,
+  "input_tokens_per_node_max": 13373,
+  "output_tokens_per_node_mean": 126.23790322580645,
+  "leaf_tokens_mean": 84.75339528234453
+ },
+ "robotics/hybrid": {
+  "docs": 61961,
+  "internal": 4754,
+  "leaf_parent_internal": 4114,
+  "input_tokens_total": 6789417,
+  "output_tokens_total": 505995,
+  "input_tokens_leaf_parent": 6283483,
+  "input_tokens_per_node_median": 598.0,
+  "input_tokens_per_node_max": 34663,
+  "output_tokens_per_node_mean": 106.43563315103071,
+  "leaf_tokens_mean": 101.41029034392602
+ }
+}

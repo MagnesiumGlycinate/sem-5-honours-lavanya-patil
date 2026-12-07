@@ -1,0 +1,4948 @@
+{
+ "command": "wrong_turn.py --runs B F Gcen Gdesc --out /scratch2/lavanya.patil/lattice_trees/results/round4/wrong_turn --fig /scratch2/lavanya.patil/lattice_trees/figs/round4_wrong_turn.png",
+ "definition": "Wrong-turn analysis of saved LLM-walker runs (CPU only; reads run.py's all_eval_sample_dicts-*.pkl).\n\nFor each query: gold paths come from the saved sample (path = child indices from the root; a gold document at path p\nhas internal ancestors p[:1], ..., p[:len(p)-1], the last being its leaf-parent). A node counts as \"opened\" if the\nwalker expanded it (the LLM scored its children; saved prediction-tree node has children). The root is always opened.\n  wrong-turn depth = the shallowest depth d >= 1 such that the query has at least one gold-path internal node at depth d\n                     and the walker opened none of them.\n  'none'           = no such depth: the walker opened the leaf-parent of every gold document.\nBecause opening is prefix-closed, wrong-turn depth = 1 + (deepest depth reached along any gold path), unless every gold\nleaf-parent was opened. We also record whether the leaf-parent of at least one gold doc was opened ('reached any gold').\nDepth 1 = children of the root.",
+ "runs": {
+  "B": {
+   "tree": "top-down-redesc",
+   "sample_dicts_file": "/scratch2/lavanya.patil/lattice_trees/repo/results/BRIGHT/theoremqa_theorems/all_eval_sample_dicts-S=theoremqa_theorems-TV=top-down-redesc-TPV=5-RInTP=-1-NumLC=10-PlTau=5.0-RCF=0.5-LlmApiB=vllm-Llm=Qwen__Qwen3.5-4B-NumI=20-NumES=76-MaxBS=2-RunS=0-LlmT=0.0-SO=True.pkl",
+   "counts": {
+    "none": 59,
+    "2": 6,
+    "1": 2,
+    "3": 9
+   },
+   "reached_any_gold": 62,
+   "wrong_turn_but_reached_some_gold": 3,
+   "mean_nDCG@10_by_outcome": {
+    "none": 50.33583668095554,
+    "2": 0.0,
+    "1": 0.0,
+    "3": 13.625493172565742
+   },
+   "per_query": [
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      3
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      3
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 69.34264036172708
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 26.406812257259087
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      0,
+      0
+     ],
+     "n_opened": 38,
+     "nDCG@10": 52.943622950287725
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      2,
+      2,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      3
+     ],
+     "deepest_reach_per_gold": [
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      3
+     ],
+     "deepest_reach_per_gold": [
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.092975357145754
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 21.84074368181642
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 39.038004999210166
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 91.97207891481875
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 61.31471927654584
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 42.27898344066503
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.092975357145754
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      1,
+      3
+     ],
+     "n_opened": 37,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      3
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      1,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 91.97207891481875
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      3,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      2,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 98.28920819566879
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.092975357145754
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      3
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 61.31471927654584
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 50.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      3
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      3,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 40.179981797758046
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 35.620718710802215
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      3
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 18.457569677956815
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 30.65735963827292
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 87.72153153380494
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      3
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      3,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      3
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 61.31471927654584
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.092975357145754
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      3,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      2,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 20.210734650054757
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 30.65735963827292
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      1,
+      1
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      3,
+      3
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 26.406812257259087
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      3
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      2,
+      1,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 7,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      2,
+      2,
+      0,
+      2,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 41.23144993714363
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 18.457569677956815
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      2,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 70.39180890341346
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 52.05067333228022
+    }
+   ]
+  },
+  "F": {
+   "tree": "kmupper-tdleaves",
+   "sample_dicts_file": "/scratch2/lavanya.patil/lattice_trees/repo/results/BRIGHT/theoremqa_theorems/all_eval_sample_dicts-S=theoremqa_theorems-TV=kmupper-tdleaves-TPV=5-RInTP=-1-NumLC=10-PlTau=5.0-RCF=0.5-LlmApiB=vllm-Llm=Qwen__Qwen3.5-4B-NumI=20-NumES=76-MaxBS=2-RunS=0-LlmT=0.0-SO=True.pkl",
+   "counts": {
+    "2": 9,
+    "3": 7,
+    "none": 48,
+    "4": 10,
+    "1": 2
+   },
+   "reached_any_gold": 48,
+   "wrong_turn_but_reached_some_gold": 0,
+   "mean_nDCG@10_by_outcome": {
+    "2": 0.0,
+    "3": 0.0,
+    "none": 56.19381061631827,
+    "4": 0.0,
+    "1": 0.0
+   },
+   "per_query": [
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 54.37713091520254
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 30.65735963827292
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4,
+      0,
+      0
+     ],
+     "n_opened": 36,
+     "nDCG@10": 63.66824387328317
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 23.71977127692962
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 33.33333333333333
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      0,
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 61.31471927654584
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 65.09209298071326
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 50.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      1,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 28.906482631788787
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      4,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 23.46393630113782
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 91.97207891481875
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      1,
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 83.18724637288825
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 91.97207891481875
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.092975357145754
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 30.65735963827292
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      4,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 23.46393630113782
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 30.65735963827292
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 48.247555939075504
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      2,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 61.31471927654584
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.092975357145754
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      0,
+      4
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      4
+     ],
+     "n_opened": 38,
+     "nDCG@10": 30.65735963827292
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      1,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 21.84074368181642
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      0
+     ],
+     "n_opened": 34,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      3,
+      2,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 7,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4,
+      0,
+      2,
+      0,
+      2,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 44.83039899025303
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 48.247555939075504
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      2,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.64391809889587
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "n_opened": 37,
+     "nDCG@10": 65.8915772976334
+    }
+   ]
+  },
+  "Gcen": {
+   "tree": "g-cen",
+   "sample_dicts_file": "/scratch2/lavanya.patil/lattice_trees/repo/results/BRIGHT/theoremqa_theorems/all_eval_sample_dicts-S=theoremqa_theorems-TV=g-cen-TPV=5-RInTP=-1-NumLC=10-PlTau=5.0-RCF=0.5-LlmApiB=vllm-Llm=Qwen__Qwen3.5-4B-NumI=20-NumES=76-MaxBS=2-RunS=0-LlmT=0.0-SO=True.pkl",
+   "counts": {
+    "none": 54,
+    "2": 9,
+    "4": 5,
+    "3": 5,
+    "1": 3
+   },
+   "reached_any_gold": 59,
+   "wrong_turn_but_reached_some_gold": 5,
+   "mean_nDCG@10_by_outcome": {
+    "none": 57.26578239550757,
+    "2": 0.0,
+    "4": 8.786101185396877,
+    "3": 0.0,
+    "1": 0.0
+   },
+   "per_query": [
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 62.40505200038379
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 30.65735963827292
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 23.71977127692962
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      0,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.66824387328317
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      2,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 30.65735963827292
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 33,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 38.68528072345416
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      1,
+      2,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 39.038004999210166
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 61.31471927654584
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 57.06417189553201
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 50.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      1,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 43.0624116386567
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 94.3866154514725
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      3
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 63.092975357145754
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 21.84074368181642
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 61.31471927654584
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 43.06765580733931
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 43.67467095119258
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 43.06765580733931
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 30.65735963827292
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 20.43823975884861
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      5,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      0,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 61.31471927654584
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.092975357145754
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      3,
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 20.210734650054757
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 65.09209298071326
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      1,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 38.89580943680543
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 34,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      5,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      2,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 7,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      0,
+      2,
+      1,
+      2,
+      0
+     ],
+     "n_opened": 38,
+     "nDCG@10": 44.83039899025303
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 91.97207891481875
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 28.906482631788787
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 51.095599397121525
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      0,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 46.92787260227564
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.092975357145754
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 39.038004999210166
+    }
+   ]
+  },
+  "Gdesc": {
+   "tree": "g-desc",
+   "sample_dicts_file": "/scratch2/lavanya.patil/lattice_trees/repo/results/BRIGHT/theoremqa_theorems/all_eval_sample_dicts-S=theoremqa_theorems-TV=g-desc-TPV=5-RInTP=-1-NumLC=10-PlTau=5.0-RCF=0.5-LlmApiB=vllm-Llm=Qwen__Qwen3.5-4B-NumI=20-NumES=76-MaxBS=2-RunS=0-LlmT=0.0-SO=True.pkl",
+   "counts": {
+    "none": 37,
+    "2": 11,
+    "3": 16,
+    "1": 7,
+    "4": 5
+   },
+   "reached_any_gold": 43,
+   "wrong_turn_but_reached_some_gold": 6,
+   "mean_nDCG@10_by_outcome": {
+    "none": 54.531219983190816,
+    "2": 0.0,
+    "3": 6.781165178971012,
+    "1": 0.0,
+    "4": 16.95573111553673
+   },
+   "per_query": [
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      4
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 57.06417189553201
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      3
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 38.68528072345416
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      4,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 36,
+     "nDCG@10": 63.092975357145754
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      3,
+      3,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      2,
+      0,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.66824387328317
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      0,
+      2,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 12.315119437036499
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 44.15801103577823
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 37,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      2,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 28.114630155850577
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 61.31471927654584
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      1
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      3,
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 79.77228895450266
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 50.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      5,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      2,
+      0
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      3
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 50.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 23.46393630113782
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      3,
+      5,
+      3,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.092975357145754
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 21.84074368181642
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      3,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 23.46393630113782
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 30.65735963827292
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 23.71977127692962
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      5,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      2,
+      1
+     ],
+     "n_opened": 38,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 63.092975357145754
+    },
+    {
+     "wrong_turn_depth": 4,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      5,
+      5,
+      3
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      1,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      0,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 42.177340954886446
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 76.53606369886216
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      5,
+      4,
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1,
+      2,
+      1,
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 2,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      5
+     ],
+     "deepest_reach_per_gold": [
+      1
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 7,
+     "gold_leaf_depths": [
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      2,
+      2,
+      1,
+      0,
+      1,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 44.83039899025303
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 100.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3
+     ],
+     "n_opened": 37,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": true,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 50.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      2,
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 3,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2,
+      3,
+      3
+     ],
+     "n_opened": 38,
+     "nDCG@10": 46.92787260227564
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 3,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 1,
+     "gold_leaf_depths": [
+      4
+     ],
+     "deepest_reach_per_gold": [
+      2
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": 1,
+     "reached_any_gold": false,
+     "reached_all_gold": false,
+     "n_gold": 2,
+     "gold_leaf_depths": [
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      0,
+      0
+     ],
+     "n_opened": 39,
+     "nDCG@10": 0.0
+    },
+    {
+     "wrong_turn_depth": null,
+     "reached_any_gold": true,
+     "reached_all_gold": false,
+     "n_gold": 4,
+     "gold_leaf_depths": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "deepest_reach_per_gold": [
+      3,
+      3,
+      0,
+      3
+     ],
+     "n_opened": 39,
+     "nDCG@10": 52.943622950287725
+    }
+   ]
+  }
+ }
+}

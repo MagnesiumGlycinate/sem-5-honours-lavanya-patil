@@ -1,0 +1,133 @@
+{
+ "command": "build_round3_trees.py",
+ "subset": "theoremqa_theorems",
+ "seed": 0,
+ "cap_children": 31,
+ "depth1": 22,
+ "depth2": 252,
+ "depth3_F_C5": 738,
+ "kmeans": "sklearn KMeans(n_init=4, random_state=0) on L2-normalised Qwen3-Embedding-0.6B vectors, capacity-constrained assignment",
+ "A": {
+  "nodes_per_depth": {
+   "0": 1,
+   "1": 22,
+   "2": 252,
+   "3": 3063,
+   "4": 20810,
+   "5": 2112
+  },
+  "leaf_parents_per_depth": {
+   "3": 1876,
+   "4": 222,
+   "2": 64
+  },
+  "num_leaf_parents": 2162,
+  "num_internal": 2421,
+  "max_branching": 31,
+  "median_branching": 10.0,
+  "leaf_parent_size": {
+   "mean": 11.0263644773358,
+   "median": 10.0,
+   "min": 1,
+   "max": 31
+  }
+ },
+ "C": {
+  "nodes_per_depth": {
+   "0": 1,
+   "1": 22,
+   "2": 252,
+   "3": 2201,
+   "4": 23839
+  },
+  "leaf_parents_per_depth": {
+   "3": 2201
+  },
+  "num_leaf_parents": 2201,
+  "num_internal": 2476,
+  "max_branching": 31,
+  "median_branching": 10.0,
+  "leaf_parent_size": {
+   "mean": 10.830985915492958,
+   "median": 10.0,
+   "min": 1,
+   "max": 31
+  }
+ },
+ "E": {
+  "nodes_per_depth": {
+   "0": 1,
+   "1": 22,
+   "2": 252,
+   "3": 3063,
+   "4": 20810,
+   "5": 2112
+  },
+  "leaf_parents_per_depth": {
+   "3": 1876,
+   "4": 222,
+   "2": 64
+  },
+  "num_leaf_parents": 2162,
+  "num_internal": 2421,
+  "max_branching": 31,
+  "median_branching": 10.0,
+  "leaf_parent_size": {
+   "mean": 11.0263644773358,
+   "median": 10.0,
+   "min": 1,
+   "max": 31
+  },
+  "version": "td-kmleaves-nodesc"
+ },
+ "F": {
+  "nodes_per_depth": {
+   "0": 1,
+   "1": 22,
+   "2": 252,
+   "3": 738,
+   "4": 2162,
+   "5": 23839
+  },
+  "leaf_parents_per_depth": {
+   "4": 2162
+  },
+  "num_leaf_parents": 2162,
+  "num_internal": 3175,
+  "max_branching": 31,
+  "median_branching": 7.0,
+  "leaf_parent_size": {
+   "mean": 11.0263644773358,
+   "median": 10.0,
+   "min": 1,
+   "max": 31
+  },
+  "version": "kmupper-tdleaves-nodesc"
+ },
+ "C5": {
+  "nodes_per_depth": {
+   "0": 1,
+   "1": 22,
+   "2": 252,
+   "3": 738,
+   "4": 2201,
+   "5": 23839
+  },
+  "leaf_parents_per_depth": {
+   "4": 2201
+  },
+  "num_leaf_parents": 2201,
+  "num_internal": 3214,
+  "max_branching": 31,
+  "median_branching": 7.0,
+  "leaf_parent_size": {
+   "mean": 10.830985915492958,
+   "median": 10.0,
+   "min": 1,
+   "max": 31
+  },
+  "version": "kmeans-d5-nodesc"
+ },
+ "checks": "all documents present once per tree; F leaf groups == A leaf groups; C5 leaf groups == C leaf groups",
+ "cpu_sec": 7.6117262840271
+}

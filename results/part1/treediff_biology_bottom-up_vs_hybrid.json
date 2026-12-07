@@ -1,0 +1,11 @@
+{
+ "command": "tree_diff.py biology bottom-up hybrid",
+ "subset": "biology",
+ "a": "bottom-up",
+ "b": "hybrid",
+ "docs": 57359,
+ "leaves_with_different_path": 57265,
+ "internal_a": 2480,
+ "internal_b": 2485,
+ "internal_desc_differs_same_registry_pos": 2480
+}

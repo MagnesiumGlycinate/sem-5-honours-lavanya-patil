@@ -1,0 +1,247 @@
+{
+ "command": "placement_similarity.py",
+ "subset": "biology",
+ "trees": {
+  "bottom-up": "bottom-up (released)",
+  "hybrid": "hybrid = HY (released; B-bio has the same structure)",
+  "hy-gcen": "G-cen-bio",
+  "hy-f": "F-bio",
+  "hy-r": "R-bio"
+ },
+ "pairwise": {
+  "bottom-up vs hybrid": {
+   "ari_depth1": 0.24801444632013978,
+   "ari_depth2": 0.43997214806400575,
+   "depth1_pairs_kept_a_to_b": 0.23844287211462298
+  },
+  "bottom-up vs hy-gcen": {
+   "ari_depth1": 0.14995748926652575,
+   "ari_depth2": 0.17103820601536768,
+   "depth1_pairs_kept_a_to_b": 0.16933132635558049
+  },
+  "bottom-up vs hy-f": {
+   "ari_depth1": 0.1406548984044712,
+   "ari_depth2": 0.1877217383738011,
+   "depth1_pairs_kept_a_to_b": 0.197674512232795
+  },
+  "bottom-up vs hy-r": {
+   "ari_depth1": 0.004679238151576383,
+   "ari_depth2": 0.024632769033732065,
+   "depth1_pairs_kept_a_to_b": 0.07388147773809632
+  },
+  "hybrid vs hy-gcen": {
+   "ari_depth1": 0.24523950396641575,
+   "ari_depth2": 0.24384802183577772,
+   "depth1_pairs_kept_a_to_b": 0.29358733693941846
+  },
+  "hybrid vs hy-f": {
+   "ari_depth1": 0.21315534174625386,
+   "ari_depth2": 0.3187792631389849,
+   "depth1_pairs_kept_a_to_b": 0.3229488802467966
+  },
+  "hybrid vs hy-r": {
+   "ari_depth1": 0.006183654177439798,
+   "ari_depth2": 0.04680430722570214,
+   "depth1_pairs_kept_a_to_b": 0.07644948853952672
+  },
+  "hy-gcen vs hy-f": {
+   "ari_depth1": 0.40044458132724553,
+   "ari_depth2": 0.3227884972880935,
+   "depth1_pairs_kept_a_to_b": 0.5321030249653793
+  },
+  "hy-gcen vs hy-r": {
+   "ari_depth1": 0.007260836890510614,
+   "ari_depth2": 0.0497351050603256,
+   "depth1_pairs_kept_a_to_b": 0.0775652382180616
+  },
+  "hy-f vs hy-r": {
+   "ari_depth1": 0.0056346991409555415,
+   "ari_depth2": 0.05748102198944584,
+   "depth1_pairs_kept_a_to_b": 0.07526081873663441
+  }
+ },
+ "shape": {
+  "bottom-up": {
+   "root_branching": 8,
+   "internal_nodes_per_depth": {
+    "0": 1,
+    "1": 8,
+    "2": 64,
+    "3": 512,
+    "4": 1730,
+    "5": 165
+   },
+   "median_branching": 32.0,
+   "max_depth_of_documents": 6,
+   "documents_per_depth": {
+    "4": 2713,
+    "5": 49404,
+    "6": 5242
+   }
+  },
+  "hybrid": {
+   "root_branching": 16,
+   "internal_nodes_per_depth": {
+    "0": 1,
+    "1": 16,
+    "2": 280,
+    "3": 1151,
+    "4": 1002,
+    "5": 35
+   },
+   "median_branching": 32.0,
+   "max_depth_of_documents": 6,
+   "documents_per_depth": {
+    "3": 918,
+    "4": 26375,
+    "5": 28951,
+    "6": 1115
+   }
+  },
+  "hy-gcen": {
+   "root_branching": 16,
+   "internal_nodes_per_depth": {
+    "0": 1,
+    "1": 16,
+    "2": 280,
+    "3": 1151,
+    "4": 1002,
+    "5": 35
+   },
+   "median_branching": 32.0,
+   "max_depth_of_documents": 6,
+   "documents_per_depth": {
+    "3": 1441,
+    "4": 26480,
+    "5": 28496,
+    "6": 942
+   }
+  },
+  "hy-f": {
+   "root_branching": 16,
+   "internal_nodes_per_depth": {
+    "0": 1,
+    "1": 16,
+    "2": 280,
+    "3": 759,
+    "4": 2055
+   },
+   "median_branching": 31.0,
+   "max_depth_of_documents": 5,
+   "documents_per_depth": {
+    "5": 57359
+   }
+  },
+  "hy-r": {
+   "root_branching": 16,
+   "internal_nodes_per_depth": {
+    "0": 1,
+    "1": 16,
+    "2": 280,
+    "3": 1151,
+    "4": 1002,
+    "5": 35
+   },
+   "median_branching": 32.0,
+   "max_depth_of_documents": 6,
+   "documents_per_depth": {
+    "3": 1588,
+    "4": 26685,
+    "5": 28089,
+    "6": 997
+   }
+  }
+ },
+ "gold_concentration": {
+  "bottom-up": {
+   "d1_subtrees": {
+    "mean": 1.0679611650485437,
+    "median": 1.0
+   },
+   "d2_subtrees": {
+    "mean": 1.1359223300970873,
+    "median": 1.0
+   },
+   "lca_depth": {
+    "mean": 2.7766990291262137,
+    "median": 3.0
+   },
+   "min_expansions": {
+    "mean": 4.932038834951456,
+    "median": 4.0
+   }
+  },
+  "hybrid": {
+   "d1_subtrees": {
+    "mean": 1.087378640776699,
+    "median": 1.0
+   },
+   "d2_subtrees": {
+    "mean": 1.1941747572815533,
+    "median": 1.0
+   },
+   "lca_depth": {
+    "mean": 2.495145631067961,
+    "median": 3.0
+   },
+   "min_expansions": {
+    "mean": 4.601941747572815,
+    "median": 4.0
+   }
+  },
+  "hy-gcen": {
+   "d1_subtrees": {
+    "mean": 1.174757281553398,
+    "median": 1.0
+   },
+   "d2_subtrees": {
+    "mean": 1.2427184466019416,
+    "median": 1.0
+   },
+   "lca_depth": {
+    "mean": 2.6601941747572817,
+    "median": 3.0
+   },
+   "min_expansions": {
+    "mean": 5.29126213592233,
+    "median": 5.0
+   }
+  },
+  "hy-f": {
+   "d1_subtrees": {
+    "mean": 1.1650485436893203,
+    "median": 1.0
+   },
+   "d2_subtrees": {
+    "mean": 1.2135922330097086,
+    "median": 1.0
+   },
+   "lca_depth": {
+    "mean": 3.29126213592233,
+    "median": 4.0
+   },
+   "min_expansions": {
+    "mean": 6.038834951456311,
+    "median": 5.0
+   }
+  },
+  "hy-r": {
+   "d1_subtrees": {
+    "mean": 1.3883495145631068,
+    "median": 1.0
+   },
+   "d2_subtrees": {
+    "mean": 1.4077669902912622,
+    "median": 1.0
+   },
+   "lca_depth": {
+    "mean": 2.4854368932038833,
+    "median": 3.0
+   },
+   "min_expansions": {
+    "mean": 5.844660194174757,
+    "median": 5.0
+   }
+  }
+ }
+}

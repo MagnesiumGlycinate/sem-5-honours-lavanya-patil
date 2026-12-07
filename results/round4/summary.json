@@ -1,0 +1,495 @@
+{
+ "command": "round4_report.py",
+ "tht": {
+  "B": {
+   "nDCG@10": 40.690050035914055,
+   "Recall@100": 65.83646616541353,
+   "llm_calls": 2964,
+   "parse_failures": 8,
+   "prompt_tokens": 15990653,
+   "generation_tokens": 1899135,
+   "wall_sec": 8781,
+   "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8000/v1 WANDB_MODE=disabled python run.py --subset theoremqa_theorems --tree_version top-down-redesc --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 76 --run_seed 0 --llm_temperature 0 --structured_output"
+  },
+  "F": {
+   "nDCG@10": 35.490827757674694,
+   "Recall@100": 51.80137844611528,
+   "llm_calls": 2963,
+   "parse_failures": 14,
+   "prompt_tokens": 9999026,
+   "generation_tokens": 1591552,
+   "wall_sec": 6319,
+   "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8000/v1 WANDB_MODE=disabled python run.py --subset theoremqa_theorems --tree_version kmupper-tdleaves --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 76 --run_seed 0 --llm_temperature 0 --structured_output",
+   "vs_B": {
+    "nDCG@10": {
+     "n": 76,
+     "mean_a": 40.690050035914055,
+     "mean_b": 35.490827757674694,
+     "diff_b_minus_a": -5.199222278239362,
+     "se": 2.6530131908706194,
+     "ci95_bootstrap": [
+      -10.677396174023196,
+      -0.3975471337893117
+     ],
+     "queries_b_better": 12,
+     "queries_a_better": 19
+    },
+    "Recall@100": {
+     "n": 76,
+     "mean_a": 65.83646616541353,
+     "mean_b": 51.80137844611528,
+     "diff_b_minus_a": -14.035087719298243,
+     "se": 4.894626798737851,
+     "ci95_bootstrap": [
+      -23.464912280701753,
+      -4.605263157894736
+     ],
+     "queries_b_better": 5,
+     "queries_a_better": 22
+    }
+   }
+  },
+  "Gcen": {
+   "nDCG@10": 41.266878359005176,
+   "Recall@100": 61.8890977443609,
+   "llm_calls": 2964,
+   "parse_failures": 20,
+   "prompt_tokens": 15749954,
+   "generation_tokens": 1904358,
+   "wall_sec": 8638,
+   "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8000/v1 WANDB_MODE=disabled python run.py --subset theoremqa_theorems --tree_version g-cen --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 76 --run_seed 0 --llm_temperature 0 --structured_output",
+   "vs_B": {
+    "nDCG@10": {
+     "n": 76,
+     "mean_a": 40.690050035914055,
+     "mean_b": 41.266878359005176,
+     "diff_b_minus_a": 0.5768283230911193,
+     "se": 2.5443677715471926,
+     "ci95_bootstrap": [
+      -4.37395268527963,
+      5.679393915365357
+     ],
+     "queries_b_better": 16,
+     "queries_a_better": 13
+    },
+    "Recall@100": {
+     "n": 76,
+     "mean_a": 65.83646616541353,
+     "mean_b": 61.8890977443609,
+     "diff_b_minus_a": -3.9473684210526314,
+     "se": 4.5549324319160664,
+     "ci95_bootstrap": [
+      -13.377192982456139,
+      5.0438596491228065
+     ],
+     "queries_b_better": 9,
+     "queries_a_better": 11
+    }
+   }
+  },
+  "Gdesc": {
+   "nDCG@10": 29.09121628709579,
+   "Recall@100": 45.441729323308266,
+   "llm_calls": 2963,
+   "parse_failures": 12,
+   "prompt_tokens": 15215736,
+   "generation_tokens": 1902164,
+   "wall_sec": 8404,
+   "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8000/v1 WANDB_MODE=disabled python run.py --subset theoremqa_theorems --tree_version g-desc --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 76 --run_seed 0 --llm_temperature 0 --structured_output",
+   "vs_B": {
+    "nDCG@10": {
+     "n": 76,
+     "mean_a": 40.690050035914055,
+     "mean_b": 29.09121628709579,
+     "diff_b_minus_a": -11.598833748818263,
+     "se": 4.214274993201643,
+     "ci95_bootstrap": [
+      -20.08909983561852,
+      -3.8756734486946693
+     ],
+     "queries_b_better": 15,
+     "queries_a_better": 23
+    },
+    "Recall@100": {
+     "n": 76,
+     "mean_a": 65.83646616541353,
+     "mean_b": 45.441729323308266,
+     "diff_b_minus_a": -20.394736842105264,
+     "se": 5.579032420551432,
+     "ci95_bootstrap": [
+      -31.14035087719298,
+      -9.758771929824562
+     ],
+     "queries_b_better": 6,
+     "queries_a_better": 28
+    }
+   }
+  }
+ },
+ "contrasts": {
+  "Gcen-B": {
+   "nDCG@10": {
+    "n": 76,
+    "mean_a": 40.690050035914055,
+    "mean_b": 41.266878359005176,
+    "diff_b_minus_a": 0.5768283230911193,
+    "se": 2.5443677715471926,
+    "ci95_bootstrap": [
+     -4.37395268527963,
+     5.679393915365357
+    ],
+    "queries_b_better": 16,
+    "queries_a_better": 13
+   },
+   "Recall@100": {
+    "n": 76,
+    "mean_a": 65.83646616541353,
+    "mean_b": 61.8890977443609,
+    "diff_b_minus_a": -3.9473684210526314,
+    "se": 4.5549324319160664,
+    "ci95_bootstrap": [
+     -13.377192982456139,
+     5.0438596491228065
+    ],
+    "queries_b_better": 9,
+    "queries_a_better": 11
+   },
+   "what": "placement by k-means, A's shape kept (grouping at fixed shape)"
+  },
+  "Gcen-F": {
+   "nDCG@10": {
+    "n": 76,
+    "mean_a": 35.490827757674694,
+    "mean_b": 41.266878359005176,
+    "diff_b_minus_a": 5.77605060133048,
+    "se": 3.5667365489167624,
+    "ci95_bootstrap": [
+     -1.1080985206034935,
+     12.803231061871877
+    ],
+    "queries_b_better": 21,
+    "queries_a_better": 12
+   },
+   "Recall@100": {
+    "n": 76,
+    "mean_a": 51.80137844611528,
+    "mean_b": 61.8890977443609,
+    "diff_b_minus_a": 10.087719298245613,
+    "se": 4.612984337697896,
+    "ci95_bootstrap": [
+     1.2061403508771924,
+     19.18859649122807
+    ],
+    "queries_b_better": 18,
+    "queries_a_better": 6
+   },
+   "what": "shape, with a k-means top: A's irregular shape vs F's regular depth-5 shape"
+  },
+  "Gdesc-Gcen": {
+   "nDCG@10": {
+    "n": 76,
+    "mean_a": 41.266878359005176,
+    "mean_b": 29.09121628709579,
+    "diff_b_minus_a": -12.175662071909382,
+    "se": 4.275926511955002,
+    "ci95_bootstrap": [
+     -20.868474995880717,
+     -4.100293506106593
+    ],
+    "queries_b_better": 13,
+    "queries_a_better": 24
+   },
+   "Recall@100": {
+    "n": 76,
+    "mean_a": 61.8890977443609,
+    "mean_b": 45.441729323308266,
+    "diff_b_minus_a": -16.44736842105263,
+    "se": 5.485613126137515,
+    "ci95_bootstrap": [
+     -27.30263157894737,
+     -5.921052631578948
+    ],
+    "queries_b_better": 8,
+    "queries_a_better": 23
+   },
+   "what": "clustering vectors: description embeddings vs centroids"
+  }
+ },
+ "trees": {
+  "B": {
+   "walker_desc": {
+    "nDCG@10": 22.90372960774415,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree top-down-redesc --scorer emb-desc --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round2/walker_theoremqa_theorems_top-down-redesc_desc.json"
+   },
+   "walker_centroid": {
+    "nDCG@10": 30.71621758125846,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree top-down-redesc --scorer emb-centroid --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round2/walker_theoremqa_theorems_top-down-redesc_centroid.json"
+   }
+  },
+  "F": {
+   "walker_desc": {
+    "nDCG@10": 16.82868129685229,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree kmupper-tdleaves --scorer emb-desc --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round3/walker_theoremqa_theorems_kmupper-tdleaves_desc.json"
+   },
+   "walker_centroid": {
+    "nDCG@10": 17.64826694193747,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree kmupper-tdleaves --scorer emb-centroid --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round3/walker_theoremqa_theorems_kmupper-tdleaves_centroid.json"
+   }
+  },
+  "Gcen": {
+   "walker_desc": {
+    "nDCG@10": 14.384200899423446,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree g-cen --scorer emb-desc --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round4/walker_theoremqa_theorems_g-cen_desc.json"
+   },
+   "walker_centroid": {
+    "nDCG@10": 24.74537905645882,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree g-cen --scorer emb-centroid --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round4/walker_theoremqa_theorems_g-cen_centroid.json"
+   }
+  },
+  "Gdesc": {
+   "walker_desc": {
+    "nDCG@10": 10.600734338680871,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree g-desc --scorer emb-desc --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round4/walker_theoremqa_theorems_g-desc_desc.json"
+   },
+   "walker_centroid": {
+    "nDCG@10": 20.06510306285065,
+    "command": "sim_walker.py --subset theoremqa_theorems --tree g-desc --scorer emb-centroid --num_iters 20 --workers 16 --out /scratch2/lavanya.patil/lattice_trees/results/round4/walker_theoremqa_theorems_g-desc_centroid.json"
+   }
+  }
+ },
+ "build": {
+  "Gcen": {
+   "prompt_tokens": 551459,
+   "completion_tokens": 381788,
+   "calls": 258,
+   "finish": {
+    "stop": 258
+   },
+   "failed_nodes": 0,
+   "fallback_short_nodes": 0,
+   "api_errors": 0,
+   "resumed_nodes": 0,
+   "resumed_fallback_short_nodes": 0,
+   "wall_sec": 856.4049439430237,
+   "nodes": 258,
+   "first_try_ok": 258,
+   "prompt": "fig13",
+   "item_tokens": 300,
+   "max_tokens": 6144,
+   "temperature": 0,
+   "model": "Qwen/Qwen3.5-4B",
+   "mean_completion_tokens_first_try": 1479.7984496124031,
+   "in_version": "g-cen-nodesc",
+   "keep_height1": true,
+   "out_version": "g-cen",
+   "pilot": 0,
+   "seed": 0
+  },
+  "Gdesc": {
+   "prompt_tokens": 554912,
+   "completion_tokens": 399634,
+   "calls": 261,
+   "finish": {
+    "stop": 258,
+    "length": 3
+   },
+   "failed_nodes": 0,
+   "fallback_short_nodes": 1,
+   "api_errors": 0,
+   "resumed_nodes": 0,
+   "resumed_fallback_short_nodes": 0,
+   "wall_sec": 1156.3669147491455,
+   "nodes": 258,
+   "first_try_ok": 257,
+   "prompt": "fig13",
+   "item_tokens": 300,
+   "max_tokens": 6144,
+   "temperature": 0,
+   "model": "Qwen/Qwen3.5-4B",
+   "mean_completion_tokens_first_try": 1500.7131782945737,
+   "in_version": "g-desc-nodesc",
+   "keep_height1": true,
+   "out_version": "g-desc",
+   "pilot": 0,
+   "seed": 0
+  }
+ },
+ "bio_rob": {
+  "biology": {
+   "HY": {
+    "nDCG@10": 59.755372083475585,
+    "Recall@100": 76.53466189746209,
+    "llm_calls": 4017,
+    "parse_failures": 23,
+    "prompt_tokens": 13987845,
+    "generation_tokens": 2441424,
+    "wall_sec": 9115,
+    "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8001/v1 WANDB_MODE=disabled python run.py --subset biology --tree_version hybrid --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 103 --run_seed 0 --llm_temperature 0 --structured_output"
+   },
+   "BU": {
+    "nDCG@10": 59.59665842545728,
+    "Recall@100": 78.71089536138079,
+    "llm_calls": 4017,
+    "parse_failures": 10,
+    "prompt_tokens": 12456985,
+    "generation_tokens": 2417515,
+    "wall_sec": 8053,
+    "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8001/v1 WANDB_MODE=disabled python run.py --subset biology --tree_version bottom-up --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 103 --run_seed 0 --llm_temperature 0 --structured_output",
+    "vs_HY": {
+     "nDCG@10": {
+      "n": 103,
+      "mean_a": 59.755372083475585,
+      "mean_b": 59.59665842545728,
+      "diff_b_minus_a": -0.1587136580183146,
+      "se": 2.3006344975414623,
+      "ci95_bootstrap": [
+       -4.647591389801901,
+       4.327522150262631
+      ],
+      "queries_b_better": 30,
+      "queries_a_better": 29
+     },
+     "Recall@100": {
+      "n": 103,
+      "mean_a": 76.53466189746209,
+      "mean_b": 78.71089536138079,
+      "diff_b_minus_a": 2.1762334639186967,
+      "se": 2.792877584651291,
+      "ci95_bootstrap": [
+       -3.171521035598705,
+       7.645489127349117
+      ],
+      "queries_b_better": 11,
+      "queries_a_better": 7
+     }
+    }
+   },
+   "HY2": {
+    "nDCG@10": 56.97049732018943,
+    "Recall@100": 74.69000170328734,
+    "llm_calls": 4017,
+    "parse_failures": 33,
+    "prompt_tokens": 13951642,
+    "generation_tokens": 2436891,
+    "wall_sec": 8951,
+    "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8001/v1 WANDB_MODE=disabled python run.py --subset biology --tree_version hybrid --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 103 --run_seed 1 --llm_temperature 0 --structured_output",
+    "vs_HY": {
+     "nDCG@10": {
+      "n": 103,
+      "mean_a": 59.755372083475585,
+      "mean_b": 56.97049732018943,
+      "diff_b_minus_a": -2.7848747632861595,
+      "se": 1.8780566751615433,
+      "ci95_bootstrap": [
+       -6.622872910330691,
+       0.7939538905925809
+      ],
+      "queries_b_better": 26,
+      "queries_a_better": 34
+     },
+     "Recall@100": {
+      "n": 103,
+      "mean_a": 76.53466189746209,
+      "mean_b": 74.69000170328734,
+      "diff_b_minus_a": -1.8446601941747574,
+      "se": 2.315364237847967,
+      "ci95_bootstrap": [
+       -6.34304207119741,
+       2.557038834951451
+      ],
+      "queries_b_better": 6,
+      "queries_a_better": 10
+     }
+    }
+   }
+  },
+  "robotics": {
+   "HY": {
+    "nDCG@10": 37.06693049016134,
+    "Recall@100": 56.151472290086154,
+    "llm_calls": 3939,
+    "parse_failures": 39,
+    "prompt_tokens": 12478523,
+    "generation_tokens": 2705733,
+    "wall_sec": 14542,
+    "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8000/v1 WANDB_MODE=disabled python run.py --subset robotics --tree_version hybrid --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 101 --run_seed 0 --llm_temperature 0 --structured_output"
+   },
+   "BU": {
+    "nDCG@10": 37.806075455886436,
+    "Recall@100": 62.63190055269263,
+    "llm_calls": 3939,
+    "parse_failures": 68,
+    "prompt_tokens": 13319849,
+    "generation_tokens": 2447559,
+    "wall_sec": 10891,
+    "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8001/v1 WANDB_MODE=disabled python run.py --subset robotics --tree_version bottom-up --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 101 --run_seed 0 --llm_temperature 0 --structured_output",
+    "vs_HY": {
+     "nDCG@10": {
+      "n": 101,
+      "mean_a": 37.06693049016134,
+      "mean_b": 37.806075455886436,
+      "diff_b_minus_a": 0.7391449657250913,
+      "se": 3.293629635362286,
+      "ci95_bootstrap": [
+       -5.670674070666036,
+       7.103573423127451
+      ],
+      "queries_b_better": 27,
+      "queries_a_better": 26
+     },
+     "Recall@100": {
+      "n": 101,
+      "mean_a": 56.151472290086154,
+      "mean_b": 62.63190055269263,
+      "diff_b_minus_a": 6.48042826260648,
+      "se": 4.36322623595112,
+      "ci95_bootstrap": [
+       -1.8401161544725906,
+       15.018644446862265
+      ],
+      "queries_b_better": 22,
+      "queries_a_better": 13
+     }
+    }
+   },
+   "HY2": {
+    "nDCG@10": 36.31866054740891,
+    "Recall@100": 60.281852361060274,
+    "llm_calls": 3938,
+    "parse_failures": 30,
+    "prompt_tokens": 12394031,
+    "generation_tokens": 2684356,
+    "wall_sec": 14652,
+    "command": "cd repo/src && VLLM_BASE_URL=http://localhost:8000/v1 WANDB_MODE=disabled python run.py --subset robotics --tree_version hybrid --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 101 --run_seed 1 --llm_temperature 0 --structured_output",
+    "vs_HY": {
+     "nDCG@10": {
+      "n": 101,
+      "mean_a": 37.06693049016134,
+      "mean_b": 36.31866054740891,
+      "diff_b_minus_a": -0.7482699427524344,
+      "se": 3.3358756263534612,
+      "ci95_bootstrap": [
+       -7.265033721318074,
+       5.785239643510961
+      ],
+      "queries_b_better": 23,
+      "queries_a_better": 29
+     },
+     "Recall@100": {
+      "n": 101,
+      "mean_a": 56.151472290086154,
+      "mean_b": 60.281852361060274,
+      "diff_b_minus_a": 4.13038007097413,
+      "se": 3.4379921193007656,
+      "ci95_bootstrap": [
+       -2.518987613047019,
+       10.857531632284102
+      ],
+      "queries_b_better": 14,
+      "queries_a_better": 11
+     }
+    }
+   }
+  }
+ }
+}

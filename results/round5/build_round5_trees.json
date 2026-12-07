@@ -1,0 +1,44 @@
+{
+ "command": "build_round5_trees.py",
+ "subset": "theoremqa_theorems",
+ "seed": 0,
+ "documents": 23839,
+ "leaf_parents": 2162,
+ "H": {
+  "version": "h",
+  "kmeans_calls": 259,
+  "kmeans_rounds_mean": 3.525096525096525,
+  "kmeans_rounds_max": 30,
+  "largest_split_n_k": [
+   23839,
+   22
+  ],
+  "leaf_parent_groups_identical_to_A": 0,
+  "doc_pairs_sharing_leaf_parent_in_A_kept_in_H": 0.14430145272961611,
+  "doc_pairs_sharing_depth1_subtree_in_A_kept": 0.35916106724219204,
+  "doc_depth_hist": {
+   "3": 1139,
+   "4": 20588,
+   "5": 2112
+  }
+ },
+ "R": {
+  "version": "r",
+  "permutation_seed": 0,
+  "doc_pairs_sharing_depth1_subtree_in_A_kept": 0.06834390212191267,
+  "leaf_parents_at_same_depth_as_in_A": 0.7654949121184089,
+  "doc_depth_hist": {
+   "3": 647,
+   "4": 20586,
+   "5": 2606
+  }
+ },
+ "G-cen_doc_pairs_sharing_depth1_subtree_in_A_kept": 0.4653427286081334,
+ "A_doc_depth_hist": {
+  "3": 1139,
+  "4": 20588,
+  "5": 2112
+ },
+ "checks": "every document exactly once (H, R); topology above the documents == A (H, R); H: document count of every internal node == A; R: leaf-parent count of every internal node == G-cen == A; R: leaf-parent groups == A, leaf-parent descriptions == B's",
+ "cpu_sec": 594.0627298355103
+}

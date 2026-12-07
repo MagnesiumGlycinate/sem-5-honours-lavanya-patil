@@ -1,0 +1,1 @@
+python run.py --subset robotics --tree_version bottom-up --num_iters 20 --llm_api_backend vllm --llm Qwen/Qwen3.5-4B --num_eval_samples 101 --run_seed 0 --llm_temperature 0 --structured_output

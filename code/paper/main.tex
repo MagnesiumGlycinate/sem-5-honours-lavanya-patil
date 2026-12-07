@@ -1,0 +1,426 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,decorations.pathreplacing}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{balance}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\makeatletter
+\newcommand{\tabin}[1]{\@@input #1 }
+\makeatother
+
+\newcommand{\lab}[1]{\textsc{#1}}
+\newcommand{\est}{\textbf{E}}
+\renewcommand{\arraystretch}{1.08}
+
+\begin{document}
+
+\title{What Makes a Good Tree for LLM-Guided Hierarchical Search?\\
+A Controlled Study of LATTICE's Semantic Trees on BRIGHT}
+
+\author{\IEEEauthorblockN{Lavanya Patil}}
+
+\maketitle
+
+\begin{abstract}
+LATTICE organizes a document collection as a semantic tree and lets a large language model (LLM) navigate it with best-first search. Its authors report that the choice of tree changes retrieval quality, but not which property of a tree is responsible. We answer this with controlled ``tree surgery'' on the BRIGHT benchmark: starting from the released trees, we change one ingredient at a time---node descriptions, bottom-level groups, upper-level placement and shape---and evaluate each tree with a perfect-scorer oracle, an embedding walker, and LATTICE itself driven by an open 4-billion-parameter model (Qwen3.5-4B) on a single 16\,GB GPU. Across 19 trees (13 built here), 23 full-query LLM-walker runs and two subsets, every comparison is paired by query and graded with Holm-corrected permutation tests and one-sided equivalence bounds. Reachability is never the bottleneck: a perfect scorer reaches every gold document within 12 of LATTICE's 20 iterations in every tree. Upper-level placement is what matters: randomly re-placing the released tree's own groups costs 13.8 nDCG@10 points on TheoremQA-Theorems and 27.8 on biology, and plain regular k-means trees lose 11.5--12.9 points; all of these survive correction. In contrast, k-means bottom groups (losses above 3.2 points ruled out) and descriptions written by the 4B model (above 5.8 ruled out) cost little. Replacing the LLM-built upper levels by size-constrained k-means on document centroids is harmless on TheoremQA-Theorems (losses above 3.5 ruled out) but loses 12.8 Recall@100 points on biology, so cheap upper levels are not a safe substitute in general.
+\end{abstract}
+
+\begin{IEEEkeywords}
+information retrieval, large language models, hierarchical search, semantic trees, reasoning-intensive retrieval, evaluation methodology
+\end{IEEEkeywords}
+
+%% ======================================================================
+\section{Introduction}
+
+Retrieval for reasoning-intensive questions, where the useful document explains a mechanism in different words from the query, remains hard for lexical and dense retrievers~\cite{su2025bright}. LATTICE~\cite{gupta2025lattice} takes an \emph{LLM-native} approach: the corpus is organized offline into a semantic tree whose internal nodes carry natural-language descriptions, and at query time an LLM walks the tree with best-first search, scoring the children of the most promising nodes. The search touches a logarithmic number of nodes while keeping the LLM's ability to judge relevance with reasoning.
+
+The tree is the expensive part. LATTICE's authors build it with an LLM, either bottom-up (cluster and summarize, as in RAPTOR~\cite{sarthi2024raptor}) or top-down (an LLM recursively partitions the corpus), at about 6 hours per 100k documents for the top-down build. Their own comparison shows that the tree matters---on TheoremQA-Theorems the bottom-up tree reaches 33.5 nDCG@10 against 46.0 for the top-down tree, and on biology 67.6 against 69.4---but the paper does not explain which property of the tree makes the difference.
+
+This paper asks two questions:
+\begin{itemize}
+\item \textbf{RQ1.} Which properties of a tree does an LLM walker depend on: the descriptions, the grouping of documents, the organization of the upper levels, or the shape?
+\item \textbf{RQ2.} Can a cheap tree---grouped by k-means on document embeddings and described by a small open model---match an LLM-built one?
+\end{itemize}
+
+Our approach is \emph{tree surgery}: we separate a tree into four ingredients (Fig.~\ref{fig:tree}) and build trees that change one or two of them while keeping the rest identical, down to the exact topology. Each tree is evaluated through three lenses that reuse LATTICE's own search code: a perfect-scorer oracle (is gold reachable?), an embedding walker (is the tree navigable for a cheap scorer?), and the LLM walker itself. We make four contributions:
+\begin{enumerate}
+\item A controlled design that isolates descriptions, bottom groups, upper-level placement and shape, including exact-topology controls and a random-placement placebo, with 13 purpose-built trees on two BRIGHT subsets.
+\item An open, single-GPU replication of LATTICE with Qwen3.5-4B, including two default-off fixes that make the walker's output deterministic and schema-valid.
+\item An evidence-grading protocol that labels every reported comparison \lab{established}, \lab{no difference, bounded} or \lab{suggestive} from Holm-corrected permutation tests and one-sided equivalence bounds.
+\item Findings: reachability is never the bottleneck; upper-level placement is decisive; bottom groups and description writers matter little; and cheap k-means upper levels work on one subset but not the other, which we trace to the quality of the mid-level grouping.
+\end{enumerate}
+
+%% ======================================================================
+\section{Background and Related Work}
+
+\subsection{Reasoning-intensive retrieval}
+BRIGHT~\cite{su2025bright} collects queries whose relevant documents can only be found by reasoning: StackExchange questions (biology, robotics, and others) paired with web passages, and math problems paired with theorem statements (TheoremQA-Theorems, ThT below). We use biology, robotics and ThT (Table~\ref{tab:data}) and report nDCG@10~\cite{jarvelin2002cumulated} and Recall@100, both on a 0--100 scale.
+
+\begin{table}[t]
+\caption{BRIGHT subsets used (all queries)}
+\label{tab:data}
+\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Subset & Queries & Documents & Gold & Gold/q. & Released trees \\
+\midrule
+\tabin{tables/datasets.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{LATTICE}
+LATTICE~\cite{gupta2025lattice} stores documents as leaves of a tree; internal nodes carry short descriptions of their subtrees, and nodes whose children are all documents are \emph{leaf-parents}. At query time the search keeps a frontier and, in each of $N=20$ iterations, expands the $B=2$ most promising frontier nodes. Expanding a node shows the LLM the query and a \emph{slate}: the node's children plus calibration items (up to ten of the best documents found so far when the children are documents; otherwise the best node seen at the same depth). The LLM returns a 0--100 score per item; a latent-score calibration model makes scores comparable across slates, and scores are chained along root-to-node paths into a path relevance that orders the frontier. The released code ranks the beam by raw rather than calibrated scores and fits the calibration by weighted least squares (Appendix~\ref{app:mismatch}).
+
+\subsection{Building trees}
+Hierarchical clustering of embeddings is the classical cheap way to build a search tree, e.g., the vocabulary tree of hierarchical k-means~\cite{nister2006scalable,lloyd1982least}. RAPTOR~\cite{sarthi2024raptor} clusters text chunks and summarizes each cluster with an LLM, recursively. LATTICE's top-down builder instead asks an LLM to partition the corpus. Our k-means trees use scikit-learn~\cite{pedregosa2011scikit}, with exact cluster sizes enforced through a linear assignment~\cite{kuhn1955hungarian,virtanen2020scipy}.
+
+\subsection{Statistical comparison of retrieval systems}
+Per-query paired comparisons with bootstrap or permutation tests are standard in IR evaluation~\cite{smucker2007comparison,efron1993bootstrap}. Because this study reports many comparisons, we control the family-wise error with Holm's procedure~\cite{holm1979simple} and use two one-sided tests~\cite{schuirmann1987comparison} to bound the size of effects we do not detect.
+
+%% ======================================================================
+\section{Study Design}
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,
+  inn/.style={draw, circle, minimum size=4.4mm, inner sep=0pt, fill=white, line width=.5pt},
+  lpn/.style={draw, circle, minimum size=3.9mm, inner sep=0pt, fill=blue!10, line width=.5pt},
+  doc/.style={draw, minimum size=2.1mm, inner sep=0pt, fill=gray!25, line width=.35pt},
+  ann/.style={font=\scriptsize\itshape, text=black!75}]
+  \node[inn] (r)  at (0,0) {};
+  \node[inn] (u1) at (-1.85,-0.95) {};
+  \node[inn] (u2) at (1.85,-0.95) {};
+  \node[lpn] (l1) at (-2.7,-1.95) {};
+  \node[lpn] (l2) at (-1.0,-1.95) {};
+  \node[lpn] (l3) at (1.0,-1.95) {};
+  \node[lpn] (l4) at (2.7,-1.95) {};
+  \foreach \a/\b in {r/u1, r/u2, u1/l1, u1/l2, u2/l3, u2/l4} \draw[line width=.5pt] (\a) -- (\b);
+  \foreach \l/\x in {l1/-2.7, l2/-1.0, l3/1.0, l4/2.7} {
+    \foreach \dx/\i in {-0.3/1, 0/2, 0.3/3} {
+      \node[doc] (\l d\i) at (\x+\dx,-2.8) {};
+      \draw[line width=.35pt] (\l) -- (\l d\i);
+    }
+  }
+  % (1) descriptions
+  \node[draw=black!50, rounded corners=1.5pt, fill=yellow!12, text width=2.55cm, align=left, font=\tiny, inner sep=2.5pt] (dsc) at (-2.35,0.35)
+    {``Spectral theorems: eigenvalues and diagonalization of symmetric matrices''};
+  \draw[-{Latex[length=1.4mm]}, black!55] (dsc.south east) to[bend left=10] (u1.north west);
+  \node[ann, anchor=south west] at (dsc.north west) {(1) description on every internal node};
+  % (2) bottom group
+  \node[draw=black!60, dashed, rounded corners=2pt, fit=(l4)(l4d1)(l4d3), inner sep=2.2pt] (bg) {};
+  \node[ann, anchor=north] at (bg.south) {(2) bottom group};
+  % (3) top placement
+  \draw[{Latex[length=1.4mm]}-{Latex[length=1.4mm]}, dashed, black!65] (l2.east) to[bend right=28] (l3.west);
+  \node[ann, align=center] at (0,-2.58) {(3) top\\placement};
+  % (4) shape
+  \draw[decorate, decoration={brace, amplitude=3pt, mirror}, black!65] (-3.45,0.05) -- (-3.45,-2.85) node[ann, midway, left=3pt, align=right] {(4) shape:\\depth,\\branching};
+  \node[ann, anchor=west, align=left] at (0.55,0.1) {root: the walker starts here and\\expands $B{=}2$ nodes per iteration};
+  \node[font=\tiny, text=black!60, anchor=north] at (0,-3.25) {internal node \quad {\color{blue!60}leaf-parent} \quad {\color{black!60}document}};
+\end{tikzpicture}}
+\caption{The four ingredients of a semantic tree that this study varies independently: (1) descriptions on internal nodes, (2) bottom groups (which documents share a leaf-parent), (3) top placement (which groups sit together under upper nodes), and (4) shape (depth and branching). The LLM walker reads descriptions of children and decides where to expand next.}
+\label{fig:tree}
+\end{figure}
+
+\subsection{Trees}
+All ThT trees contain the same 23,839 documents, each exactly once, and all biology trees the same 57,359 passages; these and the other structural properties below are asserted in code for every tree. Table~\ref{tab:trees} lists the trees.
+
+\textbf{Reference.} Every built tree needs new descriptions, which we write with Qwen3.5-4B using LATTICE's own bottom-up summary prompt (Fig.~13 of~\cite{gupta2025lattice}). To compare structure with the description writer held fixed, the reference for ThT is \textbf{B}: the released top-down tree \textbf{A} with all 2,420 internal descriptions rewritten by the 4B model. On biology the reference \textbf{B-bio} is the released hybrid tree HY with its 430 upper-node descriptions rewritten.
+
+\textbf{Plain k-means trees.} \textbf{C} is a hierarchical k-means tree on L2-normalized Qwen3-Embedding-0.6B~\cite{zhang2025qwen3emb} document vectors, matched to A's node counts at depths 1 and 2 (22 and 252) and to its number of leaf-parents; it came out with every document at depth 4, whereas A places documents at depths 3--5. \textbf{C5} keeps C's groups under a regular five-level hierarchy.
+
+\textbf{A $2\times2$ design (round 3).} \textbf{E} keeps A's upper levels and regroups the documents under each of A's grandparents of leaves by k-means; \textbf{F} keeps A's leaf groups and rebuilds the upper levels by k-means on group centroids in a regular 22/252/738 hierarchy; C5 changes both.
+
+\textbf{Exact-shape controls (rounds 4--5).} These copy A's topology node for node---every internal node keeps its number of children and depth---and change only content. \textbf{G-cen} re-places A's leaf groups into A's slots top-down with size-constrained k-means on group centroids (child $j$ receives exactly as many groups as A has slots under it; exact sizes via a linear assignment with columns repeated by capacity); \textbf{G-desc} clusters on embeddings of the groups' descriptions instead; \textbf{H} makes every grouping, down to the leaf groups, by size-constrained k-means on document vectors with A's document count at every node; \textbf{R} places A's groups into A's slots by a seeded random permutation (a placebo).
+
+\textbf{Biology replication (round 6).} On the released hybrid tree we build B-bio, \textbf{G-cen-bio} (G-cen's recipe), \textbf{R-bio} (R's recipe) and \textbf{F-bio} (F's recipe: a regular 16/280/759 hierarchy). All four keep HY's 2,055 leaf groups and their released descriptions, so they differ only in structure.
+
+\begin{table*}[t]
+\caption{Trees. ``4B'' = descriptions written by Qwen3.5-4B with LATTICE's bottom-up prompt; ``size-constr.'' = k-means with exact cluster sizes; ``LP'' = leaf-parents. A2 and D are A run with run seed 1 and with a calibrated beam.}
+\label{tab:trees}
+\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lp{2.9cm}p{2.9cm}p{3.1cm}p{3.6cm}r@{}}
+\toprule
+Tree & Descriptions & Bottom groups & Top placement & Shape & Internal / LP \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{TheoremQA-Theorems (23,839 documents)}}\\
+A (released) & released (LLM) & LLM-built & LLM-built & irregular; documents at depths 3--5 & 2,421 / 2,162 \\
+B (reference) & 4B, all 2,420 nodes & as A & as A & as A & 2,421 / 2,162 \\
+E & 4B, all & k-means within A's grandparents & as A & as A & 2,421 / 2,162 \\
+F & 4B, all & as A & k-means on centroids & regular; all documents at depth 5 & 3,175 / 2,162 \\
+C5 & 4B, all & k-means (C's groups) & k-means on centroids & regular; all documents at depth 5 & 3,214 / 2,201 \\
+C & 4B, all & k-means & k-means & regular; all documents at depth 4 & 2,476 / 2,201 \\
+G-cen & 4B upper; B's leaf-parents & as A & size-constr.\ k-means, centroids & A's, node for node & 2,421 / 2,162 \\
+G-desc & 4B upper; B's leaf-parents & as A & size-constr.\ k-means, descr.\ embeddings & A's, node for node & 2,421 / 2,162 \\
+H & 4B, all & size-constr.\ k-means & size-constr.\ k-means & A's, incl.\ document counts & 2,421 / 2,162 \\
+R (placebo) & 4B upper; B's leaf-parents & as A & random permutation (seed 0) & A's, node for node & 2,421 / 2,162 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Biology (57,359 passages)}}\\
+HY (released) & released (LLM) & LLM-built & LLM-built (hybrid) & irregular; documents at depths 3--6 & 2,485 / 2,055 \\
+B-bio (reference) & released leaf-parents; 4B upper & as HY & as HY & as HY & 2,485 / 2,055 \\
+G-cen-bio & as B-bio & as HY & size-constr.\ k-means, centroids & HY's, node for node & 2,485 / 2,055 \\
+R-bio & as B-bio & as HY & random permutation (seed 0) & HY's, node for node & 2,485 / 2,055 \\
+F-bio & as B-bio & as HY & k-means on centroids & regular; all documents at depth 5 & 3,111 / 2,055 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Three lenses}
+All three lenses drive LATTICE's own search classes (frontier, slates, calibration, metrics), so the search procedure is identical; only the scorer changes.
+\begin{itemize}
+\item \textbf{Oracle:} scores a node 100 if its subtree contains a gold document, else 0. It measures \emph{reachability}: how many iterations the search needs to put every gold document in its result set.
+\item \textbf{Embedding walker:} scores a node by the cosine similarity between the query and either the embedding of the node's description (\emph{desc}) or the mean of its documents' embeddings (\emph{centroid}), scaled to 0--100 (Qwen3-Embedding-0.6B).
+\item \textbf{LLM walker:} LATTICE's own runner with Qwen3.5-4B~\cite{qwen35} served by vLLM~\cite{kwon2023vllm}.
+\end{itemize}
+Flat dense retrieval with the same embedder and BM25~\cite{robertson2009bm25} (Pyserini~\cite{lin2021pyserini}) serve as no-tree baselines.
+
+%% ======================================================================
+\section{Experimental Setup}
+
+\subsection{Model and serving}
+Qwen3.5-4B (revision 851bf6e8, bf16, non-thinking mode) runs on vLLM 0.19.0, one NVIDIA RTX A4000 (16\,GB) per run. LATTICE's defaults are kept: $B=2$, $N=20$, ten calibration documents per leaf slate, path-relevance chaining factor 0.5 and calibration temperature 5; metrics are taken after iteration 20 on all queries of each subset. Two default-off patches to the runner are used from round 2 on: temperature 0 (the repository sends none, so vLLM's default of 1.0 applied) and schema-constrained JSON output (the repository's schema key is ignored by current vLLM). They cut unparseable answers from 5--8\% of LLM calls to 0.1--1.7\% and make reruns differ only through the seeded calibration sample (run seed 0 unless noted).
+
+\subsection{Descriptions}
+Descriptions use the paper's bottom-up prompt verbatim, written leaf-parents first so that each node is summarized from its children's new descriptions; each child's text is cut to 300 tokens, a node is retried up to three times on invalid output and then falls back to a short prompt. First-try validity was 98.5--100\%, and no node failed.
+
+\subsection{Statistics and evidence labels}
+\label{sec:labels}
+For two trees, the per-query difference is bootstrapped over queries (10,000 resamples, seed 0) for a 95\% confidence interval (CI). Every comparison belongs to one pre-declared \emph{family}, and its $p$-value (paired sign-flip permutation test, 10,000 flips; exact McNemar test~\cite{mcnemar1947note} for counts of wrong turns) is Holm-adjusted within that family. Each comparison then receives one label per metric:
+\begin{itemize}
+\item \lab{established}: Holm-adjusted $p<0.05$ (or a deterministic property, such as an oracle result);
+\item \lab{no difference, bounded}: the 90\% CI includes 0; the largest loss ruled out by a one-sided test at 5\% is reported (``loss $>$ X ruled out'');
+\item \lab{suggestive}: not established, but the 95\% or 90\% CI excludes 0, or the analysis was chosen after seeing the data.
+\end{itemize}
+Table~\ref{tab:labels} lists the families. With 76 ThT queries the minimum detectable effect at 80\% power is 5.6--12.4 nDCG@10 points depending on the contrast, so smaller effects cannot be resolved.
+
+\begin{table}[t]
+\caption{Families of comparisons and their labels (per metric)}
+\label{tab:labels}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & Family & Compar. & Estab. & Bounded & Sugg. \\
+\midrule
+\tabin{tables/labels.tex}
+\bottomrule
+\end{tabular}
+\\[2pt]\parbox{\columnwidth}{\scriptsize Two deterministic oracle facts (established) and 30 post hoc analyses (suggestive) bring the total to 184 labelled findings.}
+\end{table}
+
+\subsection{Compute}
+The study used about 87 GPU-hours on RTX A4000s. One 76-query ThT run makes 2,963--2,964 LLM calls with 10--17M prompt tokens and takes 105--157 minutes (one unexplained outlier took 243); a biology run takes 129--165 minutes.
+
+%% ======================================================================
+\section{Results}
+
+\subsection{Reachability is never the limit}
+With the oracle, every released tree puts all gold documents in its result set within 10 iterations, and every tree built here within 12 (Fig.~\ref{fig:oracle}) \lab{(established, deterministic)}. Even the plain k-means tree C, which loses 12.9 nDCG@10 points under the LLM walker, reaches 94\% of gold at $N=5$ and 100\% at $N=10$, as does A (93.4\% and 100\%). Gold is concentrated: in every real tree a query's gold sits under one depth-1 subtree (median) with its lowest common ancestor at depth 3. Only a placebo with shuffled documents needs longer. Differences between trees therefore come from how well a scorer can \emph{read} a tree, not from whether gold can be reached.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/oracle.pdf}
+\caption{Oracle ceiling: share of gold documents in the result set after $N$ iterations with a perfect scorer. Every real tree reaches 100\% well before the default $N=20$; only the shuffled-document placebo needs longer.}
+\label{fig:oracle}
+\end{figure}
+
+\subsection{The LLM walker and the released trees}
+On all queries the LLM walker on the released tree beats flat dense retrieval and BM25 by 24.7--46.8 nDCG@10 points on biology and robotics \lab{(established)} and BM25 by 36.8 on ThT \lab{(established)}; on ThT plain dense retrieval is already strong, and the walker's edge over it ($+7.19$, $[-0.33,+14.76]$, Holm $p=0.067$) is only \lab{suggestive} (Fig.~\ref{fig:base}). Our open-model results are not below the paper's Qwen3.5-4B values (biology 53.3, robotics 31.8; shortfalls larger than 0.0--2.7 points ruled out, \lab{bounded}). The released bottom-up and hybrid trees tie on biology ($-0.16$, loss $>3.9$ ruled out) and robotics ($+0.74$, loss $>4.7$ ruled out) \lab{(bounded)}; they share their leaf groups and differ only above them, so LATTICE's bottom-up versus top-down gap is not reproduced with the released artifacts. For the embedding walker, coherent trees beat a shuffled placebo by 12.7--28.1 nDCG@10 on all three subsets \lab{(established)}, although the placebo is fully reachable.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/baselines.pdf}
+\caption{LLM walker (released tree, Qwen3.5-4B) versus the best embedding walker and two no-tree baselines, nDCG@10 on all queries.}
+\label{fig:base}
+\end{figure}
+
+\subsection{Which part of the tree matters (ThT)}
+Table~\ref{tab:tht} and Fig.~\ref{fig:forest} compare every ThT tree with the reference B; Table~\ref{tab:contrasts} gives the targeted contrasts.
+
+\begin{table*}[t]
+\caption{TheoremQA-Theorems, LLM walker after 20 iterations, 76 queries. $\Delta$ = tree $-$ B with paired bootstrap 95\% CI. Labels (family L, Holm over 25 contrasts): \est{} = established; B$_x$ = no difference, bounded, losses larger than $x$ ruled out; S = suggestive.}
+\label{tab:tht}
+\centering\scriptsize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llrrlclcrr@{}}
+\toprule
+Tree & What differs from B & nDCG@10 & R@100 & $\Delta$ nDCG@10 [95\% CI] & Label & $\Delta$ R@100 [95\% CI] & Label & Prompt tok. (M) & Wall (min) \\
+\midrule
+\tabin{tables/tht_master.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/forest.pdf}
+\caption{Every tree against its reference: change in nDCG@10 with paired bootstrap 95\% CI. Filled markers survive Holm correction (\lab{established}); open circles are \lab{bounded} null results; dashed diamonds are \lab{suggestive}. Upper block: ThT, reference B; lower block: biology, reference B-bio.}
+\label{fig:forest}
+\end{figure*}
+
+\textbf{Descriptions and search settings do not matter much.} Released versus 4B-written descriptions (A $-$ B: $-1.71$, loss $>5.8$ ruled out), another run seed (A2 $-$ A: $+0.92$, loss $>2.2$ ruled out) and a calibrated beam (D $-$ A: $-0.93$, loss $>3.2$ ruled out) are all \lab{bounded}.
+
+\textbf{Plain k-means trees lose.} C loses 12.85 nDCG@10 and 22.07 Recall@100 points and C5 11.50 nDCG@10 \lab{(established)}, with the same oracle ceiling as A: C is reachable but not navigable.
+
+\textbf{The loss is in the upper levels.} In the $2\times2$ design, k-means upper levels cost $-8.44$ $[-14.05,-3.32]$ nDCG@10 \lab{(established)}, while k-means leaf groups cost $-3.06$ \lab{(suggestive)}; under A's upper levels, k-means leaf groups cost nothing measurable (E $-$ B: $+0.19$, loss $>3.2$ ruled out, \lab{bounded}).
+
+\textbf{Placement, not the absence of an LLM, decides.} Keeping A's exact topology and re-placing A's groups by size-constrained k-means on their centroids costs nothing (G-cen $-$ B: $+0.58$, loss $>3.5$ ruled out, \lab{bounded}), although only 46.5\% of document pairs that share a depth-1 subtree in A still do. Placing the same groups at random (R) loses 13.78 nDCG@10 against B and 14.35 against G-cen \lab{(established)}. Clustering on the groups' description embeddings (G-desc) instead of their document centroids loses 20.39 Recall@100 points \lab{(established)}. A fully cheap tree with A's shape and node sizes (H) is not detectably worse than B ($-3.50$), but the bound is loose (loss $>9.9$ ruled out). Shape contrasts with the grouping held fixed favour A's irregular shape over regular deep ones (G-cen $-$ F: $+5.78$; H $-$ C5: $+8.00$) but do not survive correction \lab{(suggestive)}.
+
+\begin{table*}[t]
+\caption{Targeted ThT contrasts (family L; Holm over 25). $\Delta$ = first $-$ second; labels as in Table~\ref{tab:tht}.}
+\label{tab:contrasts}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllclc@{}}
+\toprule
+Contrast & What changes & $\Delta$ nDCG@10 [95\% CI] & $p_\text{Holm}$ & Label & $\Delta$ R@100 & Label \\
+\midrule
+\tabin{tables/contrasts.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Where and how the walker goes wrong}
+For each query we find the shallowest depth at which the walker opened no node on any path to a gold document (a \emph{wrong turn}). Bad placement shows up at the top (Fig.~\ref{fig:wt}): R and C leave the gold path at the first level on 18 and 17 of 76 ThT queries against 2 for B (exact McNemar, Holm $p=0.0002$ and $0.0017$, \lab{established}), and R-bio on 29 of 103 biology queries against 5 for B-bio \lab{(established)}. The regular deep tree F instead fails at its leaf-parent level (10 queries at depth 4), choosing among about three near-identical sibling groups.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/wrongturns.pdf}
+\caption{Depth of the first wrong turn per query (labels are query counts). A wrong turn at depth 1 or 2 means no gold document is found.}
+\label{fig:wt}
+\end{figure}
+
+Fig.~\ref{fig:iter} shows the walker's quality after each iteration. The reference B is close to its final level by iteration 8--10; after 10 iterations every other tree trails it (e.g., A $-4.99$ $[-9.59,-0.77]$, G-cen $-5.22$, H $-11.24$), and between iterations 10 and 20 most close part of the gap (G-cen $+5.80$ $[+1.64,+10.50]$, R $+13.59$), whereas F does not ($+2.16$, $[-2.45,+7.35]$). Good trees may therefore be mainly \emph{faster}, and comparing trees at $N=20$ understates differences at smaller budgets; because this analysis was chosen after looking at the curves, it is \lab{suggestive}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/iterations.pdf}
+\caption{Mean nDCG@10 on ThT after each iteration (post hoc, \lab{suggestive}). The reference B converges first; random placement R recovers slowly by backing out of wrong branches.}
+\label{fig:iter}
+\end{figure}
+
+\subsection{Does it replicate? Biology}
+Table~\ref{tab:bio} and Fig.~\ref{fig:rep} repeat the key contrasts on biology (family R6). Random placement replicates and is larger: R-bio $-$ B-bio $=-27.84$ $[-36.30,-19.34]$ and R-bio $-$ G-cen-bio $=-20.21$ \lab{(established)}. The k-means placement result does \emph{not} replicate: G-cen-bio $-$ B-bio $=-7.64$ $[-14.45,-0.95]$ nDCG@10 (Holm $p=0.12$, \lab{suggestive}) and $-12.75$ $[-20.99,-4.58]$ Recall@100 (Holm $p=0.008$, \lab{established}). There is no shape effect on biology (G-cen-bio $-$ F-bio $=-1.70$, loss $>7.3$ ruled out, \lab{bounded}); the regular tree F-bio loses recall against the reference ($-10.93$, \lab{established}), similar in size to F on ThT. Rewriting only the upper descriptions with the 4B model changes little (B-bio $-$ HY $=-3.50$, loss $>7.3$ ruled out, \lab{bounded}). With a perfect scorer all four biology trees reach every gold document within 9 iterations.
+
+\begin{table*}[t]
+\caption{Biology replication, LLM walker, 103 queries. $\Delta$ = tree $-$ B-bio. Labels from family R6 (Holm over 6); for HY the label refers to B-bio $-$ HY.}
+\label{tab:bio}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrlclc@{}}
+\toprule
+Tree & What differs from B-bio & nDCG@10 & R@100 & $\Delta$ nDCG@10 [95\% CI] & Label & $\Delta$ R@100 [95\% CI] & Label \\
+\midrule
+\tabin{tables/bio.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/replication.pdf}
+\caption{The same contrasts on ThT (circles) and biology (squares), nDCG@10 with 95\% CI; filled markers are \lab{established}. Random placement loses on both subsets; k-means placement matches the reference only on ThT.}
+\label{fig:rep}
+\end{figure}
+
+\subsection{Why cheap upper levels differ}
+The released bottom-up tree, whose upper levels are also built without an LLM partitioning step, tied the hybrid tree, while G-cen-bio lost recall. Table~\ref{tab:ari} compares their placements with the adjusted Rand index (ARI)~\cite{hubert1985comparing} of the document partitions induced by depth-1 subtrees and by depth-2 nodes. Both agree with the hybrid tree equally at depth 1 (0.25), but at depth 2 bottom-up stays close to it (0.44) and G-cen-bio does not (0.24); depth 2 is where G-cen-bio's walker goes wrong (15 wrong turns against 9 for B-bio), and G-cen-bio spreads a query's gold over more depth-2 subtrees (1.24 against 1.19 and 1.14). Bottom-up chose its own shape and carries 3072-dimensional embeddings of an unnamed model, whereas G-cen-bio had to fill the hybrid tree's exact slot sizes from Qwen3-Embedding-0.6B centroids. \emph{As an explanation rather than a finding}, the likely reason is the quality of the mid-level grouping---the embedding used and the freedom to size clusters---not whether an LLM built the upper levels.
+
+\begin{table}[t]
+\caption{Biology: agreement of each tree's placement with the hybrid tree (adjusted Rand index), shape, and mean number of depth-2 subtrees holding a query's gold documents}
+\label{tab:ari}
+\centering\scriptsize\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Tree & ARI d1 & ARI d2 & Root & Nodes d2 & Doc.\ depth & Gold d2 \\
+\midrule
+\tabin{tables/ari.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Descriptions and a same-model caveat}
+B's descriptions are written by the same 4B model that walks the tree, so the walker might read them more easily. B is a fair reference for the built trees, whose descriptions share that writer, but the comparison A $-$ B may lean towards B. Across iterations (Fig.~\ref{fig:bcheck}), the three runs with released descriptions (A, A2, D) trail B between iterations 8 and 12 and recover by iteration 20, with the 95\% CI excluding 0 at only 2, 1 and 1 of 20 iterations; an embedding walker reading the same descriptions shows no advantage for B at any iteration, and on biology the 4B walker did not gain from its own upper descriptions. A same-model advantage is thus possible but not established \lab{(suggestive)}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/bcheck.pdf}
+\caption{Released minus 4B-written descriptions by iteration (ThT); band: 95\% CI for A $-$ B. The LLM walker favours B mid-search; an embedding walker reading the same text does not.}
+\label{fig:bcheck}
+\end{figure}
+
+\subsection{Cost}
+Writing descriptions is the only GPU cost of building a tree here (Table~\ref{tab:cost}): about 2.2 GPU-hours for a whole ThT tree (23,839 documents), i.e., roughly 9.2--9.4 GPU-hours per 100k documents on one A4000, against about 6 hours per 100k reported for LATTICE's top-down build with different models and hardware. Re-describing only the upper nodes takes 0.22--0.62 GPU-hours; k-means grouping takes seconds to minutes on a CPU. Regular-shape trees (F, C5) also used about 37\% fewer prompt tokens per run than B, at a loss in quality.
+
+\begin{table}[t]
+\caption{Description build cost (Qwen3.5-4B, one RTX A4000)}
+\label{tab:cost}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Tree & Scope & Nodes & Calls & In (M) & Out (M) & GPU-h \\
+\midrule
+\tabin{tables/cost.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ======================================================================
+\section{Discussion}
+
+\textbf{What makes a good tree (RQ1).} For this walker the tree's job is navigation, not coverage: every tree makes all gold reachable, and what differs is whether the LLM takes the right branch early. The upper levels carry the value through placement---putting related groups under the same high-level nodes---while bottom groups and the description writer matter little. Shape effects are weak: suggestive on ThT and absent on biology.
+
+\textbf{Can a cheap tree match an LLM-built one (RQ2)?} Partly. k-means bottom groups and 4B descriptions are safe substitutes, and on ThT k-means placement in the reference shape is as good as the LLM-built placement. On biology the same recipe lost recall, so cheap upper levels should be checked before they are trusted---against the LLM-built tree where one exists, against a random-placement placebo, and at several iteration budgets. Our explanation points to the mid-level grouping rather than to LLM involvement per se, which suggests better embeddings or freer cluster sizes as the next lever.
+
+\textbf{Relation to LATTICE's tree comparison.} The released bottom-up and hybrid trees share their leaf groups and tie, so the paper's bottom-up deficit cannot be reproduced with released files. Our results show where such a gap can come from: upper levels organized by clustering generated summaries (G-desc), by k-means where it fails (G-cen-bio), or in a regular deep shape (C, F) lose 5--13 points.
+
+\section{Threats to Validity}
+\textbf{One walker model.} All LLM results use Qwen3.5-4B in non-thinking mode; a stronger walker might navigate poor trees better. \textbf{Sample size.} With 76 and 103 queries, effects below about 6--12 points cannot be resolved, and three established ThT results lie close to the Holm threshold ($p=0.046$--$0.048$). \textbf{One tree per recipe.} Run-to-run noise was measured (seed-1 reruns differ by about 2--3 points), but not tree-to-tree variation of a recipe. \textbf{Two subsets that disagree} on k-means placement; robotics was not used for tree surgery. \textbf{Borrowed structure.} G-cen, G-desc and H copy an LLM-built tree's shape (H also its node sizes). \textbf{Shared writer.} The reference shares its description writer with the walker (Section V-G). \textbf{Patched runner.} Results use temperature 0 and schema-constrained output. \textbf{Harness.} The oracle and embedding walkers reuse LATTICE's classes; their equivalence to the runner was checked by code correspondence, not by a joint run.
+
+\section{Conclusion}
+Controlled tree surgery shows that an LLM walker on a semantic tree is limited not by reachability but by navigation, and that the placement of groups in the upper levels is what makes a tree navigable. Cheap components---k-means bottom groups and descriptions from a small open model---can replace LLM-built ones, but cheap upper levels worked on one of two subsets. Future work should test a second walker model, larger iteration budgets, tree-to-tree variance, and placement methods that keep the mid-level grouping intact.
+
+\section*{Acknowledgment}
+In line with IEEE's policy on AI-generated content: the experiments, analysis code, statistical analyses, figures and a draft of this report were produced with Claude Code (Anthropic's agentic coding tool, model Claude Opus 5.5), working under the author's direction. The research question, the design of each experimental round and all constraints were set by the author, who reviewed each round's results before approving the next; the biology replication and the evidence-grading protocol were proposed by the tool and adopted by the author. Only open models were used for retrieval and tree building.
+
+\begin{thebibliography}{99}
+\bibitem{gupta2025lattice} N.~Gupta, W.-C. Chang, N.~Bui, C.-J. Hsieh, and I.~S. Dhillon, ``LLM-guided hierarchical retrieval,'' \emph{arXiv preprint arXiv:2510.13217}, 2025.
+\bibitem{su2025bright} H.~Su \emph{et~al.}, ``BRIGHT: A realistic and challenging benchmark for reasoning-intensive retrieval,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2025.
+\bibitem{sarthi2024raptor} P.~Sarthi, S.~Abdullah, A.~Tuli, S.~Khanna, A.~Goldie, and C.~D. Manning, ``RAPTOR: Recursive abstractive processing for tree-organized retrieval,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2024.
+\bibitem{nister2006scalable} D.~Nist\'er and H.~Stew\'enius, ``Scalable recognition with a vocabulary tree,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2006, pp. 2161--2168.
+\bibitem{lloyd1982least} S.~Lloyd, ``Least squares quantization in PCM,'' \emph{IEEE Trans. Inf. Theory}, vol.~28, no.~2, pp. 129--137, 1982.
+\bibitem{zhang2025qwen3emb} Y.~Zhang \emph{et~al.}, ``Qwen3 Embedding: Advancing text embedding and reranking through foundation models,'' \emph{arXiv preprint arXiv:2506.05176}, 2025.
+\bibitem{qwen35} Qwen Team, ``Qwen3.5-4B,'' model card, Hugging Face, revision 851bf6e8, 2026.
+\bibitem{kwon2023vllm} W.~Kwon \emph{et~al.}, ``Efficient memory management for large language model serving with PagedAttention,'' in \emph{Proc. ACM Symp. Oper. Syst. Princ. (SOSP)}, 2023.
+\bibitem{robertson2009bm25} S.~Robertson and H.~Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \emph{Found. Trends Inf. Retr.}, vol.~3, no.~4, pp. 333--389, 2009.
+\bibitem{lin2021pyserini} J.~Lin, X.~Ma, S.-C. Lin, J.-H. Yang, R.~Pradeep, and R.~Nogueira, ``Pyserini: A Python toolkit for reproducible information retrieval research with sparse and dense representations,'' in \emph{Proc. ACM SIGIR}, 2021, pp. 2356--2362.
+\bibitem{jarvelin2002cumulated} K.~J\"arvelin and J.~Kek\"al\"ainen, ``Cumulated gain-based evaluation of IR techniques,'' \emph{ACM Trans. Inf. Syst.}, vol.~20, no.~4, pp. 422--446, 2002.
+\bibitem{pedregosa2011scikit} F.~Pedregosa \emph{et~al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn. Res.}, vol.~12, pp. 2825--2830, 2011.
+\bibitem{kuhn1955hungarian} H.~W. Kuhn, ``The Hungarian method for the assignment problem,'' \emph{Naval Res. Logist. Q.}, vol.~2, pp. 83--97, 1955.
+\bibitem{virtanen2020scipy} P.~Virtanen \emph{et~al.}, ``SciPy 1.0: Fundamental algorithms for scientific computing in Python,'' \emph{Nature Methods}, vol.~17, pp. 261--272, 2020.
+\bibitem{smucker2007comparison} M.~D. Smucker, J.~Allan, and B.~Carterette, ``A comparison of statistical significance tests for information retrieval evaluation,'' in \emph{Proc. ACM CIKM}, 2007, pp. 623--632.
+\bibitem{efron1993bootstrap} B.~Efron and R.~J. Tibshirani, \emph{An Introduction to the Bootstrap}. New York, NY, USA: Chapman \& Hall, 1993.
+\bibitem{holm1979simple} S.~Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol.~6, no.~2, pp. 65--70, 1979.
+\bibitem{schuirmann1987comparison} D.~J. Schuirmann, ``A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability,'' \emph{J. Pharmacokinet. Biopharm.}, vol.~15, no.~6, pp. 657--680, 1987.
+\bibitem{mcnemar1947note} Q.~McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol.~12, no.~2, pp. 153--157, 1947.
+\bibitem{hubert1985comparing} L.~Hubert and P.~Arabie, ``Comparing partitions,'' \emph{J. Classif.}, vol.~2, no.~1, pp. 193--218, 1985.
+\end{thebibliography}
+
+\appendices
+\section{Paper, code and released artifacts}
+\label{app:mismatch}
+We report rather than force the following mismatches. (i) The released files contain bottom-up and hybrid trees for biology and robotics and top-down trees for ThT; the paper's top-down tree for biology/robotics and its bottom-up tree for ThT are not released. (ii) The beam is ranked by raw local scores; calibrated scores are used only to rank documents and to sample calibration items (a calibrated-beam run, D, changed nothing measurable). (iii) The calibration model combines a Plackett--Luce term with weight 0 and a weighted least-squares term with per-slate offsets. (iv) The runner sends no temperature and its output-schema key is ignored by current vLLM; we added default-off flags. (v) The paper's tree-comparison numbers come from Gemini-3-Flash, so our open-model results are compared with its Qwen3.5-4B row. (vi) The biology bottom-up tree carries 576 node embeddings of an unnamed 3072-dimensional model that no code reads.
+
+\section{Reproducibility}
+Code: LATTICE at commit d02ee66; trees from Hugging Face \texttt{quicktensor/lattice-bright-trees} at revision 65694bf; BRIGHT from \texttt{xlangai/BRIGHT}. Every number in this paper is computed from saved per-query results; all seeds are recorded (k-means \texttt{random\_state}=0, random placements \texttt{default\_rng(0)}, bootstrap and permutation seed 0). Tables I and III--VIII and all plots are generated by one script from the result files, and each of the 184 labelled findings is listed with its number, CI, $n$, run identifiers and source file.
+
+\end{document}

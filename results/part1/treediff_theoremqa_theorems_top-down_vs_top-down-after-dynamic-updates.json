@@ -1,0 +1,11 @@
+{
+ "command": "tree_diff.py theoremqa_theorems top-down top-down-after-dynamic-updates",
+ "subset": "theoremqa_theorems",
+ "a": "top-down",
+ "b": "top-down-after-dynamic-updates",
+ "docs": 23839,
+ "leaves_with_different_path": 242,
+ "internal_a": 2421,
+ "internal_b": 2421,
+ "internal_desc_differs_same_registry_pos": 0
+}

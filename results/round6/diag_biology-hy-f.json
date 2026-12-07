@@ -1,0 +1,1275 @@
+{
+ "command": "part1_diagnostics.py --subset biology --trees hy-f --round_dir round6",
+ "subset": "biology",
+ "placebo": null,
+ "trees": {
+  "hy-f": {
+   "shape": {
+    "num_nodes": 60470,
+    "num_internal": 3111,
+    "num_leaves": 57359,
+    "max_depth": 5,
+    "leaf_depth_hist": {
+     "5": 57359
+    },
+    "root_branching": 16,
+    "by_depth": {
+     "0": {
+      "num_nodes": 1,
+      "branching": {
+       "n": 1,
+       "mean": 16.0,
+       "median": 16.0,
+       "min": 16.0,
+       "max": 16.0,
+       "p10": 16.0,
+       "p90": 16.0
+      },
+      "leaves_under": {
+       "n": 1,
+       "mean": 57359.0,
+       "median": 57359.0,
+       "min": 57359.0,
+       "max": 57359.0,
+       "p10": 57359.0,
+       "p90": 57359.0
+      }
+     },
+     "1": {
+      "num_nodes": 16,
+      "branching": {
+       "n": 16,
+       "mean": 17.5,
+       "median": 17.5,
+       "min": 9.0,
+       "max": 32.0,
+       "p10": 11.5,
+       "p90": 23.5
+      },
+      "leaves_under": {
+       "n": 16,
+       "mean": 3584.9375,
+       "median": 3102.0,
+       "min": 1363.0,
+       "max": 13135.0,
+       "p10": 1961.0,
+       "p90": 4177.0
+      }
+     },
+     "2": {
+      "num_nodes": 280,
+      "branching": {
+       "n": 280,
+       "mean": 2.710714285714286,
+       "median": 2.0,
+       "min": 1.0,
+       "max": 30.0,
+       "p10": 1.0,
+       "p90": 5.0
+      },
+      "leaves_under": {
+       "n": 280,
+       "mean": 204.85357142857143,
+       "median": 160.0,
+       "min": 1.0,
+       "max": 2232.0,
+       "p10": 32.0,
+       "p90": 445.29999999999995
+      }
+     },
+     "3": {
+      "num_nodes": 759,
+      "branching": {
+       "n": 759,
+       "mean": 2.707509881422925,
+       "median": 2.0,
+       "min": 1.0,
+       "max": 13.0,
+       "p10": 1.0,
+       "p90": 5.0
+      },
+      "leaves_under": {
+       "n": 759,
+       "mean": 75.57180500658761,
+       "median": 64.0,
+       "min": 1.0,
+       "max": 384.0,
+       "p10": 10.0,
+       "p90": 152.0
+      }
+     },
+     "4": {
+      "num_nodes": 2055,
+      "branching": {
+       "n": 2055,
+       "mean": 27.91192214111922,
+       "median": 32.0,
+       "min": 1.0,
+       "max": 32.0,
+       "p10": 12.0,
+       "p90": 32.0
+      },
+      "leaves_under": {
+       "n": 2055,
+       "mean": 27.91192214111922,
+       "median": 32.0,
+       "min": 1.0,
+       "max": 32.0,
+       "p10": 12.0,
+       "p90": 32.0
+      }
+     }
+    },
+    "branching_all_internal": {
+     "n": 3111,
+     "mean": 19.437158469945356,
+     "median": 31.0,
+     "min": 1.0,
+     "max": 32.0,
+     "p10": 1.0,
+     "p90": 32.0
+    },
+    "leaf_parent_nodes": 2055,
+    "mixed_child_nodes": 0,
+    "leaf_id_types": {
+     "str": 57359
+    },
+    "leaves_unmapped_id": 0,
+    "leaves_not_in_corpus": 0,
+    "duplicate_doc_ids": 0,
+    "docs_without_leaf": 0,
+    "corpus_size": 57359,
+    "leaf_desc_equals_content": 0,
+    "leaf_desc_prefix_of_content": 0,
+    "leaf_desc_len_chars": {
+     "n": 57359,
+     "mean": 344.432556355585,
+     "median": 323.0,
+     "min": 15.0,
+     "max": 31146.0,
+     "p10": 46.0,
+     "p90": 621.0
+    },
+    "internal_desc_len_chars": {
+     "n": 3111,
+     "mean": 741.9887495981999,
+     "median": 721.0,
+     "min": 9.0,
+     "max": 2958.0,
+     "p10": 466.0,
+     "p90": 1045.0
+    },
+    "embs": {
+     "nodes_with_embs": 0
+    },
+    "extra_node_keys": {
+     "_path": 248
+    },
+    "example_leaf_ids": [
+     "vegetables_bitter/Glucosinolate_0.txt",
+     "vegetables_bitter/Glucosinolate_1_0.txt",
+     "vegetables_bitter/Glucosinolate_1_1.txt"
+    ]
+   },
+   "gold": {
+    "num_queries": 103,
+    "queries_with_mapped_gold": 103,
+    "gold_total": 391,
+    "gold_mapped": 391,
+    "gold_unmapped": 0,
+    "n_gold_per_query": {
+     "n": 103,
+     "mean": 3.796116504854369,
+     "median": 3.0,
+     "min": 1.0,
+     "max": 19.0,
+     "p10": 2.0,
+     "p90": 6.0
+    },
+    "d1_subtrees": {
+     "n": 103,
+     "mean": 1.1650485436893203,
+     "median": 1.0,
+     "min": 1.0,
+     "max": 3.0,
+     "p10": 1.0,
+     "p90": 2.0
+    },
+    "d2_subtrees": {
+     "n": 103,
+     "mean": 1.2135922330097086,
+     "median": 1.0,
+     "min": 1.0,
+     "max": 3.0,
+     "p10": 1.0,
+     "p90": 2.0
+    },
+    "lca_depth": {
+     "n": 103,
+     "mean": 3.29126213592233,
+     "median": 4.0,
+     "min": 0.0,
+     "max": 5.0,
+     "p10": 0.0,
+     "p90": 4.0
+    },
+    "min_expansions": {
+     "n": 103,
+     "mean": 6.038834951456311,
+     "median": 5.0,
+     "min": 5.0,
+     "max": 14.0,
+     "p10": 5.0,
+     "p90": 9.0
+    },
+    "min_iters": {
+     "n": 103,
+     "mean": 5.135922330097087,
+     "median": 5.0,
+     "min": 5.0,
+     "max": 8.0,
+     "p10": 5.0,
+     "p90": 5.0
+    },
+    "share_queries_fully_reachable_lower_bound": {
+     "5": 0.9320388349514563,
+     "10": 1.0,
+     "20": 1.0,
+     "40": 1.0
+    }
+   },
+   "per_query": [
+    {
+     "qi": 0,
+     "n_gold": 5,
+     "n_mapped": 5,
+     "d1_subtrees": 2,
+     "d2_subtrees": 2,
+     "lca_depth": 0,
+     "min_expansions": 10,
+     "min_iters": 6
+    },
+    {
+     "qi": 1,
+     "n_gold": 6,
+     "n_mapped": 6,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 2,
+     "n_gold": 6,
+     "n_mapped": 6,
+     "d1_subtrees": 2,
+     "d2_subtrees": 2,
+     "lca_depth": 0,
+     "min_expansions": 9,
+     "min_iters": 5
+    },
+    {
+     "qi": 3,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 3,
+     "min_expansions": 6,
+     "min_iters": 5
+    },
+    {
+     "qi": 4,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 5,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 2,
+     "min_expansions": 7,
+     "min_iters": 5
+    },
+    {
+     "qi": 6,
+     "n_gold": 19,
+     "n_mapped": 19,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 2,
+     "min_expansions": 8,
+     "min_iters": 5
+    },
+    {
+     "qi": 7,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 3,
+     "min_expansions": 6,
+     "min_iters": 5
+    },
+    {
+     "qi": 8,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 2,
+     "d2_subtrees": 2,
+     "lca_depth": 0,
+     "min_expansions": 9,
+     "min_iters": 5
+    },
+    {
+     "qi": 9,
+     "n_gold": 6,
+     "n_mapped": 6,
+     "d1_subtrees": 2,
+     "d2_subtrees": 2,
+     "lca_depth": 0,
+     "min_expansions": 9,
+     "min_iters": 5
+    },
+    {
+     "qi": 10,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 2,
+     "d2_subtrees": 2,
+     "lca_depth": 0,
+     "min_expansions": 9,
+     "min_iters": 5
+    },
+    {
+     "qi": 11,
+     "n_gold": 5,
+     "n_mapped": 5,
+     "d1_subtrees": 2,
+     "d2_subtrees": 3,
+     "lca_depth": 0,
+     "min_expansions": 12,
+     "min_iters": 7
+    },
+    {
+     "qi": 12,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 3,
+     "min_expansions": 6,
+     "min_iters": 5
+    },
+    {
+     "qi": 13,
+     "n_gold": 13,
+     "n_mapped": 13,
+     "d1_subtrees": 3,
+     "d2_subtrees": 3,
+     "lca_depth": 0,
+     "min_expansions": 14,
+     "min_iters": 8
+    },
+    {
+     "qi": 14,
+     "n_gold": 10,
+     "n_mapped": 10,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 2,
+     "min_expansions": 8,
+     "min_iters": 5
+    },
+    {
+     "qi": 15,
+     "n_gold": 5,
+     "n_mapped": 5,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 16,
+     "n_gold": 1,
+     "n_mapped": 1,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 5,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 17,
+     "n_gold": 6,
+     "n_mapped": 6,
+     "d1_subtrees": 2,
+     "d2_subtrees": 3,
+     "lca_depth": 0,
+     "min_expansions": 12,
+     "min_iters": 7
+    },
+    {
+     "qi": 18,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 19,
+     "n_gold": 1,
+     "n_mapped": 1,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 5,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 20,
+     "n_gold": 5,
+     "n_mapped": 5,
+     "d1_subtrees": 3,
+     "d2_subtrees": 3,
+     "lca_depth": 0,
+     "min_expansions": 13,
+     "min_iters": 7
+    },
+    {
+     "qi": 21,
+     "n_gold": 6,
+     "n_mapped": 6,
+     "d1_subtrees": 2,
+     "d2_subtrees": 3,
+     "lca_depth": 0,
+     "min_expansions": 12,
+     "min_iters": 7
+    },
+    {
+     "qi": 22,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 23,
+     "n_gold": 5,
+     "n_mapped": 5,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 3,
+     "min_expansions": 6,
+     "min_iters": 5
+    },
+    {
+     "qi": 24,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 25,
+     "n_gold": 9,
+     "n_mapped": 9,
+     "d1_subtrees": 1,
+     "d2_subtrees": 2,
+     "lca_depth": 1,
+     "min_expansions": 8,
+     "min_iters": 5
+    },
+    {
+     "qi": 26,
+     "n_gold": 1,
+     "n_mapped": 1,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 5,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 27,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 2,
+     "d2_subtrees": 3,
+     "lca_depth": 0,
+     "min_expansions": 12,
+     "min_iters": 7
+    },
+    {
+     "qi": 28,
+     "n_gold": 1,
+     "n_mapped": 1,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 5,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 29,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 30,
+     "n_gold": 6,
+     "n_mapped": 6,
+     "d1_subtrees": 2,
+     "d2_subtrees": 2,
+     "lca_depth": 0,
+     "min_expansions": 9,
+     "min_iters": 5
+    },
+    {
+     "qi": 31,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 32,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 3,
+     "min_expansions": 6,
+     "min_iters": 5
+    },
+    {
+     "qi": 33,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 34,
+     "n_gold": 6,
+     "n_mapped": 6,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 35,
+     "n_gold": 6,
+     "n_mapped": 6,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 36,
+     "n_gold": 1,
+     "n_mapped": 1,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 5,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 37,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 38,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 39,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 40,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 41,
+     "n_gold": 6,
+     "n_mapped": 6,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 3,
+     "min_expansions": 6,
+     "min_iters": 5
+    },
+    {
+     "qi": 42,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 43,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 44,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 45,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 46,
+     "n_gold": 1,
+     "n_mapped": 1,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 5,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 47,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 48,
+     "n_gold": 6,
+     "n_mapped": 6,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 3,
+     "min_expansions": 6,
+     "min_iters": 5
+    },
+    {
+     "qi": 49,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 3,
+     "min_expansions": 6,
+     "min_iters": 5
+    },
+    {
+     "qi": 50,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 51,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 52,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 53,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 54,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 55,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 56,
+     "n_gold": 1,
+     "n_mapped": 1,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 5,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 57,
+     "n_gold": 8,
+     "n_mapped": 8,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 3,
+     "min_expansions": 6,
+     "min_iters": 5
+    },
+    {
+     "qi": 58,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 59,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 60,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 61,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 62,
+     "n_gold": 5,
+     "n_mapped": 5,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 3,
+     "min_expansions": 6,
+     "min_iters": 5
+    },
+    {
+     "qi": 63,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 64,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 65,
+     "n_gold": 8,
+     "n_mapped": 8,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 3,
+     "min_expansions": 6,
+     "min_iters": 5
+    },
+    {
+     "qi": 66,
+     "n_gold": 8,
+     "n_mapped": 8,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 67,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 68,
+     "n_gold": 5,
+     "n_mapped": 5,
+     "d1_subtrees": 2,
+     "d2_subtrees": 2,
+     "lca_depth": 0,
+     "min_expansions": 9,
+     "min_iters": 5
+    },
+    {
+     "qi": 69,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 70,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 71,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 72,
+     "n_gold": 10,
+     "n_mapped": 10,
+     "d1_subtrees": 2,
+     "d2_subtrees": 2,
+     "lca_depth": 0,
+     "min_expansions": 9,
+     "min_iters": 5
+    },
+    {
+     "qi": 73,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 2,
+     "min_expansions": 7,
+     "min_iters": 5
+    },
+    {
+     "qi": 74,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 75,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 76,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 2,
+     "d2_subtrees": 2,
+     "lca_depth": 0,
+     "min_expansions": 9,
+     "min_iters": 5
+    },
+    {
+     "qi": 77,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 78,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 79,
+     "n_gold": 5,
+     "n_mapped": 5,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 3,
+     "min_expansions": 6,
+     "min_iters": 5
+    },
+    {
+     "qi": 80,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 81,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 82,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 83,
+     "n_gold": 1,
+     "n_mapped": 1,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 5,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 84,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 85,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 86,
+     "n_gold": 6,
+     "n_mapped": 6,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 87,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 88,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 89,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 90,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 91,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 92,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 93,
+     "n_gold": 1,
+     "n_mapped": 1,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 5,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 94,
+     "n_gold": 4,
+     "n_mapped": 4,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 95,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 96,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 97,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 98,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 99,
+     "n_gold": 3,
+     "n_mapped": 3,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 100,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 101,
+     "n_gold": 2,
+     "n_mapped": 2,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 4,
+     "min_expansions": 5,
+     "min_iters": 5
+    },
+    {
+     "qi": 102,
+     "n_gold": 1,
+     "n_mapped": 1,
+     "d1_subtrees": 1,
+     "d2_subtrees": 1,
+     "lca_depth": 5,
+     "min_expansions": 5,
+     "min_iters": 5
+    }
+   ]
+  }
+ }
+}

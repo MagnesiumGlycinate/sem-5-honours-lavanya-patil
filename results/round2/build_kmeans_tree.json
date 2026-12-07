@@ -1,0 +1,27 @@
+{
+ "command": "build_kmeans_tree.py",
+ "subset": "theoremqa_theorems",
+ "ref_tree": "top-down",
+ "seed": 0,
+ "kmeans": "sklearn KMeans(n_init=4, random_state=seed) on L2-normalised Qwen3-Embedding-0.6B doc vectors",
+ "ref_counts": {
+  "depth1": 22,
+  "depth2": 252,
+  "leaf_parents": 2162,
+  "max_branching": 31
+ },
+ "built_counts": {
+  "depth1": 22,
+  "depth2": 252,
+  "leaf_parents": 2201,
+  "oversize_leaf_clusters_split": 12
+ },
+ "leaf_parent_size": {
+  "mean": 10.830985915492958,
+  "median": 10.0,
+  "max": 31,
+  "min": 1
+ },
+ "cpu_sec": 17.23420524597168,
+ "out": "/scratch2/lavanya.patil/lattice_trees/repo/trees/BRIGHT/theoremqa_theorems/tree-kmeans-nodesc.pkl"
+}

@@ -1,0 +1,10 @@
+1. Setup: round-2 protocol (Qwen3.5-4B, T=0, structured outputs, --run_seed 0), two vLLM servers on idle GPUs 1 and 2; Dec 6 00:07 → 13:47 (13.7 h); all 8 LLM runs exit 0, parse failures 0.2–1.7%.
+2. Shape control (ThT, 76 queries): G-cen and G-desc keep A's topology, leaf-parent slots and 2,162 leaf groups (asserted); only placement changes, by size-constrained k-means; sizes matched in leaf-parents, not documents (doc depths 3/4/5 shift from 1,139/20,588/2,112 to ~660/20,500/2,650).
+3. LLM walker nDCG@10 / Recall@100: B 40.69 / 65.84, G-cen 41.27 / 61.89, F 35.49 / 51.80, G-desc 29.09 / 45.44 (paired bootstrap, 10,000 resamples, seed 0).
+4. k-means placement on centroids with A's shape costs nothing: G-cen − B = +0.58 [−4.37, +5.68] nDCG@10, even with only 47% of A's depth-1 co-memberships kept.
+5. Shape effect with a k-means top: G-cen − F = +5.78 [−1.11, +12.80] nDCG@10, +10.09 [+1.21, +19.19] Recall@100: round 3's upper-levels loss looks mostly like shape, revising the round-3 "grouping" reading (which rested on C5 − C, within the regular shape).
+6. Clustering vectors matter: G-desc − G-cen = −12.18 [−20.87, −4.10]; placing leaf-parents by their 4B description embeddings drops to C's level (G-desc − B −11.60 [−20.09, −3.88]).
+7. Wrong turns: G-desc leaves the gold path at depths 1–3 on 34/76 queries (B 17, G-cen 17) and reaches a gold leaf-parent on 43/76 (B 62, G-cen 59); the oracle reaches 100% of gold by N=10 on all trees.
+8. Biology (103 q): bottom-up − hybrid = −0.16 [−4.65, +4.33]; robotics (101 q): +0.74 [−5.67, +7.10]; both triggered the NEXT.md seed-1 rule, and hybrid seed 1 − seed 0 is −2.78 (bio) / −0.75 (rob): the released trees tie within seed noise.
+9. Absolute: biology 56.97–59.76, robotics 36.32–37.81 nDCG@10, above the paper's Table 2 Qwen3.5-4B row (53.3 / 31.8); the paper's bottom-up < top-down gap is not reproduced (top-down is not released for these subsets).
+10. Cost: G upper-node descriptions 0.24 / 0.32 GPU-h; LLM runs 140–144 min (ThT), 134–152 (bio), 182–244 (rob); total ≈ 24 GPU-h (GPU 1 13.7 h, GPU 2 10.5 h).

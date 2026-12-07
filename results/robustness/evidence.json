@@ -1,0 +1,6087 @@
+{
+ "command": "robustness.py",
+ "families": {
+  "L": [
+   {
+    "family": "L",
+    "contrast": "A \u2212 B",
+    "what": "released vs Qwen3.5-4B descriptions, A's structure",
+    "runs": [
+     "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -1.7124047601273389,
+      "ci95": [
+       -6.618317841649277,
+       2.912226703854398
+      ],
+      "ci90": [
+       -5.787914375680472,
+       2.223938956085171
+      ],
+      "loss_bound": 5.787914375680472,
+      "sd_diff": 21.60059757195623,
+      "mde80": 6.937723721618217,
+      "p": 0.5131486851314868,
+      "wins_losses_ties": [
+       15,
+       15,
+       46
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -1.4567669172932332,
+      "ci95": [
+       -9.42982456140351,
+       6.578947368421052
+      ],
+      "ci90": [
+       -8.098370927318296,
+       5.231829573934836
+      ],
+      "loss_bound": 8.098370927318296,
+      "sd_diff": 35.37649712608588,
+      "mde80": 11.362295069931134,
+      "p": 0.7328267173282672,
+      "wins_losses_ties": [
+       9,
+       11,
+       56
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "A2 \u2212 B",
+    "what": "released descriptions, run seed 1",
+    "runs": [
+     "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A2",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -0.7890783752155541,
+      "ci95": [
+       -4.732367231473241,
+       3.0471235552245695
+      ],
+      "ci90": [
+       -4.062367420081045,
+       2.490649336990356
+      ],
+      "loss_bound": 4.062367420081045,
+      "sd_diff": 17.626010723000334,
+      "mde80": 5.661157859318516,
+      "p": 0.6930306969303069,
+      "wins_losses_ties": [
+       17,
+       14,
+       45
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -4.197994987468672,
+      "ci95": [
+       -11.983082706766918,
+       3.555764411027569
+      ],
+      "ci90": [
+       -10.667293233082704,
+       2.2713032581453634
+      ],
+      "loss_bound": 10.667293233082704,
+      "sd_diff": 35.11425777624402,
+      "mde80": 11.27806850387994,
+      "p": 0.30246975302469753,
+      "wins_losses_ties": [
+       8,
+       12,
+       56
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "D \u2212 B",
+    "what": "released descriptions, calibrated beam",
+    "runs": [
+     "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_D",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -2.6458579466052297,
+      "ci95": [
+       -6.8118970089337765,
+       1.1857259585543496
+      ],
+      "ci90": [
+       -6.068724677846957,
+       0.6021756973959855
+      ],
+      "loss_bound": 6.068724677846957,
+      "sd_diff": 17.7030142767484,
+      "mde80": 5.685890016829772,
+      "p": 0.2044795520447955,
+      "wins_losses_ties": [
+       13,
+       11,
+       52
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -1.456766917293233,
+      "ci95": [
+       -8.72611215538847,
+       5.999373433583959
+      ],
+      "ci90": [
+       -7.675438596491227,
+       4.793233082706766
+      ],
+      "loss_bound": 7.675438596491227,
+      "sd_diff": 32.82411422777298,
+      "mde80": 10.542515555901959,
+      "p": 0.7205279472052795,
+      "wins_losses_ties": [
+       8,
+       11,
+       57
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "E \u2212 B",
+    "what": "k-means bottom groups",
+    "runs": [
+     "results/part3/theoremqa_theorems_td-kmleaves_n76_Qwen_Qwen3.5-4B_E",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": 0.18925372572684152,
+      "ci95": [
+       -3.854056570336553,
+       3.9312218010984674
+      ],
+      "ci90": [
+       -3.1660974968024984,
+       3.4090737369689297
+      ],
+      "loss_bound": 3.1660974968024984,
+      "sd_diff": 17.506480272471045,
+      "mde80": 5.622766826879238,
+      "p": 0.9282071792820717,
+      "wins_losses_ties": [
+       14,
+       11,
+       51
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -2.443609022556391,
+      "ci95": [
+       -10.839990601503759,
+       5.702145989974932
+      ],
+      "ci90": [
+       -9.429824561403509,
+       4.385964912280702
+      ],
+      "loss_bound": 9.429824561403509,
+      "sd_diff": 37.19821614114343,
+      "mde80": 11.947398476574675,
+      "p": 0.5731426857314269,
+      "wins_losses_ties": [
+       10,
+       11,
+       55
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "F \u2212 B",
+    "what": "k-means top, regular depth-5 shape",
+    "runs": [
+     "results/part3/theoremqa_theorems_kmupper-tdleaves_n76_Qwen_Qwen3.5-4B_F",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -5.199222278239362,
+      "ci95": [
+       -10.677396174023196,
+       -0.3975471337893117
+      ],
+      "ci90": [
+       -9.64992205346223,
+       -1.0194430493739777
+      ],
+      "loss_bound": 9.64992205346223,
+      "sd_diff": 23.12843278977083,
+      "mde80": 7.428436934437734,
+      "p": 0.05039496050394961,
+      "wins_losses_ties": [
+       12,
+       19,
+       45
+      ],
+      "p_holm": 0.8063193680631937,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -14.035087719298243,
+      "ci95": [
+       -23.464912280701753,
+       -4.605263157894736
+      ],
+      "ci90": [
+       -21.929824561403507,
+       -6.030701754385965
+      ],
+      "loss_bound": 21.929824561403507,
+      "sd_diff": 42.670367164088574,
+      "mde80": 13.70495503646598,
+      "p": 0.004299570042995701,
+      "wins_losses_ties": [
+       5,
+       22,
+       49
+      ],
+      "p_holm": 0.07739226077392261,
+      "label": "suggestive"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "C5 \u2212 B",
+    "what": "k-means everywhere, regular depth 5",
+    "runs": [
+     "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -11.499178584826053,
+      "ci95": [
+       -18.59688061327117,
+       -4.9546437034897055
+      ],
+      "ci90": [
+       -17.308597774512602,
+       -5.999437250104505
+      ],
+      "loss_bound": 17.308597774512602,
+      "sd_diff": 30.802177576688923,
+      "mde80": 9.89310584299443,
+      "p": 0.001999800019998,
+      "wins_losses_ties": [
+       11,
+       26,
+       39
+      ],
+      "p_holm": 0.045995400459954004,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -18.280075187969924,
+      "ci95": [
+       -29.794016290726816,
+       -6.656876566416044
+      ],
+      "ci90": [
+       -28.055294486215534,
+       -8.411654135338347
+      ],
+      "loss_bound": 28.055294486215534,
+      "sd_diff": 52.653943735544026,
+      "mde80": 16.911500400576738,
+      "p": 0.0035996400359964,
+      "wins_losses_ties": [
+       10,
+       31,
+       35
+      ],
+      "p_holm": 0.0683931606839316,
+      "label": "suggestive"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "C \u2212 B",
+    "what": "k-means everywhere, regular depth 4",
+    "runs": [
+     "results/part3/theoremqa_theorems_kmeans_n76_Qwen_Qwen3.5-4B_C",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -12.853784554839455,
+      "ci95": [
+       -21.142915697541667,
+       -4.883279526968033
+      ],
+      "ci90": [
+       -19.75141929154679,
+       -6.064172214915258
+      ],
+      "loss_bound": 19.75141929154679,
+      "sd_diff": 35.818979019354494,
+      "mde80": 11.504412301507251,
+      "p": 0.0013998600139986002,
+      "wins_losses_ties": [
+       13,
+       26,
+       37
+      ],
+      "p_holm": 0.033596640335966405,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -22.07080200501253,
+      "ci95": [
+       -33.114035087719294,
+       -11.026785714285726
+      ],
+      "ci90": [
+       -31.359649122807014,
+       -12.609649122807019
+      ],
+      "loss_bound": 31.359649122807014,
+      "sd_diff": 49.654680861161495,
+      "mde80": 15.948191069820659,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       9,
+       32,
+       35
+      ],
+      "p_holm": 0.0024997500249975004,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "G-cen \u2212 B",
+    "what": "k-means placement on centroids, A's shape",
+    "runs": [
+     "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": 0.5768283230911193,
+      "ci95": [
+       -4.37395268527963,
+       5.679393915365357
+      ],
+      "ci90": [
+       -3.4965655945150234,
+       4.870031684897039
+      ],
+      "loss_bound": 3.4965655945150234,
+      "sd_diff": 22.181283982751992,
+      "mde80": 7.124229760332138,
+      "p": 0.8267173282671733,
+      "wins_losses_ties": [
+       16,
+       13,
+       47
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -3.9473684210526314,
+      "ci95": [
+       -13.377192982456139,
+       5.0438596491228065
+      ],
+      "ci90": [
+       -11.62280701754386,
+       3.5087719298245617
+      ],
+      "loss_bound": 11.62280701754386,
+      "sd_diff": 39.70898033075619,
+      "mde80": 12.753810809364985,
+      "p": 0.42675732426757323,
+      "wins_losses_ties": [
+       9,
+       11,
+       56
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "G-cen2 \u2212 B",
+    "what": "G-cen, run seed 1",
+    "runs": [
+     "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen2",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -1.4674280688500463,
+      "ci95": [
+       -5.526108726168172,
+       2.3860197735149433
+      ],
+      "ci90": [
+       -4.852844782820066,
+       1.7546697069169042
+      ],
+      "loss_bound": 4.852844782820066,
+      "sd_diff": 17.813335350183646,
+      "mde80": 5.721323162862721,
+      "p": 0.47735226477352266,
+      "wins_losses_ties": [
+       13,
+       14,
+       49
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -4.338972431077695,
+      "ci95": [
+       -14.144736842105264,
+       5.2631578947368425
+      ],
+      "ci90": [
+       -12.500783208020051,
+       3.7750626566416043
+      ],
+      "loss_bound": 12.500783208020051,
+      "sd_diff": 43.569348526709575,
+      "mde80": 13.993691693124298,
+      "p": 0.39066093390660933,
+      "wins_losses_ties": [
+       9,
+       13,
+       54
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "G-desc \u2212 B",
+    "what": "k-means placement on description embeddings, A's shape",
+    "runs": [
+     "results/part3/theoremqa_theorems_g-desc_n76_Qwen_Qwen3.5-4B_Gdesc",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -11.598833748818263,
+      "ci95": [
+       -20.08909983561852,
+       -3.8756734486946693
+      ],
+      "ci90": [
+       -18.755379693204617,
+       -4.96214045261357
+      ],
+      "loss_bound": 18.755379693204617,
+      "sd_diff": 36.73919763131305,
+      "mde80": 11.7999699809646,
+      "p": 0.0059994000599940004,
+      "wins_losses_ties": [
+       15,
+       23,
+       38
+      ],
+      "p_holm": 0.107989201079892,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -20.394736842105264,
+      "ci95": [
+       -31.14035087719298,
+       -9.758771929824562
+      ],
+      "ci90": [
+       -29.605263157894736,
+       -11.622807017543858
+      ],
+      "loss_bound": 29.605263157894736,
+      "sd_diff": 48.63687704784161,
+      "mde80": 15.621290777544006,
+      "p": 0.0006999300069993001,
+      "wins_losses_ties": [
+       6,
+       28,
+       42
+      ],
+      "p_holm": 0.014698530146985302,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "H \u2212 B",
+    "what": "k-means everywhere, A's shape and sizes",
+    "runs": [
+     "results/part3/theoremqa_theorems_h_n76_Qwen_Qwen3.5-4B_H",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -3.503362279626703,
+      "ci95": [
+       -11.17799929162606,
+       3.7133017601232226
+      ],
+      "ci90": [
+       -9.927081802867079,
+       2.59990585097179
+      ],
+      "loss_bound": 9.927081802867079,
+      "sd_diff": 33.80767759640242,
+      "mde80": 10.858418432733213,
+      "p": 0.36646335366463356,
+      "wins_losses_ties": [
+       19,
+       20,
+       37
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -5.122180451127818,
+      "ci95": [
+       -16.337719298245613,
+       6.030701754385966
+      ],
+      "ci90": [
+       -14.678101503759397,
+       4.307644110275691
+      ],
+      "loss_bound": 14.678101503759397,
+      "sd_diff": 50.56372304642952,
+      "mde80": 16.240159081894248,
+      "p": 0.38986101389861016,
+      "wins_losses_ties": [
+       15,
+       21,
+       40
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "R \u2212 B",
+    "what": "random placement, A's shape",
+    "runs": [
+     "results/part3/theoremqa_theorems_r_n76_Qwen_Qwen3.5-4B_R",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -13.777589648933477,
+      "ci95": [
+       -22.476377770541195,
+       -5.2962335976082295
+      ],
+      "ci90": [
+       -21.164867974475595,
+       -6.688332139321535
+      ],
+      "loss_bound": 21.164867974475595,
+      "sd_diff": 38.71401372391054,
+      "mde80": 12.434245417364309,
+      "p": 0.0021997800219978004,
+      "wins_losses_ties": [
+       15,
+       25,
+       36
+      ],
+      "p_holm": 0.04839516048395161,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -27.036340852130323,
+      "ci95": [
+       -39.69298245614035,
+       -13.815006265664172
+      ],
+      "ci90": [
+       -37.82973057644111,
+       -16.11842105263158
+      ],
+      "loss_bound": 37.82973057644111,
+      "sd_diff": 57.637021920797366,
+      "mde80": 18.511975554902733,
+      "p": 0.00019998000199980003,
+      "wins_losses_ties": [
+       9,
+       35,
+       32
+      ],
+      "p_holm": 0.0047995200479952005,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "A2 \u2212 A",
+    "what": "run seed 1 vs 0 on A (noise)",
+    "runs": [
+     "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A2",
+     "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": 0.9233263849117852,
+      "ci95": [
+       -2.702206432824181,
+       5.017376671243569
+      ],
+      "ci90": [
+       -2.162830828981985,
+       4.291599251394213
+      ],
+      "loss_bound": 2.162830828981985,
+      "sd_diff": 17.335353398314076,
+      "mde80": 5.567803950491664,
+      "p": 0.6602339766023397,
+      "wins_losses_ties": [
+       14,
+       12,
+       50
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -2.741228070175438,
+      "ci95": [
+       -8.771929824561402,
+       3.0729166666666274
+      ],
+      "ci90": [
+       -7.785087719298245,
+       2.192982456140351
+      ],
+      "loss_bound": 7.785087719298245,
+      "sd_diff": 26.81860043765703,
+      "mde80": 8.613652461101037,
+      "p": 0.40045995400459955,
+      "wins_losses_ties": [
+       5,
+       7,
+       64
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "G-cen2 \u2212 G-cen",
+    "what": "run seed 1 vs 0 on G-cen (noise)",
+    "runs": [
+     "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen2",
+     "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -2.0442563919411647,
+      "ci95": [
+       -6.255780889023694,
+       1.8330447497860127
+      ],
+      "ci90": [
+       -5.5184204425594165,
+       1.2346758653366763
+      ],
+      "loss_bound": 5.5184204425594165,
+      "sd_diff": 17.80035422142411,
+      "mde80": 5.717153857609549,
+      "p": 0.33586641335866413,
+      "wins_losses_ties": [
+       10,
+       16,
+       50
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -0.391604010025063,
+      "ci95": [
+       -7.957393483709274,
+       7.268562030075181
+      ],
+      "ci90": [
+       -6.704260651629073,
+       6.015037593984961
+      ],
+      "loss_bound": 6.704260651629073,
+      "sd_diff": 33.369248314917094,
+      "mde80": 10.717602827225996,
+      "p": 0.9316068393160684,
+      "wins_losses_ties": [
+       8,
+       9,
+       59
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "C \u2212 A",
+    "what": "k-means tree vs released tree (round 2)",
+    "runs": [
+     "results/part3/theoremqa_theorems_kmeans_n76_Qwen_Qwen3.5-4B_C",
+     "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -11.141379794712117,
+      "ci95": [
+       -19.01881119574907,
+       -3.858965442740384
+      ],
+      "ci90": [
+       -17.6668542712738,
+       -4.923683063634129
+      ],
+      "loss_bound": 17.6668542712738,
+      "sd_diff": 33.74543742004768,
+      "mde80": 10.838428006704696,
+      "p": 0.0035996400359964,
+      "wins_losses_ties": [
+       16,
+       25,
+       35
+      ],
+      "p_holm": 0.071992800719928,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -20.614035087719298,
+      "ci95": [
+       -31.359649122807014,
+       -10.19736842105263
+      ],
+      "ci90": [
+       -29.605263157894736,
+       -11.622807017543858
+      ],
+      "loss_bound": 29.605263157894736,
+      "sd_diff": 47.384824969887774,
+      "mde80": 15.21915415271289,
+      "p": 0.00039996000399960006,
+      "wins_losses_ties": [
+       10,
+       31,
+       35
+      ],
+      "p_holm": 0.008799120087991202,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "D \u2212 A",
+    "what": "calibrated vs raw beam (round 2)",
+    "runs": [
+     "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_D",
+     "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -0.9334531864778908,
+      "ci95": [
+       -3.6121417433523946,
+       1.732307955573257
+      ],
+      "ci90": [
+       -3.1512996693199256,
+       1.2967848107954467
+      ],
+      "loss_bound": 3.1512996693199256,
+      "sd_diff": 12.049777217737898,
+      "mde80": 3.8701718767377615,
+      "p": 0.5085491450854914,
+      "wins_losses_ties": [
+       10,
+       11,
+       55
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": 1.8698493046318425e-16,
+      "ci95": [
+       -5.2631578947368425,
+       5.049342105263079
+      ],
+      "ci90": [
+       -4.385964912280701,
+       4.166666666666668
+      ],
+      "loss_bound": 4.385964912280701,
+      "sd_diff": 22.93307493394477,
+      "mde80": 7.365691502231333,
+      "p": 1.0,
+      "wins_losses_ties": [
+       5,
+       4,
+       67
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "upper levels, main effect",
+    "what": "k-means \u2212 A upper levels: (F + C5 \u2212 B \u2212 E) / 2",
+    "runs": [
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B",
+     "results/part3/theoremqa_theorems_td-kmleaves_n76_Qwen_Qwen3.5-4B_E",
+     "results/part3/theoremqa_theorems_kmupper-tdleaves_n76_Qwen_Qwen3.5-4B_F",
+     "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -8.443827294396126,
+      "ci95": [
+       -14.047731860675189,
+       -3.3157788856539323
+      ],
+      "ci90": [
+       -13.033741312825962,
+       -4.052411209795987
+      ],
+      "loss_bound": 13.033741312825962,
+      "sd_diff": 23.88591778467241,
+      "mde80": 7.671727500839532,
+      "p": 0.0021997800219978004,
+      "wins_losses_ties": [
+       12,
+       32,
+       32
+      ],
+      "p_holm": 0.04839516048395161,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -14.935776942355892,
+      "ci95": [
+       -22.68190006265664,
+       -7.173598057644118
+      ],
+      "ci90": [
+       -21.240601503759397,
+       -8.466478696741854
+      ],
+      "loss_bound": 21.240601503759397,
+      "sd_diff": 34.55474498390997,
+      "mde80": 11.098363050871345,
+      "p": 0.00019998000199980003,
+      "wins_losses_ties": [
+       8,
+       38,
+       30
+      ],
+      "p_holm": 0.0047995200479952005,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "leaf groups, main effect",
+    "what": "k-means \u2212 A leaf groups: (E + C5 \u2212 B \u2212 F) / 2",
+    "runs": [
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B",
+     "results/part3/theoremqa_theorems_td-kmleaves_n76_Qwen_Qwen3.5-4B_E",
+     "results/part3/theoremqa_theorems_kmupper-tdleaves_n76_Qwen_Qwen3.5-4B_F",
+     "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -3.0553512904299254,
+      "ci95": [
+       -6.863782290886261,
+       0.4581920157776511
+      ],
+      "ci90": [
+       -6.233839257508253,
+       -0.0625777207310724
+      ],
+      "loss_bound": 6.233839257508253,
+      "sd_diff": 16.489620037463865,
+      "mde80": 5.296169594998089,
+      "p": 0.11028897110288971,
+      "wins_losses_ties": [
+       17,
+       22,
+       37
+      ],
+      "p_holm": 1.0,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -3.3442982456140355,
+      "ci95": [
+       -10.142543859649122,
+       3.5635964912280693
+      ],
+      "ci90": [
+       -9.210526315789474,
+       2.5219298245614024
+      ],
+      "loss_bound": 9.210526315789474,
+      "sd_diff": 30.874744989515964,
+      "mde80": 9.916413191770754,
+      "p": 0.36036396360363965,
+      "wins_losses_ties": [
+       16,
+       23,
+       37
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "interaction",
+    "what": "upper \u00d7 leaf groups: C5 \u2212 F \u2212 E + B",
+    "runs": [
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B",
+     "results/part3/theoremqa_theorems_td-kmleaves_n76_Qwen_Qwen3.5-4B_E",
+     "results/part3/theoremqa_theorems_kmupper-tdleaves_n76_Qwen_Qwen3.5-4B_F",
+     "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -6.489210032313531,
+      "ci95": [
+       -13.922398448619978,
+       0.27374828783919347
+      ],
+      "ci90": [
+       -12.586570356306757,
+       -0.7033394500190088
+      ],
+      "loss_bound": 12.586570356306757,
+      "sd_diff": 31.364777569319052,
+      "mde80": 10.07380284925317,
+      "p": 0.072992700729927,
+      "wins_losses_ties": [
+       15,
+       24,
+       37
+      ],
+      "p_holm": 1.0,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -1.8013784461152884,
+      "ci95": [
+       -13.973605889724313,
+       10.416666666666666
+      ],
+      "ci90": [
+       -11.953320802005011,
+       8.348997493734336
+      ],
+      "loss_bound": 11.953320802005011,
+      "sd_diff": 54.35824082387915,
+      "mde80": 17.45888999473215,
+      "p": 0.7857214278572143,
+      "wins_losses_ties": [
+       17,
+       22,
+       37
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "C5 \u2212 C",
+    "what": "depth 5 vs 4 within the regular k-means shape",
+    "runs": [
+     "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5",
+     "results/part3/theoremqa_theorems_kmeans_n76_Qwen_Qwen3.5-4B_C"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": 1.354605970013404,
+      "ci95": [
+       -6.605422886772945,
+       9.460228319267674
+      ],
+      "ci90": [
+       -5.391395108093648,
+       8.053985148805479
+      ],
+      "loss_bound": 5.391395108093648,
+      "sd_diff": 35.862150854958436,
+      "mde80": 11.518278319193914,
+      "p": 0.7521247875212479,
+      "wins_losses_ties": [
+       17,
+       16,
+       43
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": 3.7907268170426063,
+      "ci95": [
+       -7.393483709273183,
+       14.645989974937343
+      ],
+      "ci90": [
+       -5.529448621553885,
+       12.954260651629072
+      ],
+      "loss_bound": 5.529448621553885,
+      "sd_diff": 50.258857714559404,
+      "mde80": 16.142241816514503,
+      "p": 0.5124487551244875,
+      "wins_losses_ties": [
+       19,
+       12,
+       45
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "G-cen \u2212 F",
+    "what": "shape: A's vs regular depth 5, k-means top",
+    "runs": [
+     "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen",
+     "results/part3/theoremqa_theorems_kmupper-tdleaves_n76_Qwen_Qwen3.5-4B_F"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": 5.77605060133048,
+      "ci95": [
+       -1.1080985206034935,
+       12.803231061871877
+      ],
+      "ci90": [
+       0.10356209732450562,
+       11.58993147418091
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 31.09408834992237,
+      "mde80": 9.986862336966935,
+      "p": 0.11178882111788821,
+      "wins_losses_ties": [
+       21,
+       12,
+       43
+      ],
+      "p_holm": 1.0,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": 10.087719298245613,
+      "ci95": [
+       1.2061403508771924,
+       19.18859649122807
+      ],
+      "ci90": [
+       2.5219298245614037,
+       17.76315789473684
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 40.21506511232207,
+      "mde80": 12.916356145554108,
+      "p": 0.031196880311968805,
+      "wins_losses_ties": [
+       18,
+       6,
+       52
+      ],
+      "p_holm": 0.46795320467953205,
+      "label": "suggestive"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "G-desc \u2212 G-cen",
+    "what": "clustering vectors: description embeddings vs centroids",
+    "runs": [
+     "results/part3/theoremqa_theorems_g-desc_n76_Qwen_Qwen3.5-4B_Gdesc",
+     "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -12.175662071909382,
+      "ci95": [
+       -20.868474995880717,
+       -4.100293506106593
+      ],
+      "ci90": [
+       -19.32179470615179,
+       -5.427949569208692
+      ],
+      "loss_bound": 19.32179470615179,
+      "sd_diff": 37.27666311123644,
+      "mde80": 11.972594233474007,
+      "p": 0.0046995300469953,
+      "wins_losses_ties": [
+       13,
+       24,
+       39
+      ],
+      "p_holm": 0.0892910708929107,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -16.44736842105263,
+      "ci95": [
+       -27.30263157894737,
+       -5.921052631578948
+      ],
+      "ci90": [
+       -25.54824561403509,
+       -7.565789473684211
+      ],
+      "loss_bound": 25.54824561403509,
+      "sd_diff": 47.82246652038734,
+      "mde80": 15.359716753185042,
+      "p": 0.0047995200479952005,
+      "wins_losses_ties": [
+       8,
+       23,
+       45
+      ],
+      "p_holm": 0.08159184081591841,
+      "label": "suggestive"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "H \u2212 G-cen",
+    "what": "k-means bottom groups under a k-means top, A's shape",
+    "runs": [
+     "results/part3/theoremqa_theorems_h_n76_Qwen_Qwen3.5-4B_H",
+     "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -4.080190602717823,
+      "ci95": [
+       -12.639216291044827,
+       4.101954014422626
+      ],
+      "ci90": [
+       -11.215947010973972,
+       2.7121591555294366
+      ],
+      "loss_bound": 11.215947010973972,
+      "sd_diff": 37.174371694908494,
+      "mde80": 11.939740068990258,
+      "p": 0.34156584341565843,
+      "wins_losses_ties": [
+       21,
+       22,
+       33
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -1.1748120300751876,
+      "ci95": [
+       -12.139724310776941,
+       9.649122807017545
+      ],
+      "ci90": [
+       -10.385338345864659,
+       7.8164160401002505
+      ],
+      "loss_bound": 10.385338345864659,
+      "sd_diff": 48.538151307141,
+      "mde80": 15.589581843987364,
+      "p": 0.8417158284171583,
+      "wins_losses_ties": [
+       17,
+       18,
+       41
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "R \u2212 G-cen",
+    "what": "random vs k-means placement",
+    "runs": [
+     "results/part3/theoremqa_theorems_r_n76_Qwen_Qwen3.5-4B_R",
+     "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -14.354417972024596,
+      "ci95": [
+       -22.918853961589804,
+       -6.218389059854106
+      ],
+      "ci90": [
+       -21.512605199277754,
+       -7.46282986624437
+      ],
+      "loss_bound": 21.512605199277754,
+      "sd_diff": 37.020965990944326,
+      "mde80": 11.89046891397344,
+      "p": 0.0006999300069993001,
+      "wins_losses_ties": [
+       13,
+       29,
+       34
+      ],
+      "p_holm": 0.0174982501749825,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -23.088972431077693,
+      "ci95": [
+       -36.246867167919795,
+       -9.49248120300752
+      ],
+      "ci90": [
+       -34.11732456140351,
+       -11.842105263157896
+      ],
+      "loss_bound": 34.11732456140351,
+      "sd_diff": 59.10074381428443,
+      "mde80": 18.98209672023017,
+      "p": 0.0006999300069993001,
+      "wins_losses_ties": [
+       9,
+       35,
+       32
+      ],
+      "p_holm": 0.014698530146985302,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "L",
+    "contrast": "H \u2212 C5",
+    "what": "all k-means: A's shape and sizes vs regular depth 5",
+    "runs": [
+     "results/part3/theoremqa_theorems_h_n76_Qwen_Qwen3.5-4B_H",
+     "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": 7.995816305199349,
+      "ci95": [
+       1.812001933126353,
+       14.223028669926535
+      ],
+      "ci90": [
+       2.846651983578782,
+       13.132438105249209
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 27.547667291358678,
+      "mde80": 8.847815631296768,
+      "p": 0.013998600139986002,
+      "wins_losses_ties": [
+       21,
+       13,
+       42
+      ],
+      "p_holm": 0.23797620237976203,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": 13.157894736842106,
+      "ci95": [
+       3.3991228070175437,
+       22.916666666666668
+      ],
+      "ci90": [
+       4.934210526315791,
+       21.271929824561404
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 44.03834940507633,
+      "mde80": 14.144326346099323,
+      "p": 0.013998600139986002,
+      "wins_losses_ties": [
+       20,
+       9,
+       47
+      ],
+      "p_holm": 0.22397760223977603,
+      "label": "suggestive"
+     }
+    }
+   }
+  ],
+  "E": [
+   {
+    "family": "E",
+    "contrast": "biology bottom-up \u2212 placebo (centroid)",
+    "what": "coherent vs shuffled leaves",
+    "runs": [
+     "results/part2/walker_biology_bottom-up_centroid.json",
+     "results/part2/walker_biology_placebo_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": 13.84775464004718,
+      "ci95": [
+       9.32648521610573,
+       18.69248626650423
+      ],
+      "ci90": [
+       9.977267192671121,
+       17.89047504861521
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 24.61483688280028,
+      "mde80": 6.791041448201197,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       37,
+       2,
+       64
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": 47.63950578462587,
+      "ci95": [
+       38.527401635155854,
+       56.51884916735453
+      ],
+      "ci90": [
+       40.01242089540505,
+       55.022404779686326
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 46.717470332379925,
+      "mde80": 12.888985569674393,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       63,
+       1,
+       39
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "biology hybrid \u2212 placebo (centroid)",
+    "what": "coherent vs shuffled leaves",
+    "runs": [
+     "results/part2/walker_biology_hybrid_centroid.json",
+     "results/part2/walker_biology_placebo_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": 12.699456624449933,
+      "ci95": [
+       8.042041230882843,
+       17.77292612387175
+      ],
+      "ci90": [
+       8.74520504444163,
+       16.942138681968913
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 25.24107919043907,
+      "mde80": 6.963816814864864,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       30,
+       2,
+       71
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": 38.92293279876315,
+      "ci95": [
+       29.9257432228817,
+       47.73637206346711
+      ],
+      "ci90": [
+       31.40857605177993,
+       46.46342845538042
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 46.63566044866311,
+      "mde80": 12.866414861046962,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       51,
+       1,
+       51
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "robotics bottom-up \u2212 placebo (centroid)",
+    "what": "coherent vs shuffled leaves",
+    "runs": [
+     "results/part2/walker_robotics_bottom-up_centroid.json",
+     "results/part2/walker_robotics_placebo_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 101,
+      "diff": 13.478546099562402,
+      "ci95": [
+       8.200052724238327,
+       19.153647734560018
+      ],
+      "ci90": [
+       8.968838513395676,
+       18.27295872446968
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 28.614852676591806,
+      "mde80": 7.972395929564835,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       29,
+       1,
+       71
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 101,
+      "diff": 39.15783692137798,
+      "ci95": [
+       30.01246763331795,
+       48.19501824131994
+      ],
+      "ci90": [
+       31.502548703480567,
+       46.74501764979342
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 46.42956513330053,
+      "mde80": 12.935760329215091,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       47,
+       1,
+       53
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "robotics hybrid \u2212 placebo (centroid)",
+    "what": "coherent vs shuffled leaves",
+    "runs": [
+     "results/part2/walker_robotics_hybrid_centroid.json",
+     "results/part2/walker_robotics_placebo_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 101,
+      "diff": 15.594041854785628,
+      "ci95": [
+       9.828285392530022,
+       21.824690703038435
+      ],
+      "ci90": [
+       10.637998908468829,
+       20.76367036813116
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 31.328115040703025,
+      "mde80": 8.728339078109402,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       31,
+       1,
+       69
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 101,
+      "diff": 38.551689687391494,
+      "ci95": [
+       29.65775087528145,
+       47.50910553240198
+      ],
+      "ci90": [
+       30.92805524896381,
+       46.00909806559195
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 46.369131363073755,
+      "mde80": 12.918922851517422,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       47,
+       1,
+       53
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems top-down \u2212 placebo (centroid)",
+    "what": "coherent vs shuffled leaves",
+    "runs": [
+     "results/part2/walker_theoremqa_theorems_top-down_centroid.json",
+     "results/part2/walker_theoremqa_theorems_placebo_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": 28.084638633890037,
+      "ci95": [
+       20.316400302869095,
+       36.200306430609245
+      ],
+      "ci90": [
+       21.504622800767887,
+       34.83690666781911
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 35.90149267968237,
+      "mde80": 11.530914206221103,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       38,
+       1,
+       37
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": 49.78070175438596,
+      "ci95": [
+       40.24122807017543,
+       59.320175438596486
+      ],
+      "ci90": [
+       41.666666666666664,
+       57.675438596491226
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 42.83849264670403,
+      "mde80": 13.758953919833175,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       49,
+       0,
+       27
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems top-down-after-dynamic-updates \u2212 placebo (centroid)",
+    "what": "coherent vs shuffled leaves",
+    "runs": [
+     "results/part2/walker_theoremqa_theorems_top-down-after-dynamic-updates_centroid.json",
+     "results/part2/walker_theoremqa_theorems_placebo_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": 28.116443762733297,
+      "ci95": [
+       20.53061048994701,
+       36.22298934037242
+      ],
+      "ci90": [
+       21.62897602630167,
+       34.83932343105952
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 35.377185066681356,
+      "mde80": 11.362516024086332,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       37,
+       1,
+       38
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": 53.83771929824561,
+      "ci95": [
+       43.75,
+       63.706140350877185
+      ],
+      "ci90": [
+       45.39473684210526,
+       62.171052631578945
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 44.81320881403748,
+      "mde80": 14.393197262033986,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       48,
+       0,
+       28
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems top-down: desc \u2212 centroid",
+    "what": "node vector: description embedding vs centroid",
+    "runs": [
+     "results/part2/walker_theoremqa_theorems_top-down_desc.json",
+     "results/part2/walker_theoremqa_theorems_top-down_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -8.609419353882936,
+      "ci95": [
+       -16.87230732428949,
+       -1.0463559440975028
+      ],
+      "ci90": [
+       -15.456255078745066,
+       -2.1928878607953655
+      ],
+      "loss_bound": 15.456255078745066,
+      "sd_diff": 35.09315202325673,
+      "mde80": 11.271289715345283,
+      "p": 0.0344965503449655,
+      "wins_losses_ties": [
+       9,
+       17,
+       50
+      ],
+      "p_holm": 0.34496550344965504,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -13.549498746867165,
+      "ci95": [
+       -24.013157894736842,
+       -3.6172462406015202
+      ],
+      "ci90": [
+       -22.369204260651628,
+       -5.1535087719298245
+      ],
+      "loss_bound": 22.369204260651628,
+      "sd_diff": 45.21384776456621,
+      "mde80": 14.521875292427739,
+      "p": 0.010798920107989201,
+      "wins_losses_ties": [
+       6,
+       16,
+       54
+      ],
+      "p_holm": 0.10798920107989202,
+      "label": "suggestive"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems top-down-after-dynamic-updates: desc \u2212 centroid",
+    "what": "node vector: description embedding vs centroid",
+    "runs": [
+     "results/part2/walker_theoremqa_theorems_top-down-after-dynamic-updates_desc.json",
+     "results/part2/walker_theoremqa_theorems_top-down-after-dynamic-updates_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -9.515408462079973,
+      "ci95": [
+       -17.386485642997638,
+       -2.291490921461097
+      ],
+      "ci90": [
+       -16.178536670147135,
+       -3.4038735396024764
+      ],
+      "loss_bound": 16.178536670147135,
+      "sd_diff": 33.69565814711464,
+      "mde80": 10.82243979890063,
+      "p": 0.0131986801319868,
+      "wins_losses_ties": [
+       7,
+       18,
+       51
+      ],
+      "p_holm": 0.1583841615838416,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -16.290726817042607,
+      "ci95": [
+       -25.846647869674182,
+       -7.299498746867167
+      ],
+      "ci90": [
+       -24.342105263157894,
+       -8.552631578947368
+      ],
+      "loss_bound": 24.342105263157894,
+      "sd_diff": 41.290689419535994,
+      "mde80": 13.261827341286004,
+      "p": 0.0006999300069993001,
+      "wins_losses_ties": [
+       4,
+       17,
+       55
+      ],
+      "p_holm": 0.008399160083991601,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "biology hybrid \u2212 bottom-up (desc)",
+    "what": "released tree pair",
+    "runs": [
+     "results/part2/walker_biology_hybrid_desc.json",
+     "results/part2/walker_biology_bottom-up_desc.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": 0.6190691808311648,
+      "ci95": [
+       -2.894487696802562,
+       3.8752455554880347
+      ],
+      "ci90": [
+       -2.3012512212098226,
+       3.3692544397672988
+      ],
+      "loss_bound": 2.3012512212098226,
+      "sd_diff": 17.636370731278706,
+      "mde80": 4.86573708378484,
+      "p": 0.7326267373262674,
+      "wins_losses_ties": [
+       17,
+       11,
+       75
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -3.5164367228751483,
+      "ci95": [
+       -11.235138817918582,
+       3.97547266223812
+      ],
+      "ci90": [
+       -10.021291091807187,
+       2.805314256515074
+      ],
+      "loss_bound": 10.021291091807187,
+      "sd_diff": 40.06135778203625,
+      "mde80": 11.052616048783472,
+      "p": 0.37376262373762625,
+      "wins_losses_ties": [
+       13,
+       18,
+       72
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "biology hybrid \u2212 bottom-up (centroid)",
+    "what": "released tree pair",
+    "runs": [
+     "results/part2/walker_biology_hybrid_centroid.json",
+     "results/part2/walker_biology_bottom-up_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": -1.1482980155972473,
+      "ci95": [
+       -3.788540359251099,
+       1.6060222739033363
+      ],
+      "ci90": [
+       -3.339094551647495,
+       1.1480450573686674
+      ],
+      "loss_bound": 3.339094551647495,
+      "sd_diff": 14.265374141524493,
+      "mde80": 3.9357054255713324,
+      "p": 0.4320567943205679,
+      "wins_losses_ties": [
+       16,
+       12,
+       75
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -8.716572985862715,
+      "ci95": [
+       -16.257026060296372,
+       -0.944345086016013
+      ],
+      "ci90": [
+       -15.043689320388351,
+       -2.1952818940555305
+      ],
+      "loss_bound": 15.043689320388351,
+      "sd_diff": 40.23744917725377,
+      "mde80": 11.101198290838848,
+      "p": 0.029897010298970104,
+      "wins_losses_ties": [
+       14,
+       22,
+       67
+      ],
+      "p_holm": 0.23917608239176083,
+      "label": "suggestive"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "robotics hybrid \u2212 bottom-up (desc)",
+    "what": "released tree pair",
+    "runs": [
+     "results/part2/walker_robotics_hybrid_desc.json",
+     "results/part2/walker_robotics_bottom-up_desc.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 101,
+      "diff": -0.9754006296154907,
+      "ci95": [
+       -3.2336391416402503,
+       0.9060883194033508
+      ],
+      "ci90": [
+       -2.8611524085823685,
+       0.6555492767072149
+      ],
+      "loss_bound": 2.8611524085823685,
+      "sd_diff": 10.89328402643322,
+      "mde80": 3.034982364350011,
+      "p": 0.3945605439456054,
+      "wins_losses_ties": [
+       11,
+       11,
+       79
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 101,
+      "diff": 1.7474717736802767,
+      "ci95": [
+       -6.59192852058315,
+       9.739143702670203
+      ],
+      "ci90": [
+       -5.332753055525332,
+       8.509481248706637
+      ],
+      "loss_bound": 5.332753055525332,
+      "sd_diff": 42.908271760549674,
+      "mde80": 11.954691327427511,
+      "p": 0.6768323167683231,
+      "wins_losses_ties": [
+       14,
+       12,
+       75
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "robotics hybrid \u2212 bottom-up (centroid)",
+    "what": "released tree pair",
+    "runs": [
+     "results/part2/walker_robotics_hybrid_centroid.json",
+     "results/part2/walker_robotics_bottom-up_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 101,
+      "diff": 2.115495755223225,
+      "ci95": [
+       -1.7131953680601077,
+       6.331033776973389
+      ],
+      "ci90": [
+       -1.1237015990477122,
+       5.619160525319791
+      ],
+      "loss_bound": 1.1237015990477122,
+      "sd_diff": 20.893198720400466,
+      "mde80": 5.821062729788942,
+      "p": 0.3214678532146785,
+      "wins_losses_ties": [
+       17,
+       15,
+       69
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 101,
+      "diff": -0.606147233986488,
+      "ci95": [
+       -8.252784392854284,
+       6.936636520794934
+      ],
+      "ci90": [
+       -7.0545124001734365,
+       5.639353010931344
+      ],
+      "loss_bound": 7.0545124001734365,
+      "sd_diff": 38.93462334812196,
+      "mde80": 10.847591501095863,
+      "p": 0.8777122287771223,
+      "wins_losses_ties": [
+       15,
+       13,
+       73
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems top-down-after-dynamic-updates \u2212 top-down (desc)",
+    "what": "released tree pair",
+    "runs": [
+     "results/part2/walker_theoremqa_theorems_top-down-after-dynamic-updates_desc.json",
+     "results/part2/walker_theoremqa_theorems_top-down_desc.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -0.8741839793537844,
+      "ci95": [
+       -2.9328572442196483,
+       0.9963401477355521
+      ],
+      "ci90": [
+       -2.5714089662751074,
+       0.7014623191718693
+      ],
+      "loss_bound": 2.5714089662751074,
+      "sd_diff": 8.723103922849358,
+      "mde80": 2.801704203325526,
+      "p": 0.40055994400559947,
+      "wins_losses_ties": [
+       2,
+       5,
+       69
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": 1.3157894736842106,
+      "ci95": [
+       -3.952850877192978,
+       6.140350877192983
+      ],
+      "ci90": [
+       -3.0701754385964914,
+       5.482456140350877
+      ],
+      "loss_bound": 3.0701754385964914,
+      "sd_diff": 22.89479285691429,
+      "mde80": 7.3533959871168815,
+      "p": 0.69003099690031,
+      "wins_losses_ties": [
+       8,
+       4,
+       64
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems top-down-after-dynamic-updates \u2212 top-down (centroid)",
+    "what": "released tree pair",
+    "runs": [
+     "results/part2/walker_theoremqa_theorems_top-down-after-dynamic-updates_centroid.json",
+     "results/part2/walker_theoremqa_theorems_top-down_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": 0.03180512884325263,
+      "ci95": [
+       -2.202300016114216,
+       2.3964466115101106
+      ],
+      "ci90": [
+       -1.848754092474567,
+       2.0106918022768916
+      ],
+      "loss_bound": 1.848754092474567,
+      "sd_diff": 10.220926818736631,
+      "mde80": 3.2827779977408778,
+      "p": 0.9831016898310169,
+      "wins_losses_ties": [
+       3,
+       7,
+       66
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": 4.05701754385965,
+      "ci95": [
+       -1.31578947368421,
+       9.429824561403509
+      ],
+      "ci90": [
+       -0.21929824561403533,
+       8.552631578947368
+      ],
+      "loss_bound": 0.21929824561403533,
+      "sd_diff": 23.7850490330559,
+      "mde80": 7.639330270692139,
+      "p": 0.1620837916208379,
+      "wins_losses_ties": [
+       11,
+       4,
+       61
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems B \u2212 A (desc)",
+    "what": "Qwen3.5-4B vs released descriptions",
+    "runs": [
+     "results/round2/walker_theoremqa_theorems_top-down-redesc_desc.json",
+     "results/part2/walker_theoremqa_theorems_top-down_desc.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": 0.7969313803686243,
+      "ci95": [
+       -5.745958862732778,
+       7.65601701397055
+      ],
+      "ci90": [
+       -4.638236962308104,
+       6.534758380031916
+      ],
+      "loss_bound": 4.638236962308104,
+      "sd_diff": 29.63538160421409,
+      "mde80": 9.518351946970888,
+      "p": 0.8154184581541846,
+      "wins_losses_ties": [
+       8,
+       13,
+       55
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -1.2061403508771917,
+      "ci95": [
+       -10.416666666666666,
+       8.223684210526315
+      ],
+      "ci90": [
+       -8.881578947368421,
+       6.688596491228071
+      ],
+      "loss_bound": 8.881578947368421,
+      "sd_diff": 40.86345708278162,
+      "mde80": 13.124607993188368,
+      "p": 0.8057194280571943,
+      "wins_losses_ties": [
+       7,
+       9,
+       60
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems C \u2212 A (desc)",
+    "what": "k-means tree vs released tree",
+    "runs": [
+     "results/round2/walker_theoremqa_theorems_kmeans_desc.json",
+     "results/part2/walker_theoremqa_theorems_top-down_desc.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -7.3789647321638565,
+      "ci95": [
+       -13.990607544074221,
+       -1.295722831789266
+      ],
+      "ci90": [
+       -12.801636367440947,
+       -2.2092627232598048
+      ],
+      "loss_bound": 12.801636367440947,
+      "sd_diff": 27.870874304948813,
+      "mde80": 8.951623915197619,
+      "p": 0.023797620237976203,
+      "wins_losses_ties": [
+       12,
+       18,
+       46
+      ],
+      "p_holm": 0.26177382261773824,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -14.583333333333332,
+      "ci95": [
+       -23.793859649122805,
+       -5.482456140350877
+      ],
+      "ci90": [
+       -22.478070175438596,
+       -7.0175438596491215
+      ],
+      "loss_bound": 22.478070175438596,
+      "sd_diff": 40.60024174348756,
+      "mde80": 13.040067956866178,
+      "p": 0.0020997900209979003,
+      "wins_losses_ties": [
+       5,
+       22,
+       49
+      ],
+      "p_holm": 0.0230976902309769,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems C \u2212 A (centroid)",
+    "what": "k-means tree vs released tree",
+    "runs": [
+     "results/round2/walker_theoremqa_theorems_kmeans_centroid.json",
+     "results/part2/walker_theoremqa_theorems_top-down_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -12.55041129558667,
+      "ci95": [
+       -19.840452538824014,
+       -5.481578929445741
+      ],
+      "ci90": [
+       -18.664261570024472,
+       -6.608724761936897
+      ],
+      "loss_bound": 18.664261570024472,
+      "sd_diff": 31.937265935344637,
+      "mde80": 10.257675823326935,
+      "p": 0.0012998700129987,
+      "wins_losses_ties": [
+       5,
+       25,
+       46
+      ],
+      "p_holm": 0.0168983101689831,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -18.42105263157895,
+      "ci95": [
+       -27.85087719298246,
+       -9.210526315789474
+      ],
+      "ci90": [
+       -26.425438596491226,
+       -10.74561403508772
+      ],
+      "loss_bound": 26.425438596491226,
+      "sd_diff": 41.17073280579399,
+      "mde80": 13.223299432882055,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       4,
+       26,
+       46
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems H \u2212 B (desc)",
+    "what": "k-means everywhere, A's shape",
+    "runs": [
+     "results/round5/walker_theoremqa_theorems_h_desc.json",
+     "results/round2/walker_theoremqa_theorems_top-down-redesc_desc.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -2.9787895043065014,
+      "ci95": [
+       -10.241261153858195,
+       4.212330381170535
+      ],
+      "ci90": [
+       -8.90668631092353,
+       3.072657383480098
+      ],
+      "loss_bound": 8.90668631092353,
+      "sd_diff": 31.9209071863162,
+      "mde80": 10.252421687147946,
+      "p": 0.42255774422557746,
+      "wins_losses_ties": [
+       11,
+       17,
+       48
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -8.599624060150374,
+      "ci95": [
+       -19.454887218045112,
+       2.929981203007508
+      ],
+      "ci90": [
+       -17.91979949874687,
+       0.8771929824561404
+      ],
+      "loss_bound": 17.91979949874687,
+      "sd_diff": 50.58747790505126,
+      "mde80": 16.247788715547426,
+      "p": 0.14558544145585442,
+      "wins_losses_ties": [
+       12,
+       23,
+       41
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems H \u2212 B (centroid)",
+    "what": "k-means everywhere, A's shape",
+    "runs": [
+     "results/round5/walker_theoremqa_theorems_h_centroid.json",
+     "results/round2/walker_theoremqa_theorems_top-down-redesc_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -5.930304424948967,
+      "ci95": [
+       -13.20656697984353,
+       0.8295090492846283
+      ],
+      "ci90": [
+       -11.962807271742783,
+       -0.2240184445884963
+      ],
+      "loss_bound": 11.962807271742783,
+      "sd_diff": 30.843384928914233,
+      "mde80": 9.906340903926715,
+      "p": 0.0913908609139086,
+      "wins_losses_ties": [
+       12,
+       19,
+       45
+      ],
+      "p_holm": 0.8225177482251774,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -13.81578947368421,
+      "ci95": [
+       -24.342105263157894,
+       -3.1770833333333726
+      ],
+      "ci90": [
+       -22.69736842105263,
+       -4.824561403508771
+      ],
+      "loss_bound": 22.69736842105263,
+      "sd_diff": 47.32771155149754,
+      "mde80": 15.200810349201499,
+      "p": 0.012898710128987101,
+      "wins_losses_ties": [
+       8,
+       25,
+       43
+      ],
+      "p_holm": 0.11608839116088392,
+      "label": "suggestive"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems R \u2212 B (desc)",
+    "what": "random placement, A's shape",
+    "runs": [
+     "results/round5/walker_theoremqa_theorems_r_desc.json",
+     "results/round2/walker_theoremqa_theorems_top-down-redesc_desc.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -20.27215066037573,
+      "ci95": [
+       -27.93829924041534,
+       -13.210852908666443
+      ],
+      "ci90": [
+       -26.583255378200963,
+       -14.319734535913918
+      ],
+      "loss_bound": 26.583255378200963,
+      "sd_diff": 32.70535238106836,
+      "mde80": 10.504371385197368,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       0,
+       28,
+       48
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -35.0250626566416,
+      "ci95": [
+       -44.3922305764411,
+       -25.7514880952381
+      ],
+      "ci90": [
+       -42.91979949874687,
+       -27.222744360902276
+      ],
+      "loss_bound": 42.91979949874687,
+      "sd_diff": 42.110903121092356,
+      "mde80": 13.525265240868544,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       0,
+       36,
+       40
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E",
+    "contrast": "theoremqa_theorems R \u2212 B (centroid)",
+    "what": "random placement, A's shape",
+    "runs": [
+     "results/round5/walker_theoremqa_theorems_r_centroid.json",
+     "results/round2/walker_theoremqa_theorems_top-down-redesc_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": -24.5916427461259,
+      "ci95": [
+       -33.20397210931472,
+       -16.579198841067683
+      ],
+      "ci90": [
+       -31.795031655846838,
+       -17.77988251642808
+      ],
+      "loss_bound": 31.795031655846838,
+      "sd_diff": 37.45706409382254,
+      "mde80": 12.03053578680935,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       5,
+       32,
+       39
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": -45.06578947368421,
+      "ci95": [
+       -55.0438596491228,
+       -35.19736842105263
+      ],
+      "ci90": [
+       -53.50877192982456,
+       -36.8421052631579
+      ],
+      "loss_bound": 53.50877192982456,
+      "sd_diff": 45.034505938737674,
+      "mde80": 14.464273921207145,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       1,
+       43,
+       32
+      ],
+      "p_holm": 0.0020997900209979003,
+      "label": "established"
+     }
+    }
+   }
+  ],
+  "P": [
+   {
+    "family": "P",
+    "contrast": "biology BU \u2212 HY",
+    "what": "released bottom-up \u2212 hybrid",
+    "runs": [
+     "results/part3/biology_bottom-up_n103_Qwen_Qwen3.5-4B_BU",
+     "results/part3/biology_hybrid_n103_Qwen_Qwen3.5-4B_HY"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": -0.1587136580183146,
+      "ci95": [
+       -4.647591389801901,
+       4.327522150262631
+      ],
+      "ci90": [
+       -3.9117231653393656,
+       3.65683791476377
+      ],
+      "loss_bound": 3.9117231653393656,
+      "sd_diff": 23.348890046458724,
+      "mde80": 6.441776593116095,
+      "p": 0.9454054594540546,
+      "wins_losses_ties": [
+       30,
+       29,
+       44
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": 2.1762334639186967,
+      "ci95": [
+       -3.171521035598705,
+       7.645489127349117
+      ],
+      "ci90": [
+       -2.3360302049622432,
+       6.855419292567986
+      ],
+      "loss_bound": 2.3360302049622432,
+      "sd_diff": 28.344611761202618,
+      "mde80": 7.820057237023615,
+      "p": 0.44375562443755623,
+      "wins_losses_ties": [
+       11,
+       7,
+       85
+      ],
+      "p_holm": 0.8875112488751125,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "P",
+    "contrast": "biology HY2 \u2212 HY",
+    "what": "hybrid, run seed 1 \u2212 seed 0 (noise)",
+    "runs": [
+     "results/part3/biology_hybrid_n103_Qwen_Qwen3.5-4B_HY2",
+     "results/part3/biology_hybrid_n103_Qwen_Qwen3.5-4B_HY"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": -2.7848747632861595,
+      "ci95": [
+       -6.622872910330691,
+       0.7939538905925809
+      ],
+      "ci90": [
+       -5.9600727407204985,
+       0.2392320306177396
+      ],
+      "loss_bound": 5.9600727407204985,
+      "sd_diff": 19.060193549312125,
+      "mde80": 5.258558690452321,
+      "p": 0.1424857514248575,
+      "wins_losses_ties": [
+       26,
+       34,
+       43
+      ],
+      "p_holm": 0.56994300569943,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -1.8446601941747574,
+      "ci95": [
+       -6.34304207119741,
+       2.557038834951451
+      ],
+      "ci90": [
+       -5.614886731391585,
+       1.8608414239482203
+      ],
+      "loss_bound": 5.614886731391585,
+      "sd_diff": 23.498380583611404,
+      "mde80": 6.483019865974306,
+      "p": 0.45065493450654937,
+      "wins_losses_ties": [
+       6,
+       10,
+       87
+      ],
+      "p_holm": 0.8875112488751125,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "P",
+    "contrast": "robotics BU \u2212 HY",
+    "what": "released bottom-up \u2212 hybrid",
+    "runs": [
+     "results/part3/robotics_bottom-up_n101_Qwen_Qwen3.5-4B_BU",
+     "results/part3/robotics_hybrid_n101_Qwen_Qwen3.5-4B_HY"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 101,
+      "diff": 0.7391449657250913,
+      "ci95": [
+       -5.670674070666036,
+       7.103573423127451
+      ],
+      "ci90": [
+       -4.697637973166037,
+       6.09810489623032
+      ],
+      "loss_bound": 4.697637973166037,
+      "sd_diff": 33.10056817742873,
+      "mde80": 9.222162979014401,
+      "p": 0.8241175882411759,
+      "wins_losses_ties": [
+       27,
+       26,
+       48
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 101,
+      "diff": 6.48042826260648,
+      "ci95": [
+       -1.8401161544725906,
+       15.018644446862265
+      ],
+      "ci90": [
+       -0.6523836449579029,
+       13.669376003534419
+      ],
+      "loss_bound": 0.6523836449579029,
+      "sd_diff": 43.849880978120225,
+      "mde80": 12.217033460663135,
+      "p": 0.14038596140385962,
+      "wins_losses_ties": [
+       22,
+       13,
+       66
+      ],
+      "p_holm": 0.5615438456154385,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "P",
+    "contrast": "robotics HY2 \u2212 HY",
+    "what": "hybrid, run seed 1 \u2212 seed 0 (noise)",
+    "runs": [
+     "results/part3/robotics_hybrid_n101_Qwen_Qwen3.5-4B_HY2",
+     "results/part3/robotics_hybrid_n101_Qwen_Qwen3.5-4B_HY"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 101,
+      "diff": -0.7482699427524344,
+      "ci95": [
+       -7.265033721318074,
+       5.785239643510961
+      ],
+      "ci90": [
+       -6.2844087691756565,
+       4.70054920237144
+      ],
+      "loss_bound": 6.2844087691756565,
+      "sd_diff": 33.52513513238103,
+      "mde80": 9.340451753789692,
+      "p": 0.827917208279172,
+      "wins_losses_ties": [
+       23,
+       29,
+       49
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 101,
+      "diff": 4.13038007097413,
+      "ci95": [
+       -2.518987613047019,
+       10.857531632284102
+      ],
+      "ci90": [
+       -1.5108510851085106,
+       9.778576209269277
+      ],
+      "loss_bound": 1.5108510851085106,
+      "sd_diff": 34.55139318536651,
+      "mde80": 9.626377934042143,
+      "p": 0.23817618238176183,
+      "wins_losses_ties": [
+       14,
+       11,
+       76
+      ],
+      "p_holm": 0.7145285471452855,
+      "label": "no difference, bounded"
+     }
+    }
+   }
+  ],
+  "Q": [
+   {
+    "family": "Q",
+    "contrast": "biology HY \u2212 paper (53.3)",
+    "what": "our mean minus the paper's Table 2 value (treated as a constant)",
+    "runs": [
+     "results/part3/biology_hybrid_n103_Qwen_Qwen3.5-4B_HY"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": 6.455372083475589,
+      "ci95": [
+       -1.2470593228051758,
+       13.757179552284889
+      ],
+      "ci90": [
+       0.08073768489182172,
+       12.627900682660336
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 38.596762408432255,
+      "mde80": 10.648545612146197,
+      "p": 0.09459054094590541,
+      "wins_losses_ties": [
+       66,
+       37,
+       0
+      ],
+      "p_holm": 0.5675432456754325,
+      "label": "suggestive"
+     }
+    }
+   },
+   {
+    "family": "Q",
+    "contrast": "biology BU \u2212 paper (53.3)",
+    "what": "our mean minus the paper's Table 2 value (treated as a constant)",
+    "runs": [
+     "results/part3/biology_bottom-up_n103_Qwen_Qwen3.5-4B_BU"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": 6.296658425457273,
+      "ci95": [
+       -1.2355699565934826,
+       13.815644901123514
+      ],
+      "ci90": [
+       -0.02500498478881674,
+       12.568222584929687
+      ],
+      "loss_bound": 0.02500498478881674,
+      "sd_diff": 38.944128536386394,
+      "mde80": 10.744381216658615,
+      "p": 0.10138986101389862,
+      "wins_losses_ties": [
+       62,
+       41,
+       0
+      ],
+      "p_holm": 0.5675432456754325,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "Q",
+    "contrast": "biology HY2 \u2212 paper (53.3)",
+    "what": "our mean minus the paper's Table 2 value (treated as a constant)",
+    "runs": [
+     "results/part3/biology_hybrid_n103_Qwen_Qwen3.5-4B_HY2"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": 3.6704973201894253,
+      "ci95": [
+       -3.945242409996633,
+       11.097704216649708
+      ],
+      "ci90": [
+       -2.742199945303569,
+       9.90455965994217
+      ],
+      "loss_bound": 2.742199945303569,
+      "sd_diff": 39.23361566176166,
+      "mde80": 10.824248455938099,
+      "p": 0.35036496350364965,
+      "wins_losses_ties": [
+       61,
+       42,
+       0
+      ],
+      "p_holm": 0.5675432456754325,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "Q",
+    "contrast": "robotics HY \u2212 paper (31.8)",
+    "what": "our mean minus the paper's Table 2 value (treated as a constant)",
+    "runs": [
+     "results/part3/robotics_hybrid_n101_Qwen_Qwen3.5-4B_HY"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 101,
+      "diff": 5.266930490161338,
+      "ci95": [
+       -2.3276764597566677,
+       13.33196847167943
+      ],
+      "ci90": [
+       -1.1891884006196742,
+       11.969080634985886
+      ],
+      "loss_bound": 1.1891884006196742,
+      "sd_diff": 40.8679689657619,
+      "mde80": 11.38624172259861,
+      "p": 0.1837816218378162,
+      "wins_losses_ties": [
+       44,
+       57,
+       0
+      ],
+      "p_holm": 0.5675432456754325,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "Q",
+    "contrast": "robotics BU \u2212 paper (31.8)",
+    "what": "our mean minus the paper's Table 2 value (treated as a constant)",
+    "runs": [
+     "results/part3/robotics_bottom-up_n101_Qwen_Qwen3.5-4B_BU"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 101,
+      "diff": 6.006075455886433,
+      "ci95": [
+       -1.597930214063419,
+       14.03337935109849
+      ],
+      "ci90": [
+       -0.4561639196691353,
+       12.590582009468465
+      ],
+      "loss_bound": 0.4561639196691353,
+      "sd_diff": 40.22342224896182,
+      "mde80": 11.20666429546634,
+      "p": 0.1277872212778722,
+      "wins_losses_ties": [
+       49,
+       52,
+       0
+      ],
+      "p_holm": 0.5675432456754325,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "Q",
+    "contrast": "robotics HY2 \u2212 paper (31.8)",
+    "what": "our mean minus the paper's Table 2 value (treated as a constant)",
+    "runs": [
+     "results/part3/robotics_hybrid_n101_Qwen_Qwen3.5-4B_HY2"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 101,
+      "diff": 4.518660547408905,
+      "ci95": [
+       -2.977194556773697,
+       12.361579268372019
+      ],
+      "ci90": [
+       -1.9069645827667798,
+       10.976407921651335
+      ],
+      "loss_bound": 1.9069645827667798,
+      "sd_diff": 39.4566615634107,
+      "mde80": 10.993036783994343,
+      "p": 0.24977502249775022,
+      "wins_losses_ties": [
+       44,
+       57,
+       0
+      ],
+      "p_holm": 0.5675432456754325,
+      "label": "no difference, bounded"
+     }
+    }
+   }
+  ],
+  "X": [
+   {
+    "family": "X",
+    "contrast": "biology LLM walker (HY) \u2212 flat dense (Qwen3-Embedding-0.6B)",
+    "what": "LLM walker on the released tree vs a no-tree baseline, all queries",
+    "runs": [
+     "results/part3/biology_hybrid_n103_Qwen_Qwen3.5-4B_HY",
+     "results/part2/baselines_biology.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": 46.805597525833356,
+      "ci95": [
+       38.993630598348666,
+       54.50889102583326
+      ],
+      "ci90": [
+       40.26802122236456,
+       53.20217331485604
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 39.64579570440733,
+      "mde80": 10.937965713828357,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       78,
+       2,
+       23
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": 33.251193392992064,
+      "ci95": [
+       24.704179113766497,
+       41.92431726565605
+      ],
+      "ci90": [
+       26.06763961496971,
+       40.48128840585407
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 44.89738862427272,
+      "mde80": 12.386839226892588,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       61,
+       8,
+       34
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "X",
+    "contrast": "biology LLM walker (HY) \u2212 BM25 (Pyserini BoW)",
+    "what": "LLM walker on the released tree vs a no-tree baseline, all queries",
+    "runs": [
+     "results/part3/biology_hybrid_n103_Qwen_Qwen3.5-4B_HY",
+     "results/part2/baselines_biology.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": 41.30986330433117,
+      "ci95": [
+       32.77378438159731,
+       49.53111395375504
+      ],
+      "ci90": [
+       34.2516403392673,
+       48.18395847503455
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 43.21224480234359,
+      "mde80": 11.921921194106542,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       74,
+       9,
+       20
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": 34.44140909904835,
+      "ci95": [
+       24.06677541501251,
+       44.55490972577074
+      ],
+      "ci90": [
+       25.993237075761353,
+       42.920941262791025
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 52.609874651646344,
+      "mde80": 14.514653948149778,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       60,
+       13,
+       30
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "X",
+    "contrast": "robotics LLM walker (HY) \u2212 flat dense (Qwen3-Embedding-0.6B)",
+    "what": "LLM walker on the released tree vs a no-tree baseline, all queries",
+    "runs": [
+     "results/part3/robotics_hybrid_n101_Qwen_Qwen3.5-4B_HY",
+     "results/part2/baselines_robotics.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 101,
+      "diff": 24.69034313378356,
+      "ci95": [
+       17.58746683843739,
+       32.326271679961444
+      ],
+      "ci90": [
+       18.61094998776725,
+       30.99758185661657
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 38.40824651601356,
+      "mde80": 10.700937434372287,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       48,
+       9,
+       44
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 101,
+      "diff": 21.916851456746624,
+      "ci95": [
+       12.169193185209496,
+       31.4442287392928
+      ],
+      "ci90": [
+       13.76963553390461,
+       29.94921792330063
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 49.76362211893485,
+      "mde80": 13.864663323811047,
+      "p": 0.00019998000199980003,
+      "wins_losses_ties": [
+       42,
+       14,
+       45
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "X",
+    "contrast": "robotics LLM walker (HY) \u2212 BM25 (Pyserini BoW)",
+    "what": "LLM walker on the released tree vs a no-tree baseline, all queries",
+    "runs": [
+     "results/part3/robotics_hybrid_n101_Qwen_Qwen3.5-4B_HY",
+     "results/part2/baselines_robotics.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 101,
+      "diff": 26.153936364657046,
+      "ci95": [
+       18.57759565533835,
+       34.123105014921656
+      ],
+      "ci90": [
+       19.69209871682023,
+       32.812028119370765
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 40.294304100272676,
+      "mde80": 11.226412717352607,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       49,
+       13,
+       39
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 101,
+      "diff": 19.037087505346097,
+      "ci95": [
+       7.819725670045998,
+       29.935830767950748
+      ],
+      "ci90": [
+       9.649927964138797,
+       28.254545347876743
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 57.64327049859882,
+      "mde80": 16.060015415203235,
+      "p": 0.000999900009999,
+      "wins_losses_ties": [
+       41,
+       19,
+       41
+      ],
+      "p_holm": 0.001999800019998,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "X",
+    "contrast": "theoremqa_theorems LLM walker (A) \u2212 flat dense (Qwen3-Embedding-0.6B)",
+    "what": "LLM walker on the released tree vs a no-tree baseline, all queries",
+    "runs": [
+     "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A",
+     "results/part2/baselines_theoremqa_theorems.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": 7.186055138023949,
+      "ci95": [
+       -0.3318370691546158,
+       14.757431171918707
+      ],
+      "ci90": [
+       0.9884765073716292,
+       13.44131772052205
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 33.4057637705542,
+      "mde80": 10.729330935299643,
+      "p": 0.066993300669933,
+      "wins_losses_ties": [
+       32,
+       17,
+       27
+      ],
+      "p_holm": 0.066993300669933,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": 3.2111528822055133,
+      "ci95": [
+       -6.109022556390977,
+       12.75062656641604
+      ],
+      "ci90": [
+       -4.605263157894737,
+       11.13721804511278
+      ],
+      "loss_bound": 4.605263157894737,
+      "sd_diff": 42.25861589565561,
+      "mde80": 13.572707929278423,
+      "p": 0.5183481651834817,
+      "wins_losses_ties": [
+       16,
+       11,
+       49
+      ],
+      "p_holm": 0.5183481651834817,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "X",
+    "contrast": "theoremqa_theorems LLM walker (A) \u2212 BM25 (Pyserini BoW)",
+    "what": "LLM walker on the released tree vs a no-tree baseline, all queries",
+    "runs": [
+     "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A",
+     "results/part2/baselines_theoremqa_theorems.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 76,
+      "diff": 36.840667398501616,
+      "ci95": [
+       29.005888662110774,
+       44.94934867066928
+      ],
+      "ci90": [
+       30.242762107750607,
+       43.72305858294262
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 36.114056363115104,
+      "mde80": 11.599185841021633,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       48,
+       0,
+       28
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 76,
+      "diff": 51.00250626566416,
+      "ci95": [
+       40.47579887218044,
+       60.981359649122794
+      ],
+      "ci90": [
+       42.02694235588972,
+       59.64912280701754
+      ],
+      "loss_bound": 0.0,
+      "sd_diff": 46.95974242477131,
+      "mde80": 15.082625279052047,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       54,
+       2,
+       20
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     }
+    }
+   }
+  ],
+  "W": [
+   {
+    "family": "W",
+    "contrast": "C \u2212 B: queries with a wrong turn at depth 1",
+    "what": "exact McNemar test",
+    "runs": [
+     "results/part3/theoremqa_theorems_kmeans_n76_Qwen_Qwen3.5-4B_C",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "wrong turns at depth 1": {
+      "n": 76,
+      "diff": 15,
+      "count_tree": 17,
+      "count_B": 2,
+      "discordant": [
+       16,
+       1
+      ],
+      "p": 0.000274658203125,
+      "excess_ci90_queries": [
+       9.0,
+       21.000000000000004
+      ],
+      "excess_bound_queries": 21.000000000000004,
+      "p_holm": 0.00164794921875,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "W",
+    "contrast": "C5 \u2212 B: queries with a wrong turn at depth 1",
+    "what": "exact McNemar test",
+    "runs": [
+     "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "wrong turns at depth 1": {
+      "n": 76,
+      "diff": 6,
+      "count_tree": 8,
+      "count_B": 2,
+      "discordant": [
+       8,
+       2
+      ],
+      "p": 0.109375,
+      "excess_ci90_queries": [
+       1.0,
+       11.0
+      ],
+      "excess_bound_queries": 11.0,
+      "p_holm": 0.546875,
+      "label": "suggestive"
+     }
+    }
+   },
+   {
+    "family": "W",
+    "contrast": "F \u2212 B: queries with a wrong turn at depth 1",
+    "what": "exact McNemar test",
+    "runs": [
+     "results/part3/theoremqa_theorems_kmupper-tdleaves_n76_Qwen_Qwen3.5-4B_F",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "wrong turns at depth 1": {
+      "n": 76,
+      "diff": 0,
+      "count_tree": 2,
+      "count_B": 2,
+      "discordant": [
+       2,
+       2
+      ],
+      "p": 1.0,
+      "excess_ci90_queries": [
+       -3.0,
+       3.0
+      ],
+      "excess_bound_queries": 3.0,
+      "p_holm": 1.0,
+      "label": "no difference, bounded (excess > 3.0 of 76 queries ruled out)"
+     }
+    }
+   },
+   {
+    "family": "W",
+    "contrast": "G-cen \u2212 B: queries with a wrong turn at depth 1",
+    "what": "exact McNemar test",
+    "runs": [
+     "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "wrong turns at depth 1": {
+      "n": 76,
+      "diff": 1,
+      "count_tree": 3,
+      "count_B": 2,
+      "discordant": [
+       3,
+       2
+      ],
+      "p": 1.0,
+      "excess_ci90_queries": [
+       -3.0,
+       5.0
+      ],
+      "excess_bound_queries": 5.0,
+      "p_holm": 1.0,
+      "label": "no difference, bounded (excess > 5.0 of 76 queries ruled out)"
+     }
+    }
+   },
+   {
+    "family": "W",
+    "contrast": "G-desc \u2212 B: queries with a wrong turn at depth 1",
+    "what": "exact McNemar test",
+    "runs": [
+     "results/part3/theoremqa_theorems_g-desc_n76_Qwen_Qwen3.5-4B_Gdesc",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "wrong turns at depth 1": {
+      "n": 76,
+      "diff": 5,
+      "count_tree": 7,
+      "count_B": 2,
+      "discordant": [
+       6,
+       1
+      ],
+      "p": 0.125,
+      "excess_ci90_queries": [
+       1.0,
+       9.0
+      ],
+      "excess_bound_queries": 9.0,
+      "p_holm": 0.546875,
+      "label": "suggestive"
+     }
+    }
+   },
+   {
+    "family": "W",
+    "contrast": "H \u2212 B: queries with a wrong turn at depth 1",
+    "what": "exact McNemar test",
+    "runs": [
+     "results/part3/theoremqa_theorems_h_n76_Qwen_Qwen3.5-4B_H",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "wrong turns at depth 1": {
+      "n": 76,
+      "diff": 3,
+      "count_tree": 5,
+      "count_B": 2,
+      "discordant": [
+       4,
+       1
+      ],
+      "p": 0.375,
+      "excess_ci90_queries": [
+       0.0,
+       7.0
+      ],
+      "excess_bound_queries": 7.0,
+      "p_holm": 1.0,
+      "label": "no difference, bounded (excess > 7.0 of 76 queries ruled out)"
+     }
+    }
+   },
+   {
+    "family": "W",
+    "contrast": "R \u2212 B: queries with a wrong turn at depth 1",
+    "what": "exact McNemar test",
+    "runs": [
+     "results/part3/theoremqa_theorems_r_n76_Qwen_Qwen3.5-4B_R",
+     "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+    ],
+    "by_metric": {
+     "wrong turns at depth 1": {
+      "n": 76,
+      "diff": 16,
+      "count_tree": 18,
+      "count_B": 2,
+      "discordant": [
+       16,
+       0
+      ],
+      "p": 3.0517578125e-05,
+      "excess_ci90_queries": [
+       10.0,
+       22.0
+      ],
+      "excess_bound_queries": 22.0,
+      "p_holm": 0.000213623046875,
+      "label": "established"
+     }
+    }
+   }
+  ],
+  "R6": [
+   {
+    "family": "R6",
+    "contrast": "G-cen-bio \u2212 B-bio",
+    "what": "placement: k-means on centroids vs HY's, HY's shape",
+    "runs": [
+     "results/part3/biology_hy-gcen_n103_Qwen_Qwen3.5-4B_HYG",
+     "results/part3/biology_hy-b_n103_Qwen_Qwen3.5-4B_HYB"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": -7.636093950421432,
+      "ci95": [
+       -14.451673705956011,
+       -0.9465541074271914
+      ],
+      "ci90": [
+       -13.379240614130474,
+       -2.0601247343150133
+      ],
+      "loss_bound": 13.379240614130474,
+      "sd_diff": 34.85463007659021,
+      "mde80": 9.616120498334027,
+      "p": 0.030096990300969902,
+      "wins_losses_ties": [
+       28,
+       38,
+       37
+      ],
+      "p_holm": 0.12038796120387961,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -12.754958094763921,
+      "ci95": [
+       -20.987532155007884,
+       -4.5778047464940705
+      ],
+      "ci90": [
+       -19.59055265123226,
+       -5.927723840345201
+      ],
+      "loss_bound": 19.59055265123226,
+      "sd_diff": 42.242400868773935,
+      "mde80": 11.654348819667604,
+      "p": 0.0020997900209979003,
+      "wins_losses_ties": [
+       8,
+       25,
+       70
+      ],
+      "p_holm": 0.008399160083991601,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "R6",
+    "contrast": "R-bio \u2212 G-cen-bio",
+    "what": "random vs k-means placement, HY's shape",
+    "runs": [
+     "results/part3/biology_hy-r_n103_Qwen_Qwen3.5-4B_HYR",
+     "results/part3/biology_hy-gcen_n103_Qwen_Qwen3.5-4B_HYG"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": -20.205711376614055,
+      "ci95": [
+       -29.35510794154146,
+       -10.902094614149615
+      ],
+      "ci90": [
+       -27.82954514506464,
+       -12.371267752820094
+      ],
+      "loss_bound": 27.82954514506464,
+      "sd_diff": 47.996036831155976,
+      "mde80": 13.241732091165128,
+      "p": 0.00019998000199980003,
+      "wins_losses_ties": [
+       15,
+       53,
+       35
+      ],
+      "p_holm": 0.000999900009999,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -29.499517401919036,
+      "ci95": [
+       -39.6887029466871,
+       -19.160847101572703
+      ],
+      "ci90": [
+       -38.21176119911429,
+       -20.68554476806905
+      ],
+      "loss_bound": 38.21176119911429,
+      "sd_diff": 54.001367965454186,
+      "mde80": 14.898556096839899,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       12,
+       47,
+       44
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "R6",
+    "contrast": "R-bio \u2212 B-bio",
+    "what": "random vs HY's placement, HY's shape",
+    "runs": [
+     "results/part3/biology_hy-r_n103_Qwen_Qwen3.5-4B_HYR",
+     "results/part3/biology_hy-b_n103_Qwen_Qwen3.5-4B_HYB"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": -27.84180532703549,
+      "ci95": [
+       -36.3009227950082,
+       -19.343793225096004
+      ],
+      "ci90": [
+       -35.07441606916605,
+       -20.612551318386306
+      ],
+      "loss_bound": 35.07441606916605,
+      "sd_diff": 44.5609309902847,
+      "mde80": 12.294013190756111,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       18,
+       59,
+       26
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -42.254475496682964,
+      "ci95": [
+       -51.33114471828064,
+       -32.926696408684144
+      ],
+      "ci90": [
+       -49.876104407146826,
+       -34.438879280601306
+      ],
+      "loss_bound": 49.876104407146826,
+      "sd_diff": 48.25135743626168,
+      "mde80": 13.312173054073325,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       4,
+       59,
+       40
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "R6",
+    "contrast": "G-cen-bio \u2212 F-bio",
+    "what": "shape: HY's vs regular, both k-means on centroids",
+    "runs": [
+     "results/part3/biology_hy-gcen_n103_Qwen_Qwen3.5-4B_HYG",
+     "results/part3/biology_hy-f_n103_Qwen_Qwen3.5-4B_HYF"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": -1.69847515637455,
+      "ci95": [
+       -8.403320617149717,
+       4.883039726035203
+      ],
+      "ci90": [
+       -7.294635398712602,
+       3.7359725236666836
+      ],
+      "loss_bound": 7.294635398712602,
+      "sd_diff": 34.34322361100707,
+      "mde80": 9.47502744453118,
+      "p": 0.621037896210379,
+      "wins_losses_ties": [
+       28,
+       35,
+       40
+      ],
+      "p_holm": 0.621037896210379,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -1.8297236743838685,
+      "ci95": [
+       -10.307443365695791,
+       6.827607667413488
+      ],
+      "ci90": [
+       -9.032300224047798,
+       5.387104804580533
+      ],
+      "loss_bound": 9.032300224047798,
+      "sd_diff": 44.88499121538242,
+      "mde80": 12.383418878505752,
+      "p": 0.6845315468453155,
+      "wins_losses_ties": [
+       14,
+       18,
+       71
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "R6",
+    "contrast": "F-bio \u2212 B-bio",
+    "what": "regular shape with k-means placement vs reference",
+    "runs": [
+     "results/part3/biology_hy-f_n103_Qwen_Qwen3.5-4B_HYF",
+     "results/part3/biology_hy-b_n103_Qwen_Qwen3.5-4B_HYB"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": -5.937618794046883,
+      "ci95": [
+       -11.598321069424694,
+       -0.27382352572849056
+      ],
+      "ci90": [
+       -10.70757348897914,
+       -1.1478601846008984
+      ],
+      "loss_bound": 10.70757348897914,
+      "sd_diff": 29.230756524211447,
+      "mde80": 8.06453766333529,
+      "p": 0.039996000399960006,
+      "wins_losses_ties": [
+       24,
+       40,
+       39
+      ],
+      "p_holm": 0.12038796120387961,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -10.92523442038005,
+      "ci95": [
+       -18.282435067629244,
+       -3.737864077669903
+      ],
+      "ci90": [
+       -17.141606505684173,
+       -4.819371836362129
+      ],
+      "loss_bound": 17.141606505684173,
+      "sd_diff": 38.365619603024946,
+      "mde80": 10.584775115536837,
+      "p": 0.003999600039996,
+      "wins_losses_ties": [
+       8,
+       20,
+       75
+      ],
+      "p_holm": 0.011998800119988001,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "R6",
+    "contrast": "B-bio \u2212 HY",
+    "what": "upper descriptions: Qwen3.5-4B vs released",
+    "runs": [
+     "results/part3/biology_hy-b_n103_Qwen_Qwen3.5-4B_HYB",
+     "results/part3/biology_hybrid_n103_Qwen_Qwen3.5-4B_HY"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": -3.5037424244527915,
+      "ci95": [
+       -8.097567161462164,
+       0.935481089848528
+      ],
+      "ci90": [
+       -7.346910125480374,
+       0.19497633902814623
+      ],
+      "loss_bound": 7.346910125480374,
+      "sd_diff": 23.492093123889564,
+      "mde80": 6.4812852048925285,
+      "p": 0.1334866513348665,
+      "wins_losses_ties": [
+       24,
+       32,
+       47
+      ],
+      "p_holm": 0.266973302669733,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -0.8982001930392319,
+      "ci95": [
+       -7.184466019417476,
+       5.048266905126894
+      ],
+      "ci90": [
+       -6.0926446374836765,
+       4.101799806960768
+      ],
+      "loss_bound": 6.0926446374836765,
+      "sd_diff": 31.713574054590104,
+      "mde80": 8.749527648741354,
+      "p": 0.7802219778022198,
+      "wins_losses_ties": [
+       14,
+       12,
+       77
+      ],
+      "p_holm": 1.0,
+      "label": "no difference, bounded"
+     }
+    }
+   }
+  ],
+  "R6_complete": true,
+  "E6": [
+   {
+    "family": "E6",
+    "contrast": "biology G-cen-bio \u2212 B-bio (desc)",
+    "what": "embedding walker, round-6 tree vs reference",
+    "runs": [
+     "results/round6/walker_biology_hy-gcen_desc.json",
+     "results/round6/walker_biology_hy-b_desc.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": -4.634541264205817,
+      "ci95": [
+       -9.070944825066526,
+       -0.42385445183051246
+      ],
+      "ci90": [
+       -8.363123850314022,
+       -1.0304594514508132
+      ],
+      "loss_bound": 8.363123850314022,
+      "sd_diff": 22.57826771391694,
+      "mde80": 6.229167904051104,
+      "p": 0.03569643035696431,
+      "wins_losses_ties": [
+       16,
+       26,
+       61
+      ],
+      "p_holm": 0.14278572142785723,
+      "label": "suggestive"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -14.568937279719087,
+      "ci95": [
+       -22.918451842825885,
+       -6.251639414069155
+      ],
+      "ci90": [
+       -21.559477483851524,
+       -7.622708750966293
+      ],
+      "loss_bound": 21.559477483851524,
+      "sd_diff": 43.10072362680212,
+      "mde80": 11.891153371875577,
+      "p": 0.0005999400059994001,
+      "wins_losses_ties": [
+       10,
+       32,
+       61
+      ],
+      "p_holm": 0.0023997600239976003,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E6",
+    "contrast": "biology G-cen-bio \u2212 B-bio (centroid)",
+    "what": "embedding walker, round-6 tree vs reference",
+    "runs": [
+     "results/round6/walker_biology_hy-gcen_centroid.json",
+     "results/round6/walker_biology_hy-b_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": 1.9553871987841231,
+      "ci95": [
+       -1.646096880092988,
+       5.61269412026144
+      ],
+      "ci90": [
+       -1.056909173859761,
+       4.984446973435704
+      ],
+      "loss_bound": 1.056909173859761,
+      "sd_diff": 18.84295974668729,
+      "mde80": 5.198625579191021,
+      "p": 0.3093690630936906,
+      "wins_losses_ties": [
+       18,
+       15,
+       70
+      ],
+      "p_holm": 0.9281071892810718,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -3.035454581187846,
+      "ci95": [
+       -11.12127897226262,
+       4.7566379073149605
+      ],
+      "ci90": [
+       -9.87264651546716,
+       3.6126462534229495
+      ],
+      "loss_bound": 9.87264651546716,
+      "sd_diff": 41.98963321351898,
+      "mde80": 11.584612195704823,
+      "p": 0.47435256474352566,
+      "wins_losses_ties": [
+       14,
+       19,
+       70
+      ],
+      "p_holm": 0.47435256474352566,
+      "label": "no difference, bounded"
+     }
+    }
+   },
+   {
+    "family": "E6",
+    "contrast": "biology R-bio \u2212 B-bio (desc)",
+    "what": "embedding walker, round-6 tree vs reference",
+    "runs": [
+     "results/round6/walker_biology_hy-r_desc.json",
+     "results/round6/walker_biology_hy-b_desc.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": -12.688292973828291,
+      "ci95": [
+       -17.905963585284933,
+       -7.872237521332597
+      ],
+      "ci90": [
+       -17.01138122586359,
+       -8.573629409608252
+      ],
+      "loss_bound": 17.01138122586359,
+      "sd_diff": 26.004095925468178,
+      "mde80": 7.174327178915847,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       8,
+       32,
+       63
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -36.00657730959213,
+      "ci95": [
+       -44.97018919591736,
+       -26.76943876681996
+      ],
+      "ci90": [
+       -43.48394324122479,
+       -28.3519220942573
+      ],
+      "loss_bound": 43.48394324122479,
+      "sd_diff": 46.8525286390612,
+      "mde80": 12.926247102747453,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       4,
+       52,
+       47
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E6",
+    "contrast": "biology R-bio \u2212 B-bio (centroid)",
+    "what": "embedding walker, round-6 tree vs reference",
+    "runs": [
+     "results/round6/walker_biology_hy-r_centroid.json",
+     "results/round6/walker_biology_hy-b_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": -7.423239959443549,
+      "ci95": [
+       -11.986884099547286,
+       -3.1783074549341226
+      ],
+      "ci90": [
+       -11.28212338186844,
+       -3.771036467279391
+      ],
+      "loss_bound": 11.28212338186844,
+      "sd_diff": 22.98141911639557,
+      "mde80": 6.340394230561757,
+      "p": 0.0010998900109989002,
+      "wins_losses_ties": [
+       8,
+       24,
+       71
+      ],
+      "p_holm": 0.0054994500549945015,
+      "label": "established"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -29.26273862400587,
+      "ci95": [
+       -37.72507468259895,
+       -20.961654743655256
+      ],
+      "ci90": [
+       -36.39812048792631,
+       -22.245686097244608
+      ],
+      "loss_bound": 36.39812048792631,
+      "sd_diff": 43.93712031771034,
+      "mde80": 12.121908693234824,
+      "p": 9.999000099990002e-05,
+      "wins_losses_ties": [
+       3,
+       43,
+       57
+      ],
+      "p_holm": 0.0005999400059994001,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E6",
+    "contrast": "biology F-bio \u2212 B-bio (desc)",
+    "what": "embedding walker, round-6 tree vs reference",
+    "runs": [
+     "results/round6/walker_biology_hy-f_desc.json",
+     "results/round6/walker_biology_hy-b_desc.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": 0.66576459338724,
+      "ci95": [
+       -1.6620281259174792,
+       3.0577560328313824
+      ],
+      "ci90": [
+       -1.2976418136987184,
+       2.663220045163476
+      ],
+      "loss_bound": 1.2976418136987184,
+      "sd_diff": 12.249488964742621,
+      "mde80": 3.3795384334631695,
+      "p": 0.5854414558544145,
+      "wins_losses_ties": [
+       21,
+       14,
+       68
+      ],
+      "p_holm": 0.9281071892810718,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -10.259751320047691,
+      "ci95": [
+       -17.525996423096576,
+       -3.1067961165048543
+      ],
+      "ci90": [
+       -16.360117526826777,
+       -4.257324135581673
+      ],
+      "loss_bound": 16.360117526826777,
+      "sd_diff": 37.125466321632715,
+      "mde80": 10.242626501017998,
+      "p": 0.0058994100589941,
+      "wins_losses_ties": [
+       8,
+       25,
+       70
+      ],
+      "p_holm": 0.0176982301769823,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "E6",
+    "contrast": "biology F-bio \u2212 B-bio (centroid)",
+    "what": "embedding walker, round-6 tree vs reference",
+    "runs": [
+     "results/round6/walker_biology_hy-f_centroid.json",
+     "results/round6/walker_biology_hy-b_centroid.json"
+    ],
+    "by_metric": {
+     "nDCG@10": {
+      "n": 103,
+      "diff": 1.420216135155296,
+      "ci95": [
+       -1.4525068111693296,
+       4.54547694682782
+      ],
+      "ci90": [
+       -1.0444442679995818,
+       4.028370692803671
+      ],
+      "loss_bound": 1.0444442679995818,
+      "sd_diff": 15.692569939972875,
+      "mde80": 4.329457611218924,
+      "p": 0.3768623137686231,
+      "wins_losses_ties": [
+       13,
+       12,
+       78
+      ],
+      "p_holm": 0.9281071892810718,
+      "label": "no difference, bounded"
+     },
+     "Recall@100": {
+      "n": 103,
+      "diff": -6.173368447257053,
+      "ci95": [
+       -14.499846049028474,
+       1.826818259240333
+      ],
+      "ci90": [
+       -13.115446850883744,
+       0.5687276443535856
+      ],
+      "loss_bound": 13.115446850883744,
+      "sd_diff": 42.212442034057965,
+      "mde80": 11.646083410911713,
+      "p": 0.14488551144885511,
+      "wins_losses_ties": [
+       11,
+       23,
+       69
+      ],
+      "p_holm": 0.28977102289771023,
+      "label": "no difference, bounded"
+     }
+    }
+   }
+  ],
+  "W6": [
+   {
+    "family": "W6",
+    "contrast": "G-cen-bio \u2212 B-bio: queries with a wrong turn at depth 1",
+    "what": "exact McNemar test",
+    "runs": [
+     "results/part3/biology_hy-gcen_n103_Qwen_Qwen3.5-4B_HYG",
+     "results/part3/biology_hy-b_n103_Qwen_Qwen3.5-4B_HYB"
+    ],
+    "by_metric": {
+     "wrong turns at depth 1": {
+      "n": 103,
+      "diff": -1,
+      "count_tree": 4,
+      "count_B": 5,
+      "discordant": [
+       3,
+       4
+      ],
+      "p": 1.0,
+      "excess_ci90_queries": [
+       -5.0,
+       3.0
+      ],
+      "excess_bound_queries": 3.0,
+      "p_holm": 1.0,
+      "label": "no difference, bounded (excess > 3.0 of 103 queries ruled out)"
+     }
+    }
+   },
+   {
+    "family": "W6",
+    "contrast": "R-bio \u2212 B-bio: queries with a wrong turn at depth 1",
+    "what": "exact McNemar test",
+    "runs": [
+     "results/part3/biology_hy-r_n103_Qwen_Qwen3.5-4B_HYR",
+     "results/part3/biology_hy-b_n103_Qwen_Qwen3.5-4B_HYB"
+    ],
+    "by_metric": {
+     "wrong turns at depth 1": {
+      "n": 103,
+      "diff": 24,
+      "count_tree": 29,
+      "count_B": 5,
+      "discordant": [
+       28,
+       4
+      ],
+      "p": 1.9301194697618484e-05,
+      "excess_ci90_queries": [
+       15.999999999999998,
+       33.0
+      ],
+      "excess_bound_queries": 33.0,
+      "p_holm": 5.7903584092855453e-05,
+      "label": "established"
+     }
+    }
+   },
+   {
+    "family": "W6",
+    "contrast": "F-bio \u2212 B-bio: queries with a wrong turn at depth 1",
+    "what": "exact McNemar test",
+    "runs": [
+     "results/part3/biology_hy-f_n103_Qwen_Qwen3.5-4B_HYF",
+     "results/part3/biology_hy-b_n103_Qwen_Qwen3.5-4B_HYB"
+    ],
+    "by_metric": {
+     "wrong turns at depth 1": {
+      "n": 103,
+      "diff": -2,
+      "count_tree": 3,
+      "count_B": 5,
+      "discordant": [
+       2,
+       4
+      ],
+      "p": 0.6875,
+      "excess_ci90_queries": [
+       -6.0,
+       1.9999999999999998
+      ],
+      "excess_bound_queries": 1.9999999999999998,
+      "p_holm": 1.0,
+      "label": "no difference, bounded (excess > 2.0 of 103 queries ruled out)"
+     }
+    }
+   }
+  ]
+ },
+ "definition": "Evidence grading for every finding of the study (CPU only, no new runs). Writes results/robustness/ and two figures.\n\nEvery comparison is a per-query difference d (first \u2212 second) at iteration 20 unless stated. For each comparison and metric:\n  95% / 90% CI  : bootstrap over queries (numpy default_rng(0), 10,000 resamples; the same resamples as common.paired_diff);\n  p             : two-sided paired sign-flip permutation test of mean(d) = 0 (10,000 flips, default_rng(0), p = (1 + #extreme) / 10,001);\n                  wrong turns: exact McNemar (binomial on discordant queries); comparisons with a published number: one-sample bootstrap;\n  p Holm        : Holm step-down over the comparison's family (below), separately per metric;\n  loss bound L  : -(lower limit of the 90% CI), i.e. a loss larger than L is ruled out by a one-sided test at 5% (non-inferiority).\nLabels (fixed rules, applied per metric):\n  established            : p Holm < 0.05 in the family;\n  suggestive             : not established, but the 95% CI or the 90% CI excludes 0; or the analysis is post hoc / exploratory\n                           (per-iteration analyses, the B-description check, pooled estimates);\n  no difference, bounded : otherwise (90% CI includes 0); reported with L.\nFamilies (fixed before grading; every inferential finding in STUDY_REPORT.md and report_pack/claims.md belongs to exactly one):\n  L  ThT, LLM walker, iteration 20: the 25 contrasts of rounds 2-5 (12 trees \u2212 B, 2 seed checks, C \u2212 A, D \u2212 A, the round-3 2\u00d72\n     effects and C5 \u2212 C, and the 5 targeted contrasts of rounds 4-5);\n  E  embedding walkers, iteration 20: 21 contrasts (real \u2212 placebo, desc \u2212 centroid on ThT, released pairs, rounds 2 and 5);\n  P  released trees on biology/robotics, LLM walker, all queries: bottom-up \u2212 hybrid and hybrid seed 1 \u2212 seed 0 (4);\n  Q  our all-query LLM means vs the paper's Table 2 Qwen3.5-4B values (biology 53.3, robotics 31.8): 6 one-sample tests;\n  W  ThT wrong turns at depth 1, each k-means/random/description-placed tree vs B: 7 exact McNemar tests;\n  X  LLM walker on the released tree vs flat dense and BM25, all queries, 3 subsets (6);\n  R6 round 6, biology, LLM walker: 6 contrasts (once the runs exist);\n  E6, W6 round 6, biology: embedding walkers vs B-bio (6) and first-level wrong turns vs B-bio (3), declared with round 6.\nOutputs: results/robustness/{evidence.json, tht_contrasts.json, tht_contrasts.md, families.md, by_iteration_vs_B.json,\nby_iteration_vs_B.md, b_caveat.md, iteration_curves.json}, figs/iteration_curves_tht.png, figs/b_caveat_by_iteration.png.",
+ "b_caveat": {
+  "llm": {
+   "A": [
+    {
+     "n": 76,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "loss_bound": 0.0,
+     "sd_diff": 0.0,
+     "mde80": 0.0,
+     "p": 1.0,
+     "wins_losses_ties": [
+      0,
+      0,
+      76
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "loss_bound": 0.0,
+     "sd_diff": 0.0,
+     "mde80": 0.0,
+     "p": 1.0,
+     "wins_losses_ties": [
+      0,
+      0,
+      76
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 1.1446248779946449,
+     "ci95": [
+      0.12365074271752324,
+      2.571015483485118
+     ],
+     "ci90": [
+      0.2473014854350465,
+      2.303061754831063
+     ],
+     "loss_bound": 0.0,
+     "sd_diff": 5.526943669943359,
+     "mde80": 1.775154973341836,
+     "p": 0.12438756124387561,
+     "wins_losses_ties": [
+      4,
+      0,
+      72
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -1.549350713024077,
+     "ci95": [
+      -6.37532603171905,
+      3.4275384183699438
+     ],
+     "ci90": [
+      -5.613939488251851,
+      2.649600466400227
+     ],
+     "loss_bound": 5.613939488251851,
+     "sd_diff": 21.904653602977888,
+     "mde80": 7.035381054110663,
+     "p": 0.5548445155484452,
+     "wins_losses_ties": [
+      12,
+      16,
+      48
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -0.36112617291980453,
+     "ci95": [
+      -5.952718884514689,
+      5.380201973869129
+     ],
+     "ci90": [
+      -5.136618921967748,
+      4.4906809835698125
+     ],
+     "loss_bound": 5.136618921967748,
+     "sd_diff": 25.716668769372724,
+     "mde80": 8.25973181380452,
+     "p": 0.9059094090590941,
+     "wins_losses_ties": [
+      13,
+      16,
+      47
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -1.4379354420051949,
+     "ci95": [
+      -7.295938837954393,
+      4.534605254857557
+     ],
+     "ci90": [
+      -6.404146080449741,
+      3.5963093364979133
+     ],
+     "loss_bound": 6.404146080449741,
+     "sd_diff": 26.466737031224774,
+     "mde80": 8.500640258848646,
+     "p": 0.6502349765023497,
+     "wins_losses_ties": [
+      12,
+      18,
+      46
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -1.747572524485828,
+     "ci95": [
+      -7.216767451333787,
+      3.977264281821387
+     ],
+     "ci90": [
+      -6.278743567624882,
+      3.0108588600398436
+     ],
+     "loss_bound": 6.278743567624882,
+     "sd_diff": 25.241598023086393,
+     "mde80": 8.107147628344919,
+     "p": 0.5622437756224378,
+     "wins_losses_ties": [
+      13,
+      18,
+      45
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -3.7617598845130247,
+     "ci95": [
+      -8.62532869810476,
+      1.3127331752043336
+     ],
+     "ci90": [
+      -7.888200080254971,
+      0.47828020329214016
+     ],
+     "loss_bound": 7.888200080254971,
+     "sd_diff": 22.594548744318452,
+     "mde80": 7.2569629743127955,
+     "p": 0.1598840115988401,
+     "wins_losses_ties": [
+      11,
+      22,
+      43
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -3.1438230426815825,
+     "ci95": [
+      -7.814220618112458,
+      1.7280566330950524
+     ],
+     "ci90": [
+      -7.085912182991618,
+      0.916792956656131
+     ],
+     "loss_bound": 7.085912182991618,
+     "sd_diff": 21.549958497897286,
+     "mde80": 6.921459361145355,
+     "p": 0.22247775222477753,
+     "wins_losses_ties": [
+      10,
+      20,
+      46
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -4.986561680670834,
+     "ci95": [
+      -9.591647832831567,
+      -0.7729266557087144
+     ],
+     "ci90": [
+      -8.811406455241865,
+      -1.4152617359025748
+     ],
+     "loss_bound": 8.811406455241865,
+     "sd_diff": 20.064801993177735,
+     "mde80": 6.444453783925331,
+     "p": 0.030296970302969704,
+     "wins_losses_ties": [
+      12,
+      16,
+      48
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -4.376074825525457,
+     "ci95": [
+      -8.96316141556366,
+      -0.12145618732660651
+     ],
+     "ci90": [
+      -8.168188086308904,
+      -0.7620371344497003
+     ],
+     "loss_bound": 8.168188086308904,
+     "sd_diff": 20.083572240382292,
+     "mde80": 6.450482449977644,
+     "p": 0.061493850614938506,
+     "wins_losses_ties": [
+      13,
+      17,
+      46
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.1508868897663227,
+     "ci95": [
+      -6.764239277343549,
+      2.263969102931265
+     ],
+     "ci90": [
+      -6.044024776763701,
+      1.5735818058122137
+     ],
+     "loss_bound": 6.044024776763701,
+     "sd_diff": 20.578390525560177,
+     "mde80": 6.609409190014963,
+     "p": 0.3822617738226177,
+     "wins_losses_ties": [
+      18,
+      13,
+      45
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.386155857066163,
+     "ci95": [
+      -6.98923908255828,
+      1.9743589367028378
+     ],
+     "ci90": [
+      -6.254667976329347,
+      1.2582816454967385
+     ],
+     "loss_bound": 6.254667976329347,
+     "sd_diff": 20.399958628043667,
+     "mde80": 6.552100071414429,
+     "p": 0.3250674932506749,
+     "wins_losses_ties": [
+      17,
+      14,
+      45
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.047145298048851,
+     "ci95": [
+      -6.801419322021909,
+      2.5431781651711414
+     ],
+     "ci90": [
+      -6.042592137073567,
+      1.8184602471685796
+     ],
+     "loss_bound": 6.042592137073567,
+     "sd_diff": 21.22887146330438,
+     "mde80": 6.8183319763969195,
+     "p": 0.4183581641835816,
+     "wins_losses_ties": [
+      15,
+      14,
+      47
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -0.017283970516420805,
+     "ci95": [
+      -5.4284985389232805,
+      5.528643942423167
+     ],
+     "ci90": [
+      -4.568482248969438,
+      4.6083017094442615
+     ],
+     "loss_bound": 4.568482248969438,
+     "sd_diff": 24.672146849090268,
+     "mde80": 7.924250145764835,
+     "p": 0.9949005099490051,
+     "wins_losses_ties": [
+      16,
+      15,
+      45
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -0.31622963482110295,
+     "ci95": [
+      -5.337750607711385,
+      4.604824474699064
+     ],
+     "ci90": [
+      -4.527772908998998,
+      3.8173038885477215
+     ],
+     "loss_bound": 4.527772908998998,
+     "sd_diff": 22.56237607665544,
+     "mde80": 7.246629691685318,
+     "p": 0.9081091890810918,
+     "wins_losses_ties": [
+      18,
+      13,
+      45
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -0.7114370446428624,
+     "ci95": [
+      -5.599648472666167,
+      3.885373272801544
+     ],
+     "ci90": [
+      -4.734582323941,
+      3.1298105132226817
+     ],
+     "loss_bound": 4.734582323941,
+     "sd_diff": 21.386483160261275,
+     "mde80": 6.868954020770451,
+     "p": 0.7841215878412159,
+     "wins_losses_ties": [
+      16,
+      12,
+      48
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -1.0357019908965557,
+     "ci95": [
+      -6.07636394592904,
+      3.6843318172374944
+     ],
+     "ci90": [
+      -5.18051387881398,
+      2.9272147497967955
+     ],
+     "loss_bound": 5.18051387881398,
+     "sd_diff": 21.865974224052945,
+     "mde80": 7.02295793276825,
+     "p": 0.6938306169383062,
+     "wins_losses_ties": [
+      18,
+      13,
+      45
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -1.6352216620213476,
+     "ci95": [
+      -6.706028571970571,
+      3.221022373769339
+     ],
+     "ci90": [
+      -5.88722931404264,
+      2.5045291219548877
+     ],
+     "loss_bound": 5.88722931404264,
+     "sd_diff": 22.483839467006916,
+     "mde80": 7.221405144171808,
+     "p": 0.5476452354764524,
+     "wins_losses_ties": [
+      16,
+      15,
+      45
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -1.7124047601273389,
+     "ci95": [
+      -6.618317841649277,
+      2.912226703854398
+     ],
+     "ci90": [
+      -5.787914375680472,
+      2.223938956085171
+     ],
+     "loss_bound": 5.787914375680472,
+     "sd_diff": 21.60059757195623,
+     "mde80": 6.937723721618217,
+     "p": 0.5131486851314868,
+     "wins_losses_ties": [
+      15,
+      15,
+      46
+     ]
+    }
+   ],
+   "A2": [
+    {
+     "n": 76,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "loss_bound": 0.0,
+     "sd_diff": 0.0,
+     "mde80": 0.0,
+     "p": 1.0,
+     "wins_losses_ties": [
+      0,
+      0,
+      76
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "loss_bound": 0.0,
+     "sd_diff": 0.0,
+     "mde80": 0.0,
+     "p": 1.0,
+     "wins_losses_ties": [
+      0,
+      0,
+      76
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -0.05492284661343782,
+     "ci95": [
+      -1.5580217753742012,
+      1.5409738815477698
+     ],
+     "ci90": [
+      -1.3201302715097427,
+      1.210284578282867
+     ],
+     "loss_bound": 1.3201302715097427,
+     "sd_diff": 6.819291314648244,
+     "mde80": 2.1902338099980447,
+     "p": 1.0,
+     "wins_losses_ties": [
+      2,
+      2,
+      72
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 1.0695524108238252,
+     "ci95": [
+      -3.3982253737784403,
+      5.974990354265311
+     ],
+     "ci90": [
+      -2.741427367710523,
+      5.140297950914053
+     ],
+     "loss_bound": 2.741427367710523,
+     "sd_diff": 21.122589364292228,
+     "mde80": 6.784196076357873,
+     "p": 0.6658334166583342,
+     "wins_losses_ties": [
+      16,
+      12,
+      48
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 2.4657274218589187,
+     "ci95": [
+      -3.5377854748446262,
+      8.604725136983102
+     ],
+     "ci90": [
+      -2.576015984857128,
+      7.654784177951271
+     ],
+     "loss_bound": 2.576015984857128,
+     "sd_diff": 27.16549953905882,
+     "mde80": 8.72507021779902,
+     "p": 0.43575642435756423,
+     "wins_losses_ties": [
+      19,
+      12,
+      45
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 1.8907607648017977,
+     "ci95": [
+      -4.568947301234956,
+      8.368855534990953
+     ],
+     "ci90": [
+      -3.585662440701156,
+      7.351132464630088
+     ],
+     "loss_bound": 3.585662440701156,
+     "sd_diff": 29.088932838768883,
+     "mde80": 9.342842424604704,
+     "p": 0.5747425257474252,
+     "wins_losses_ties": [
+      18,
+      18,
+      40
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 1.1632428046362666,
+     "ci95": [
+      -4.3701653223999815,
+      6.646689339024073
+     ],
+     "ci90": [
+      -3.5408532729189157,
+      5.7713586337011
+     ],
+     "loss_bound": 3.5408532729189157,
+     "sd_diff": 24.949941346849137,
+     "mde80": 8.013472745760811,
+     "p": 0.6903309669033096,
+     "wins_losses_ties": [
+      18,
+      14,
+      44
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -1.1875521181564934,
+     "ci95": [
+      -5.97376992931816,
+      3.425084865569536
+     ],
+     "ci90": [
+      -5.201661465150425,
+      2.670788725759031
+     ],
+     "loss_bound": 5.201661465150425,
+     "sd_diff": 21.08310876918875,
+     "mde80": 6.771515618778838,
+     "p": 0.6211378862113789,
+     "wins_losses_ties": [
+      16,
+      15,
+      45
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -0.6740058320443374,
+     "ci95": [
+      -4.972196419763406,
+      3.5421699176209582
+     ],
+     "ci90": [
+      -4.3175361180627965,
+      2.852110222187682
+     ],
+     "loss_bound": 4.3175361180627965,
+     "sd_diff": 19.2956798506584,
+     "mde80": 6.19742557485829,
+     "p": 0.7645235476452354,
+     "wins_losses_ties": [
+      14,
+      15,
+      47
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.5493749216844193,
+     "ci95": [
+      -6.707892502071143,
+      1.4375460369820892
+     ],
+     "ci90": [
+      -6.01789195832226,
+      0.8828368698515496
+     ],
+     "loss_bound": 6.01789195832226,
+     "sd_diff": 18.40593181757843,
+     "mde80": 5.911654497701789,
+     "p": 0.23647635236476353,
+     "wins_losses_ties": [
+      11,
+      16,
+      49
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.12682215215863,
+     "ci95": [
+      -6.324800003319645,
+      1.89920262024539
+     ],
+     "ci90": [
+      -5.546490752070805,
+      1.2531987654507628
+     ],
+     "loss_bound": 5.546490752070805,
+     "sd_diff": 18.2845800706669,
+     "mde80": 5.872678497597932,
+     "p": 0.32066793320667936,
+     "wins_losses_ties": [
+      11,
+      14,
+      51
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.4255442664835445,
+     "ci95": [
+      -6.452445159189952,
+      1.4910937912498388
+     ],
+     "ci90": [
+      -5.801564001605061,
+      0.9007217715296443
+     ],
+     "loss_bound": 5.801564001605061,
+     "sd_diff": 17.798216464970633,
+     "mde80": 5.716467248657694,
+     "p": 0.24437556244375563,
+     "wins_losses_ties": [
+      12,
+      15,
+      49
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -3.933551526398376,
+     "ci95": [
+      -7.987460498393093,
+      -0.0432054632487249
+     ],
+     "ci90": [
+      -7.313267121497917,
+      -0.6843080322963833
+     ],
+     "loss_bound": 7.313267121497917,
+     "sd_diff": 17.723176752861686,
+     "mde80": 5.69236584178562,
+     "p": 0.058894110588941104,
+     "wins_losses_ties": [
+      12,
+      16,
+      48
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.8075994556276376,
+     "ci95": [
+      -6.7036992197319565,
+      1.0092846109478415
+     ],
+     "ci90": [
+      -6.06606174419236,
+      0.43181877058978885
+     ],
+     "loss_bound": 6.06606174419236,
+     "sd_diff": 17.26873759651707,
+     "mde80": 5.546408152212373,
+     "p": 0.1663833616638336,
+     "wins_losses_ties": [
+      15,
+      15,
+      46
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -1.532853947139677,
+     "ci95": [
+      -5.673967170691988,
+      2.4447354815655857
+     ],
+     "ci90": [
+      -4.966613981638755,
+      1.8386274953154254
+     ],
+     "loss_bound": 4.966613981638755,
+     "sd_diff": 18.225397847203777,
+     "mde80": 5.853670231078895,
+     "p": 0.46855314468553144,
+     "wins_losses_ties": [
+      16,
+      13,
+      47
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -1.1268517702590957,
+     "ci95": [
+      -5.022587937619024,
+      2.789979104100419
+     ],
+     "ci90": [
+      -4.442111649948979,
+      2.1803800342714217
+     ],
+     "loss_bound": 4.442111649948979,
+     "sd_diff": 17.723476095032094,
+     "mde80": 5.692461985110803,
+     "p": 0.5780421957804219,
+     "wins_losses_ties": [
+      17,
+      14,
+      45
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 0.11455304398079538,
+     "ci95": [
+      -3.485544944328258,
+      3.6352531305415883
+     ],
+     "ci90": [
+      -2.8908081890203574,
+      3.0897000849451146
+     ],
+     "loss_bound": 2.8908081890203574,
+     "sd_diff": 15.951727772621616,
+     "mde80": 5.123408266843173,
+     "p": 0.9508049195080492,
+     "wins_losses_ties": [
+      17,
+      12,
+      47
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 0.4414264185324158,
+     "ci95": [
+      -3.55250946687598,
+      4.2752565329122865
+     ],
+     "ci90": [
+      -2.848856126526645,
+      3.6806788039050535
+     ],
+     "loss_bound": 2.848856126526645,
+     "sd_diff": 17.676428976492815,
+     "mde80": 5.677351296194146,
+     "p": 0.8314168583141686,
+     "wins_losses_ties": [
+      19,
+      13,
+      44
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -0.6516968507816941,
+     "ci95": [
+      -4.60903766463805,
+      3.1804111753354403
+     ],
+     "ci90": [
+      -3.956857326756112,
+      2.603072939019477
+     ],
+     "loss_bound": 3.956857326756112,
+     "sd_diff": 17.62731211194879,
+     "mde80": 5.661575842059443,
+     "p": 0.7466253374662534,
+     "wins_losses_ties": [
+      17,
+      14,
+      45
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -0.7890783752155541,
+     "ci95": [
+      -4.732367231473241,
+      3.0471235552245695
+     ],
+     "ci90": [
+      -4.062367420081045,
+      2.490649336990356
+     ],
+     "loss_bound": 4.062367420081045,
+     "sd_diff": 17.626010723000334,
+     "mde80": 5.661157859318516,
+     "p": 0.6930306969303069,
+     "wins_losses_ties": [
+      17,
+      14,
+      45
+     ]
+    }
+   ],
+   "D": [
+    {
+     "n": 76,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "loss_bound": 0.0,
+     "sd_diff": 0.0,
+     "mde80": 0.0,
+     "p": 1.0,
+     "wins_losses_ties": [
+      0,
+      0,
+      76
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "loss_bound": 0.0,
+     "sd_diff": 0.0,
+     "mde80": 0.0,
+     "p": 1.0,
+     "wins_losses_ties": [
+      0,
+      0,
+      76
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -0.678480770450764,
+     "ci95": [
+      -4.089648397414776,
+      1.8064788446262285
+     ],
+     "ci90": [
+      -3.4337104605367084,
+      1.4168973828290377
+     ],
+     "loss_bound": 3.4337104605367084,
+     "sd_diff": 13.050721084332995,
+     "mde80": 4.191657057143174,
+     "p": 0.8708129187081292,
+     "wins_losses_ties": [
+      2,
+      2,
+      72
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 0.36172950867183556,
+     "ci95": [
+      -4.17187987275513,
+      5.380901382378526
+     ],
+     "ci90": [
+      -3.49605779230593,
+      4.556358931394717
+     ],
+     "loss_bound": 3.49605779230593,
+     "sd_diff": 21.60889940998333,
+     "mde80": 6.940390122787064,
+     "p": 0.8842115788421158,
+     "wins_losses_ties": [
+      12,
+      14,
+      50
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 1.3355478496220083,
+     "ci95": [
+      -4.485454402086604,
+      7.385276451488554
+     ],
+     "ci90": [
+      -3.5566463717436347,
+      6.347601161590753
+     ],
+     "loss_bound": 3.5566463717436347,
+     "sd_diff": 26.79539235849764,
+     "mde80": 8.60619844318413,
+     "p": 0.6746325367463254,
+     "wins_losses_ties": [
+      14,
+      14,
+      48
+     ]
+    },
+    {
+     "n": 76,
+     "diff": 0.14371652333596832,
+     "ci95": [
+      -5.794265865905908,
+      6.22143439892004
+     ],
+     "ci90": [
+      -4.887208749497495,
+      5.213670910355581
+     ],
+     "loss_bound": 4.887208749497495,
+     "sd_diff": 27.03147381489212,
+     "mde80": 8.682023563984888,
+     "p": 0.9645035496450355,
+     "wins_losses_ties": [
+      17,
+      16,
+      43
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.4482385958583506,
+     "ci95": [
+      -7.966375742921875,
+      3.090280413077596
+     ],
+     "ci90": [
+      -7.140330434271562,
+      2.2007449894926285
+     ],
+     "loss_bound": 7.140330434271562,
+     "sd_diff": 25.134578023115854,
+     "mde80": 8.072774727780022,
+     "p": 0.41745825417458254,
+     "wins_losses_ties": [
+      13,
+      16,
+      47
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -5.001775620385125,
+     "ci95": [
+      -10.244220490558574,
+      -0.034982572447753706
+     ],
+     "ci90": [
+      -9.429009883079123,
+      -0.7964127816265221
+     ],
+     "loss_bound": 9.429009883079123,
+     "sd_diff": 23.110601390045854,
+     "mde80": 7.422709809322351,
+     "p": 0.06479352064793521,
+     "wins_losses_ties": [
+      9,
+      19,
+      48
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.6806792799867893,
+     "ci95": [
+      -7.566337213748627,
+      1.845424058607693
+     ],
+     "ci90": [
+      -6.743951522024435,
+      1.1522383663136462
+     ],
+     "loss_bound": 6.743951522024435,
+     "sd_diff": 21.09782889873197,
+     "mde80": 6.776243459829396,
+     "p": 0.28287171282871715,
+     "wins_losses_ties": [
+      11,
+      16,
+      49
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -3.559550781620506,
+     "ci95": [
+      -8.491655806374963,
+      0.686966196905825
+     ],
+     "ci90": [
+      -7.6612270294945555,
+      0.08505941938280592
+     ],
+     "loss_bound": 7.6612270294945555,
+     "sd_diff": 20.679852609522726,
+     "mde80": 6.641996987848191,
+     "p": 0.14578542145785423,
+     "wins_losses_ties": [
+      13,
+      15,
+      48
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.774448847707023,
+     "ci95": [
+      -7.697998662442119,
+      1.563543083416596
+     ],
+     "ci90": [
+      -6.919357179359032,
+      0.934728145861266
+     ],
+     "loss_bound": 6.919357179359032,
+     "sd_diff": 20.965472391091414,
+     "mde80": 6.733732928363332,
+     "p": 0.261973802619738,
+     "wins_losses_ties": [
+      17,
+      15,
+      44
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.5357145790190376,
+     "ci95": [
+      -7.332780606102143,
+      1.6166843185621906
+     ],
+     "ci90": [
+      -6.471036094890819,
+      0.9922202924721517
+     ],
+     "loss_bound": 6.471036094890819,
+     "sd_diff": 19.900263779848025,
+     "mde80": 6.391607066980231,
+     "p": 0.2763723627637236,
+     "wins_losses_ties": [
+      15,
+      13,
+      48
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.698653160652755,
+     "ci95": [
+      -7.299970981286964,
+      1.3263482521390473
+     ],
+     "ci90": [
+      -6.5093721030240745,
+      0.7284112697204688
+     ],
+     "loss_bound": 6.5093721030240745,
+     "sd_diff": 19.416632122341554,
+     "mde80": 6.236273270698394,
+     "p": 0.2415758424157584,
+     "wins_losses_ties": [
+      15,
+      13,
+      48
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.7237044765751377,
+     "ci95": [
+      -7.038592153195118,
+      1.1925110718652583
+     ],
+     "ci90": [
+      -6.334879672786637,
+      0.5982474716215
+     ],
+     "loss_bound": 6.334879672786637,
+     "sd_diff": 18.635979159680403,
+     "mde80": 5.985541569440403,
+     "p": 0.21697830216978303,
+     "wins_losses_ties": [
+      16,
+      13,
+      47
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.5448217809386664,
+     "ci95": [
+      -6.687428272824066,
+      1.171151780925374
+     ],
+     "ci90": [
+      -5.93585765109394,
+      0.6515181605532779
+     ],
+     "loss_bound": 5.93585765109394,
+     "sd_diff": 17.80843683155383,
+     "mde80": 5.719749846717849,
+     "p": 0.22127787221277873,
+     "wins_losses_ties": [
+      16,
+      12,
+      48
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.184562045789443,
+     "ci95": [
+      -6.228837308275638,
+      1.5489559833210726
+     ],
+     "ci90": [
+      -5.529056868074179,
+      0.9520435236962025
+     ],
+     "loss_bound": 5.529056868074179,
+     "sd_diff": 17.577703028549394,
+     "mde80": 5.645642296074836,
+     "p": 0.2903709629037096,
+     "wins_losses_ties": [
+      15,
+      12,
+      49
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -1.4084852454562586,
+     "ci95": [
+      -5.166594803069368,
+      2.053757952135119
+     ],
+     "ci90": [
+      -4.539547978374004,
+      1.4923981402311604
+     ],
+     "loss_bound": 4.539547978374004,
+     "sd_diff": 16.312192289288074,
+     "mde80": 5.239182991118639,
+     "p": 0.4664533546645335,
+     "wins_losses_ties": [
+      14,
+      11,
+      51
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.6106684830610725,
+     "ci95": [
+      -6.614871209368951,
+      0.9642228498515499
+     ],
+     "ci90": [
+      -5.934321352056814,
+      0.43943327554217726
+     ],
+     "loss_bound": 5.934321352056814,
+     "sd_diff": 17.06612078089545,
+     "mde80": 5.481331272581883,
+     "p": 0.1987801219878012,
+     "wins_losses_ties": [
+      14,
+      12,
+      50
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -3.179565298639727,
+     "ci95": [
+      -7.435484878683798,
+      0.6471394084340453
+     ],
+     "ci90": [
+      -6.688793523013529,
+      0.08017722577553377
+     ],
+     "loss_bound": 6.688793523013529,
+     "sd_diff": 18.001612221762922,
+     "mde80": 5.78179431019262,
+     "p": 0.1361863813618638,
+     "wins_losses_ties": [
+      12,
+      12,
+      52
+     ]
+    },
+    {
+     "n": 76,
+     "diff": -2.6458579466052297,
+     "ci95": [
+      -6.8118970089337765,
+      1.1857259585543496
+     ],
+     "ci90": [
+      -6.068724677846957,
+      0.6021756973959855
+     ],
+     "loss_bound": 6.068724677846957,
+     "sd_diff": 17.7030142767484,
+     "mde80": 5.685890016829772,
+     "p": 0.2044795520447955,
+     "wins_losses_ties": [
+      13,
+      11,
+      52
+     ]
+    }
+   ]
+  },
+  "embedding_desc_B_minus_A": [
+   {
+    "n": 76,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ],
+    "loss_bound": 0.0,
+    "sd_diff": 0.0,
+    "mde80": 0.0,
+    "p": 1.0,
+    "wins_losses_ties": [
+     0,
+     0,
+     76
+    ]
+   },
+   {
+    "n": 76,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ],
+    "loss_bound": 0.0,
+    "sd_diff": 0.0,
+    "mde80": 0.0,
+    "p": 1.0,
+    "wins_losses_ties": [
+     0,
+     0,
+     76
+    ]
+   },
+   {
+    "n": 76,
+    "diff": 0.7963950579640865,
+    "ci95": [
+     0.0,
+     2.3891851738922596
+    ],
+    "ci90": [
+     0.0,
+     2.3891851738922596
+    ],
+    "loss_bound": 0.0,
+    "sd_diff": 6.9428111536013395,
+    "mde80": 2.2299061622994416,
+    "p": 1.0,
+    "wins_losses_ties": [
+     1,
+     0,
+     75
+    ]
+   },
+   {
+    "n": 76,
+    "diff": -1.3157894736842106,
+    "ci95": [
+     -3.9473684210526314,
+     0.0
+    ],
+    "ci90": [
+     -3.9473684210526314,
+     0.0
+    ],
+    "loss_bound": 3.9473684210526314,
+    "sd_diff": 11.470786693528092,
+    "mde80": 3.68421052631579,
+    "p": 1.0,
+    "wins_losses_ties": [
+     0,
+     1,
+     75
+    ]
+   },
+   {
+    "n": 76,
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ],
+    "loss_bound": 0.0,
+    "sd_diff": 0.0,
+    "mde80": 0.0,
+    "p": 1.0,
+    "wins_losses_ties": [
+     0,
+     0,
+     76
+    ]
+   },
+   {
+    "n": 76,
+    "diff": 0.5228217008571125,
+    "ci95": [
+     -1.5997403948869116,
+     3.55778695925544
+    ],
+    "ci90": [
+     -1.57213069642148,
+     3.154400648225534
+    ],
+    "loss_bound": 1.57213069642148,
+    "sd_diff": 12.540996583288996,
+    "mde80": 4.027942708472833,
+    "p": 1.0,
+    "wins_losses_ties": [
+     1,
+     2,
+     73
+    ]
+   },
+   {
+    "n": 76,
+    "diff": 0.6602072504256921,
+    "ci95": [
+     -2.1898232467965677,
+     4.311716684732591
+    ],
+    "ci90": [
+     -1.846210562010279,
+     3.650896029069734
+    ],
+    "loss_bound": 1.846210562010279,
+    "sd_diff": 14.84189446698818,
+    "mde80": 4.766949755642932,
+    "p": 0.7309269073092691,
+    "wins_losses_ties": [
+     2,
+     5,
+     69
+    ]
+   },
+   {
+    "n": 76,
+    "diff": 1.192622208373772,
+    "ci95": [
+     -2.8758777365265034,
+     5.977004547266713
+    ],
+    "ci90": [
+     -2.346037941711297,
+     5.144786189864566
+    ],
+    "loss_bound": 2.346037941711297,
+    "sd_diff": 20.141793650387978,
+    "mde80": 6.46918212048245,
+    "p": 0.6352364763523648,
+    "wins_losses_ties": [
+     3,
+     6,
+     67
+    ]
+   },
+   {
+    "n": 76,
+    "diff": 1.192622208373772,
+    "ci95": [
+     -2.8758777365265034,
+     5.977004547266713
+    ],
+    "ci90": [
+     -2.346037941711297,
+     5.144786189864566
+    ],
+    "loss_bound": 2.346037941711297,
+    "sd_diff": 20.141793650387978,
+    "mde80": 6.46918212048245,
+    "p": 0.6352364763523648,
+    "wins_losses_ties": [
+     3,
+     6,
+     67
+    ]
+   },
+   {
+    "n": 76,
+    "diff": 0.12096858621830289,
+    "ci95": [
+     -3.7242302848973075,
+     4.6091293036911685
+    ],
+    "ci90": [
+     -3.177628076756331,
+     3.8202072849111004
+    ],
+    "loss_bound": 3.177628076756331,
+    "sd_diff": 18.93076885472784,
+    "mde80": 6.080222721357906,
+    "p": 0.9683031696830317,
+    "wins_losses_ties": [
+     2,
+     7,
+     67
+    ]
+   },
+   {
+    "n": 76,
+    "diff": -0.9945400398038504,
+    "ci95": [
+     -4.3089356933545915,
+     2.7994332645951356
+    ],
+    "ci90": [
+     -3.8092880986698385,
+     2.0862017660544665
+    ],
+    "loss_bound": 3.8092880986698385,
+    "sd_diff": 15.853957548130914,
+    "mde80": 5.092006227920059,
+    "p": 0.6093390660933906,
+    "wins_losses_ties": [
+     2,
+     8,
+     66
+    ]
+   },
+   {
+    "n": 76,
+    "diff": -0.0697800961929133,
+    "ci95": [
+     -3.4260089960390534,
+     3.825006620629653
+    ],
+    "ci90": [
+     -2.963534293515414,
+     3.119574610286251
+    ],
+    "loss_bound": 2.963534293515414,
+    "sd_diff": 16.380116849386,
+    "mde80": 5.260999139042419,
+    "p": 0.9668033196680332,
+    "wins_losses_ties": [
+     2,
+     7,
+     67
+    ]
+   },
+   {
+    "n": 76,
+    "diff": -3.1566277198668953,
+    "ci95": [
+     -8.5901451540117,
+     2.0874136727993626
+    ],
+    "ci90": [
+     -7.65449132131183,
+     1.2431615669349532
+    ],
+    "loss_bound": 7.65449132131183,
+    "sd_diff": 23.811129098038368,
+    "mde80": 7.647706718838423,
+    "p": 0.24737526247375263,
+    "wins_losses_ties": [
+     2,
+     11,
+     63
+    ]
+   },
+   {
+    "n": 76,
+    "diff": -5.285888641273334,
+    "ci95": [
+     -10.14009447450079,
+     -1.1045954584822315
+    ],
+    "ci90": [
+     -9.321558942664083,
+     -1.693055182488216
+    ],
+    "loss_bound": 9.321558942664083,
+    "sd_diff": 20.295272619438112,
+    "mde80": 6.518476806928117,
+    "p": 0.0184981501849815,
+    "wins_losses_ties": [
+     1,
+     13,
+     62
+    ]
+   },
+   {
+    "n": 76,
+    "diff": -4.780087297686669,
+    "ci95": [
+     -9.546293482431958,
+     -0.7920770008674501
+    ],
+    "ci90": [
+     -8.71204702193145,
+     -1.3521385204520395
+    ],
+    "loss_bound": 8.71204702193145,
+    "sd_diff": 19.68608250049743,
+    "mde80": 6.322815889443257,
+    "p": 0.0313968603139686,
+    "wins_losses_ties": [
+     3,
+     11,
+     62
+    ]
+   },
+   {
+    "n": 76,
+    "diff": -2.7061592454839487,
+    "ci95": [
+     -7.714853013466558,
+     2.1296141258799812
+    ],
+    "ci90": [
+     -6.884187934129938,
+     1.332221496218809
+    ],
+    "loss_bound": 6.884187934129938,
+    "sd_diff": 21.496702871681393,
+    "mde80": 6.904354611145878,
+    "p": 0.274972502749725,
+    "wins_losses_ties": [
+     3,
+     10,
+     63
+    ]
+   },
+   {
+    "n": 76,
+    "diff": -1.4700984109219655,
+    "ci95": [
+     -7.218416817302208,
+     4.296367701320537
+    ],
+    "ci90": [
+     -6.234150666923566,
+     3.381756377314854
+    ],
+    "loss_bound": 6.234150666923566,
+    "sd_diff": 25.884325790611175,
+    "mde80": 8.313580235796879,
+    "p": 0.6385361463853615,
+    "wins_losses_ties": [
+     5,
+     12,
+     59
+    ]
+   },
+   {
+    "n": 76,
+    "diff": -0.19499035503843656,
+    "ci95": [
+     -4.8706926497617244,
+     4.909275199311274
+    ],
+    "ci90": [
+     -4.037165047422993,
+     4.022093160780187
+    ],
+    "loss_bound": 4.037165047422993,
+    "sd_diff": 21.42928391371557,
+    "mde80": 6.882700853539952,
+    "p": 0.9427057294270573,
+    "wins_losses_ties": [
+     5,
+     12,
+     59
+    ]
+   },
+   {
+    "n": 76,
+    "diff": 0.3125531351834223,
+    "ci95": [
+     -5.099964287424158,
+     6.396957238395468
+    ],
+    "ci90": [
+     -4.230742090723786,
+     5.347483932450972
+    ],
+    "loss_bound": 4.230742090723786,
+    "sd_diff": 25.033609350650146,
+    "mde80": 8.040345404851704,
+    "p": 0.9132086791320868,
+    "wins_losses_ties": [
+     6,
+     13,
+     57
+    ]
+   },
+   {
+    "n": 76,
+    "diff": 0.7969313803686243,
+    "ci95": [
+     -5.745958862732778,
+     7.65601701397055
+    ],
+    "ci90": [
+     -4.638236962308104,
+     6.534758380031916
+    ],
+    "loss_bound": 4.638236962308104,
+    "sd_diff": 29.63538160421409,
+    "mde80": 9.518351946970888,
+    "p": 0.8154184581541846,
+    "wins_losses_ties": [
+     8,
+     13,
+     55
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1439 @@
+{
+ "command": "robustness.py",
+ "subset": "theoremqa_theorems",
+ "n_queries": 76,
+ "family_size": 25,
+ "contrasts": [
+  {
+   "family": "L",
+   "contrast": "A \u2212 B",
+   "what": "released vs Qwen3.5-4B descriptions, A's structure",
+   "runs": [
+    "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A",
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -1.7124047601273389,
+     "ci95": [
+      -6.618317841649277,
+      2.912226703854398
+     ],
+     "ci90": [
+      -5.787914375680472,
+      2.223938956085171
+     ],
+     "loss_bound": 5.787914375680472,
+     "sd_diff": 21.60059757195623,
+     "mde80": 6.937723721618217,
+     "p": 0.5131486851314868,
+     "wins_losses_ties": [
+      15,
+      15,
+      46
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -1.4567669172932332,
+     "ci95": [
+      -9.42982456140351,
+      6.578947368421052
+     ],
+     "ci90": [
+      -8.098370927318296,
+      5.231829573934836
+     ],
+     "loss_bound": 8.098370927318296,
+     "sd_diff": 35.37649712608588,
+     "mde80": 11.362295069931134,
+     "p": 0.7328267173282672,
+     "wins_losses_ties": [
+      9,
+      11,
+      56
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "A2 \u2212 B",
+   "what": "released descriptions, run seed 1",
+   "runs": [
+    "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A2",
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -0.7890783752155541,
+     "ci95": [
+      -4.732367231473241,
+      3.0471235552245695
+     ],
+     "ci90": [
+      -4.062367420081045,
+      2.490649336990356
+     ],
+     "loss_bound": 4.062367420081045,
+     "sd_diff": 17.626010723000334,
+     "mde80": 5.661157859318516,
+     "p": 0.6930306969303069,
+     "wins_losses_ties": [
+      17,
+      14,
+      45
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -4.197994987468672,
+     "ci95": [
+      -11.983082706766918,
+      3.555764411027569
+     ],
+     "ci90": [
+      -10.667293233082704,
+      2.2713032581453634
+     ],
+     "loss_bound": 10.667293233082704,
+     "sd_diff": 35.11425777624402,
+     "mde80": 11.27806850387994,
+     "p": 0.30246975302469753,
+     "wins_losses_ties": [
+      8,
+      12,
+      56
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "D \u2212 B",
+   "what": "released descriptions, calibrated beam",
+   "runs": [
+    "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_D",
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -2.6458579466052297,
+     "ci95": [
+      -6.8118970089337765,
+      1.1857259585543496
+     ],
+     "ci90": [
+      -6.068724677846957,
+      0.6021756973959855
+     ],
+     "loss_bound": 6.068724677846957,
+     "sd_diff": 17.7030142767484,
+     "mde80": 5.685890016829772,
+     "p": 0.2044795520447955,
+     "wins_losses_ties": [
+      13,
+      11,
+      52
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -1.456766917293233,
+     "ci95": [
+      -8.72611215538847,
+      5.999373433583959
+     ],
+     "ci90": [
+      -7.675438596491227,
+      4.793233082706766
+     ],
+     "loss_bound": 7.675438596491227,
+     "sd_diff": 32.82411422777298,
+     "mde80": 10.542515555901959,
+     "p": 0.7205279472052795,
+     "wins_losses_ties": [
+      8,
+      11,
+      57
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "E \u2212 B",
+   "what": "k-means bottom groups",
+   "runs": [
+    "results/part3/theoremqa_theorems_td-kmleaves_n76_Qwen_Qwen3.5-4B_E",
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": 0.18925372572684152,
+     "ci95": [
+      -3.854056570336553,
+      3.9312218010984674
+     ],
+     "ci90": [
+      -3.1660974968024984,
+      3.4090737369689297
+     ],
+     "loss_bound": 3.1660974968024984,
+     "sd_diff": 17.506480272471045,
+     "mde80": 5.622766826879238,
+     "p": 0.9282071792820717,
+     "wins_losses_ties": [
+      14,
+      11,
+      51
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -2.443609022556391,
+     "ci95": [
+      -10.839990601503759,
+      5.702145989974932
+     ],
+     "ci90": [
+      -9.429824561403509,
+      4.385964912280702
+     ],
+     "loss_bound": 9.429824561403509,
+     "sd_diff": 37.19821614114343,
+     "mde80": 11.947398476574675,
+     "p": 0.5731426857314269,
+     "wins_losses_ties": [
+      10,
+      11,
+      55
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "F \u2212 B",
+   "what": "k-means top, regular depth-5 shape",
+   "runs": [
+    "results/part3/theoremqa_theorems_kmupper-tdleaves_n76_Qwen_Qwen3.5-4B_F",
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -5.199222278239362,
+     "ci95": [
+      -10.677396174023196,
+      -0.3975471337893117
+     ],
+     "ci90": [
+      -9.64992205346223,
+      -1.0194430493739777
+     ],
+     "loss_bound": 9.64992205346223,
+     "sd_diff": 23.12843278977083,
+     "mde80": 7.428436934437734,
+     "p": 0.05039496050394961,
+     "wins_losses_ties": [
+      12,
+      19,
+      45
+     ],
+     "p_holm": 0.8063193680631937,
+     "label": "suggestive"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -14.035087719298243,
+     "ci95": [
+      -23.464912280701753,
+      -4.605263157894736
+     ],
+     "ci90": [
+      -21.929824561403507,
+      -6.030701754385965
+     ],
+     "loss_bound": 21.929824561403507,
+     "sd_diff": 42.670367164088574,
+     "mde80": 13.70495503646598,
+     "p": 0.004299570042995701,
+     "wins_losses_ties": [
+      5,
+      22,
+      49
+     ],
+     "p_holm": 0.07739226077392261,
+     "label": "suggestive"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "C5 \u2212 B",
+   "what": "k-means everywhere, regular depth 5",
+   "runs": [
+    "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5",
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -11.499178584826053,
+     "ci95": [
+      -18.59688061327117,
+      -4.9546437034897055
+     ],
+     "ci90": [
+      -17.308597774512602,
+      -5.999437250104505
+     ],
+     "loss_bound": 17.308597774512602,
+     "sd_diff": 30.802177576688923,
+     "mde80": 9.89310584299443,
+     "p": 0.001999800019998,
+     "wins_losses_ties": [
+      11,
+      26,
+      39
+     ],
+     "p_holm": 0.045995400459954004,
+     "label": "established"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -18.280075187969924,
+     "ci95": [
+      -29.794016290726816,
+      -6.656876566416044
+     ],
+     "ci90": [
+      -28.055294486215534,
+      -8.411654135338347
+     ],
+     "loss_bound": 28.055294486215534,
+     "sd_diff": 52.653943735544026,
+     "mde80": 16.911500400576738,
+     "p": 0.0035996400359964,
+     "wins_losses_ties": [
+      10,
+      31,
+      35
+     ],
+     "p_holm": 0.0683931606839316,
+     "label": "suggestive"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "C \u2212 B",
+   "what": "k-means everywhere, regular depth 4",
+   "runs": [
+    "results/part3/theoremqa_theorems_kmeans_n76_Qwen_Qwen3.5-4B_C",
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -12.853784554839455,
+     "ci95": [
+      -21.142915697541667,
+      -4.883279526968033
+     ],
+     "ci90": [
+      -19.75141929154679,
+      -6.064172214915258
+     ],
+     "loss_bound": 19.75141929154679,
+     "sd_diff": 35.818979019354494,
+     "mde80": 11.504412301507251,
+     "p": 0.0013998600139986002,
+     "wins_losses_ties": [
+      13,
+      26,
+      37
+     ],
+     "p_holm": 0.033596640335966405,
+     "label": "established"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -22.07080200501253,
+     "ci95": [
+      -33.114035087719294,
+      -11.026785714285726
+     ],
+     "ci90": [
+      -31.359649122807014,
+      -12.609649122807019
+     ],
+     "loss_bound": 31.359649122807014,
+     "sd_diff": 49.654680861161495,
+     "mde80": 15.948191069820659,
+     "p": 9.999000099990002e-05,
+     "wins_losses_ties": [
+      9,
+      32,
+      35
+     ],
+     "p_holm": 0.0024997500249975004,
+     "label": "established"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "G-cen \u2212 B",
+   "what": "k-means placement on centroids, A's shape",
+   "runs": [
+    "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen",
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": 0.5768283230911193,
+     "ci95": [
+      -4.37395268527963,
+      5.679393915365357
+     ],
+     "ci90": [
+      -3.4965655945150234,
+      4.870031684897039
+     ],
+     "loss_bound": 3.4965655945150234,
+     "sd_diff": 22.181283982751992,
+     "mde80": 7.124229760332138,
+     "p": 0.8267173282671733,
+     "wins_losses_ties": [
+      16,
+      13,
+      47
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -3.9473684210526314,
+     "ci95": [
+      -13.377192982456139,
+      5.0438596491228065
+     ],
+     "ci90": [
+      -11.62280701754386,
+      3.5087719298245617
+     ],
+     "loss_bound": 11.62280701754386,
+     "sd_diff": 39.70898033075619,
+     "mde80": 12.753810809364985,
+     "p": 0.42675732426757323,
+     "wins_losses_ties": [
+      9,
+      11,
+      56
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "G-cen2 \u2212 B",
+   "what": "G-cen, run seed 1",
+   "runs": [
+    "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen2",
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -1.4674280688500463,
+     "ci95": [
+      -5.526108726168172,
+      2.3860197735149433
+     ],
+     "ci90": [
+      -4.852844782820066,
+      1.7546697069169042
+     ],
+     "loss_bound": 4.852844782820066,
+     "sd_diff": 17.813335350183646,
+     "mde80": 5.721323162862721,
+     "p": 0.47735226477352266,
+     "wins_losses_ties": [
+      13,
+      14,
+      49
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -4.338972431077695,
+     "ci95": [
+      -14.144736842105264,
+      5.2631578947368425
+     ],
+     "ci90": [
+      -12.500783208020051,
+      3.7750626566416043
+     ],
+     "loss_bound": 12.500783208020051,
+     "sd_diff": 43.569348526709575,
+     "mde80": 13.993691693124298,
+     "p": 0.39066093390660933,
+     "wins_losses_ties": [
+      9,
+      13,
+      54
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "G-desc \u2212 B",
+   "what": "k-means placement on description embeddings, A's shape",
+   "runs": [
+    "results/part3/theoremqa_theorems_g-desc_n76_Qwen_Qwen3.5-4B_Gdesc",
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -11.598833748818263,
+     "ci95": [
+      -20.08909983561852,
+      -3.8756734486946693
+     ],
+     "ci90": [
+      -18.755379693204617,
+      -4.96214045261357
+     ],
+     "loss_bound": 18.755379693204617,
+     "sd_diff": 36.73919763131305,
+     "mde80": 11.7999699809646,
+     "p": 0.0059994000599940004,
+     "wins_losses_ties": [
+      15,
+      23,
+      38
+     ],
+     "p_holm": 0.107989201079892,
+     "label": "suggestive"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -20.394736842105264,
+     "ci95": [
+      -31.14035087719298,
+      -9.758771929824562
+     ],
+     "ci90": [
+      -29.605263157894736,
+      -11.622807017543858
+     ],
+     "loss_bound": 29.605263157894736,
+     "sd_diff": 48.63687704784161,
+     "mde80": 15.621290777544006,
+     "p": 0.0006999300069993001,
+     "wins_losses_ties": [
+      6,
+      28,
+      42
+     ],
+     "p_holm": 0.014698530146985302,
+     "label": "established"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "H \u2212 B",
+   "what": "k-means everywhere, A's shape and sizes",
+   "runs": [
+    "results/part3/theoremqa_theorems_h_n76_Qwen_Qwen3.5-4B_H",
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -3.503362279626703,
+     "ci95": [
+      -11.17799929162606,
+      3.7133017601232226
+     ],
+     "ci90": [
+      -9.927081802867079,
+      2.59990585097179
+     ],
+     "loss_bound": 9.927081802867079,
+     "sd_diff": 33.80767759640242,
+     "mde80": 10.858418432733213,
+     "p": 0.36646335366463356,
+     "wins_losses_ties": [
+      19,
+      20,
+      37
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -5.122180451127818,
+     "ci95": [
+      -16.337719298245613,
+      6.030701754385966
+     ],
+     "ci90": [
+      -14.678101503759397,
+      4.307644110275691
+     ],
+     "loss_bound": 14.678101503759397,
+     "sd_diff": 50.56372304642952,
+     "mde80": 16.240159081894248,
+     "p": 0.38986101389861016,
+     "wins_losses_ties": [
+      15,
+      21,
+      40
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "R \u2212 B",
+   "what": "random placement, A's shape",
+   "runs": [
+    "results/part3/theoremqa_theorems_r_n76_Qwen_Qwen3.5-4B_R",
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -13.777589648933477,
+     "ci95": [
+      -22.476377770541195,
+      -5.2962335976082295
+     ],
+     "ci90": [
+      -21.164867974475595,
+      -6.688332139321535
+     ],
+     "loss_bound": 21.164867974475595,
+     "sd_diff": 38.71401372391054,
+     "mde80": 12.434245417364309,
+     "p": 0.0021997800219978004,
+     "wins_losses_ties": [
+      15,
+      25,
+      36
+     ],
+     "p_holm": 0.04839516048395161,
+     "label": "established"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -27.036340852130323,
+     "ci95": [
+      -39.69298245614035,
+      -13.815006265664172
+     ],
+     "ci90": [
+      -37.82973057644111,
+      -16.11842105263158
+     ],
+     "loss_bound": 37.82973057644111,
+     "sd_diff": 57.637021920797366,
+     "mde80": 18.511975554902733,
+     "p": 0.00019998000199980003,
+     "wins_losses_ties": [
+      9,
+      35,
+      32
+     ],
+     "p_holm": 0.0047995200479952005,
+     "label": "established"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "A2 \u2212 A",
+   "what": "run seed 1 vs 0 on A (noise)",
+   "runs": [
+    "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A2",
+    "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": 0.9233263849117852,
+     "ci95": [
+      -2.702206432824181,
+      5.017376671243569
+     ],
+     "ci90": [
+      -2.162830828981985,
+      4.291599251394213
+     ],
+     "loss_bound": 2.162830828981985,
+     "sd_diff": 17.335353398314076,
+     "mde80": 5.567803950491664,
+     "p": 0.6602339766023397,
+     "wins_losses_ties": [
+      14,
+      12,
+      50
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -2.741228070175438,
+     "ci95": [
+      -8.771929824561402,
+      3.0729166666666274
+     ],
+     "ci90": [
+      -7.785087719298245,
+      2.192982456140351
+     ],
+     "loss_bound": 7.785087719298245,
+     "sd_diff": 26.81860043765703,
+     "mde80": 8.613652461101037,
+     "p": 0.40045995400459955,
+     "wins_losses_ties": [
+      5,
+      7,
+      64
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "G-cen2 \u2212 G-cen",
+   "what": "run seed 1 vs 0 on G-cen (noise)",
+   "runs": [
+    "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen2",
+    "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -2.0442563919411647,
+     "ci95": [
+      -6.255780889023694,
+      1.8330447497860127
+     ],
+     "ci90": [
+      -5.5184204425594165,
+      1.2346758653366763
+     ],
+     "loss_bound": 5.5184204425594165,
+     "sd_diff": 17.80035422142411,
+     "mde80": 5.717153857609549,
+     "p": 0.33586641335866413,
+     "wins_losses_ties": [
+      10,
+      16,
+      50
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -0.391604010025063,
+     "ci95": [
+      -7.957393483709274,
+      7.268562030075181
+     ],
+     "ci90": [
+      -6.704260651629073,
+      6.015037593984961
+     ],
+     "loss_bound": 6.704260651629073,
+     "sd_diff": 33.369248314917094,
+     "mde80": 10.717602827225996,
+     "p": 0.9316068393160684,
+     "wins_losses_ties": [
+      8,
+      9,
+      59
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "C \u2212 A",
+   "what": "k-means tree vs released tree (round 2)",
+   "runs": [
+    "results/part3/theoremqa_theorems_kmeans_n76_Qwen_Qwen3.5-4B_C",
+    "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -11.141379794712117,
+     "ci95": [
+      -19.01881119574907,
+      -3.858965442740384
+     ],
+     "ci90": [
+      -17.6668542712738,
+      -4.923683063634129
+     ],
+     "loss_bound": 17.6668542712738,
+     "sd_diff": 33.74543742004768,
+     "mde80": 10.838428006704696,
+     "p": 0.0035996400359964,
+     "wins_losses_ties": [
+      16,
+      25,
+      35
+     ],
+     "p_holm": 0.071992800719928,
+     "label": "suggestive"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -20.614035087719298,
+     "ci95": [
+      -31.359649122807014,
+      -10.19736842105263
+     ],
+     "ci90": [
+      -29.605263157894736,
+      -11.622807017543858
+     ],
+     "loss_bound": 29.605263157894736,
+     "sd_diff": 47.384824969887774,
+     "mde80": 15.21915415271289,
+     "p": 0.00039996000399960006,
+     "wins_losses_ties": [
+      10,
+      31,
+      35
+     ],
+     "p_holm": 0.008799120087991202,
+     "label": "established"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "D \u2212 A",
+   "what": "calibrated vs raw beam (round 2)",
+   "runs": [
+    "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_D",
+    "results/part3/theoremqa_theorems_top-down_n76_Qwen_Qwen3.5-4B_A"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -0.9334531864778908,
+     "ci95": [
+      -3.6121417433523946,
+      1.732307955573257
+     ],
+     "ci90": [
+      -3.1512996693199256,
+      1.2967848107954467
+     ],
+     "loss_bound": 3.1512996693199256,
+     "sd_diff": 12.049777217737898,
+     "mde80": 3.8701718767377615,
+     "p": 0.5085491450854914,
+     "wins_losses_ties": [
+      10,
+      11,
+      55
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": 1.8698493046318425e-16,
+     "ci95": [
+      -5.2631578947368425,
+      5.049342105263079
+     ],
+     "ci90": [
+      -4.385964912280701,
+      4.166666666666668
+     ],
+     "loss_bound": 4.385964912280701,
+     "sd_diff": 22.93307493394477,
+     "mde80": 7.365691502231333,
+     "p": 1.0,
+     "wins_losses_ties": [
+      5,
+      4,
+      67
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "upper levels, main effect",
+   "what": "k-means \u2212 A upper levels: (F + C5 \u2212 B \u2212 E) / 2",
+   "runs": [
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B",
+    "results/part3/theoremqa_theorems_td-kmleaves_n76_Qwen_Qwen3.5-4B_E",
+    "results/part3/theoremqa_theorems_kmupper-tdleaves_n76_Qwen_Qwen3.5-4B_F",
+    "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -8.443827294396126,
+     "ci95": [
+      -14.047731860675189,
+      -3.3157788856539323
+     ],
+     "ci90": [
+      -13.033741312825962,
+      -4.052411209795987
+     ],
+     "loss_bound": 13.033741312825962,
+     "sd_diff": 23.88591778467241,
+     "mde80": 7.671727500839532,
+     "p": 0.0021997800219978004,
+     "wins_losses_ties": [
+      12,
+      32,
+      32
+     ],
+     "p_holm": 0.04839516048395161,
+     "label": "established"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -14.935776942355892,
+     "ci95": [
+      -22.68190006265664,
+      -7.173598057644118
+     ],
+     "ci90": [
+      -21.240601503759397,
+      -8.466478696741854
+     ],
+     "loss_bound": 21.240601503759397,
+     "sd_diff": 34.55474498390997,
+     "mde80": 11.098363050871345,
+     "p": 0.00019998000199980003,
+     "wins_losses_ties": [
+      8,
+      38,
+      30
+     ],
+     "p_holm": 0.0047995200479952005,
+     "label": "established"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "leaf groups, main effect",
+   "what": "k-means \u2212 A leaf groups: (E + C5 \u2212 B \u2212 F) / 2",
+   "runs": [
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B",
+    "results/part3/theoremqa_theorems_td-kmleaves_n76_Qwen_Qwen3.5-4B_E",
+    "results/part3/theoremqa_theorems_kmupper-tdleaves_n76_Qwen_Qwen3.5-4B_F",
+    "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -3.0553512904299254,
+     "ci95": [
+      -6.863782290886261,
+      0.4581920157776511
+     ],
+     "ci90": [
+      -6.233839257508253,
+      -0.0625777207310724
+     ],
+     "loss_bound": 6.233839257508253,
+     "sd_diff": 16.489620037463865,
+     "mde80": 5.296169594998089,
+     "p": 0.11028897110288971,
+     "wins_losses_ties": [
+      17,
+      22,
+      37
+     ],
+     "p_holm": 1.0,
+     "label": "suggestive"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -3.3442982456140355,
+     "ci95": [
+      -10.142543859649122,
+      3.5635964912280693
+     ],
+     "ci90": [
+      -9.210526315789474,
+      2.5219298245614024
+     ],
+     "loss_bound": 9.210526315789474,
+     "sd_diff": 30.874744989515964,
+     "mde80": 9.916413191770754,
+     "p": 0.36036396360363965,
+     "wins_losses_ties": [
+      16,
+      23,
+      37
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "interaction",
+   "what": "upper \u00d7 leaf groups: C5 \u2212 F \u2212 E + B",
+   "runs": [
+    "results/part3/theoremqa_theorems_top-down-redesc_n76_Qwen_Qwen3.5-4B_B",
+    "results/part3/theoremqa_theorems_td-kmleaves_n76_Qwen_Qwen3.5-4B_E",
+    "results/part3/theoremqa_theorems_kmupper-tdleaves_n76_Qwen_Qwen3.5-4B_F",
+    "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -6.489210032313531,
+     "ci95": [
+      -13.922398448619978,
+      0.27374828783919347
+     ],
+     "ci90": [
+      -12.586570356306757,
+      -0.7033394500190088
+     ],
+     "loss_bound": 12.586570356306757,
+     "sd_diff": 31.364777569319052,
+     "mde80": 10.07380284925317,
+     "p": 0.072992700729927,
+     "wins_losses_ties": [
+      15,
+      24,
+      37
+     ],
+     "p_holm": 1.0,
+     "label": "suggestive"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -1.8013784461152884,
+     "ci95": [
+      -13.973605889724313,
+      10.416666666666666
+     ],
+     "ci90": [
+      -11.953320802005011,
+      8.348997493734336
+     ],
+     "loss_bound": 11.953320802005011,
+     "sd_diff": 54.35824082387915,
+     "mde80": 17.45888999473215,
+     "p": 0.7857214278572143,
+     "wins_losses_ties": [
+      17,
+      22,
+      37
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "C5 \u2212 C",
+   "what": "depth 5 vs 4 within the regular k-means shape",
+   "runs": [
+    "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5",
+    "results/part3/theoremqa_theorems_kmeans_n76_Qwen_Qwen3.5-4B_C"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": 1.354605970013404,
+     "ci95": [
+      -6.605422886772945,
+      9.460228319267674
+     ],
+     "ci90": [
+      -5.391395108093648,
+      8.053985148805479
+     ],
+     "loss_bound": 5.391395108093648,
+     "sd_diff": 35.862150854958436,
+     "mde80": 11.518278319193914,
+     "p": 0.7521247875212479,
+     "wins_losses_ties": [
+      17,
+      16,
+      43
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": 3.7907268170426063,
+     "ci95": [
+      -7.393483709273183,
+      14.645989974937343
+     ],
+     "ci90": [
+      -5.529448621553885,
+      12.954260651629072
+     ],
+     "loss_bound": 5.529448621553885,
+     "sd_diff": 50.258857714559404,
+     "mde80": 16.142241816514503,
+     "p": 0.5124487551244875,
+     "wins_losses_ties": [
+      19,
+      12,
+      45
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "G-cen \u2212 F",
+   "what": "shape: A's vs regular depth 5, k-means top",
+   "runs": [
+    "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen",
+    "results/part3/theoremqa_theorems_kmupper-tdleaves_n76_Qwen_Qwen3.5-4B_F"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": 5.77605060133048,
+     "ci95": [
+      -1.1080985206034935,
+      12.803231061871877
+     ],
+     "ci90": [
+      0.10356209732450562,
+      11.58993147418091
+     ],
+     "loss_bound": 0.0,
+     "sd_diff": 31.09408834992237,
+     "mde80": 9.986862336966935,
+     "p": 0.11178882111788821,
+     "wins_losses_ties": [
+      21,
+      12,
+      43
+     ],
+     "p_holm": 1.0,
+     "label": "suggestive"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": 10.087719298245613,
+     "ci95": [
+      1.2061403508771924,
+      19.18859649122807
+     ],
+     "ci90": [
+      2.5219298245614037,
+      17.76315789473684
+     ],
+     "loss_bound": 0.0,
+     "sd_diff": 40.21506511232207,
+     "mde80": 12.916356145554108,
+     "p": 0.031196880311968805,
+     "wins_losses_ties": [
+      18,
+      6,
+      52
+     ],
+     "p_holm": 0.46795320467953205,
+     "label": "suggestive"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "G-desc \u2212 G-cen",
+   "what": "clustering vectors: description embeddings vs centroids",
+   "runs": [
+    "results/part3/theoremqa_theorems_g-desc_n76_Qwen_Qwen3.5-4B_Gdesc",
+    "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -12.175662071909382,
+     "ci95": [
+      -20.868474995880717,
+      -4.100293506106593
+     ],
+     "ci90": [
+      -19.32179470615179,
+      -5.427949569208692
+     ],
+     "loss_bound": 19.32179470615179,
+     "sd_diff": 37.27666311123644,
+     "mde80": 11.972594233474007,
+     "p": 0.0046995300469953,
+     "wins_losses_ties": [
+      13,
+      24,
+      39
+     ],
+     "p_holm": 0.0892910708929107,
+     "label": "suggestive"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -16.44736842105263,
+     "ci95": [
+      -27.30263157894737,
+      -5.921052631578948
+     ],
+     "ci90": [
+      -25.54824561403509,
+      -7.565789473684211
+     ],
+     "loss_bound": 25.54824561403509,
+     "sd_diff": 47.82246652038734,
+     "mde80": 15.359716753185042,
+     "p": 0.0047995200479952005,
+     "wins_losses_ties": [
+      8,
+      23,
+      45
+     ],
+     "p_holm": 0.08159184081591841,
+     "label": "suggestive"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "H \u2212 G-cen",
+   "what": "k-means bottom groups under a k-means top, A's shape",
+   "runs": [
+    "results/part3/theoremqa_theorems_h_n76_Qwen_Qwen3.5-4B_H",
+    "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -4.080190602717823,
+     "ci95": [
+      -12.639216291044827,
+      4.101954014422626
+     ],
+     "ci90": [
+      -11.215947010973972,
+      2.7121591555294366
+     ],
+     "loss_bound": 11.215947010973972,
+     "sd_diff": 37.174371694908494,
+     "mde80": 11.939740068990258,
+     "p": 0.34156584341565843,
+     "wins_losses_ties": [
+      21,
+      22,
+      33
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -1.1748120300751876,
+     "ci95": [
+      -12.139724310776941,
+      9.649122807017545
+     ],
+     "ci90": [
+      -10.385338345864659,
+      7.8164160401002505
+     ],
+     "loss_bound": 10.385338345864659,
+     "sd_diff": 48.538151307141,
+     "mde80": 15.589581843987364,
+     "p": 0.8417158284171583,
+     "wins_losses_ties": [
+      17,
+      18,
+      41
+     ],
+     "p_holm": 1.0,
+     "label": "no difference, bounded"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "R \u2212 G-cen",
+   "what": "random vs k-means placement",
+   "runs": [
+    "results/part3/theoremqa_theorems_r_n76_Qwen_Qwen3.5-4B_R",
+    "results/part3/theoremqa_theorems_g-cen_n76_Qwen_Qwen3.5-4B_Gcen"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": -14.354417972024596,
+     "ci95": [
+      -22.918853961589804,
+      -6.218389059854106
+     ],
+     "ci90": [
+      -21.512605199277754,
+      -7.46282986624437
+     ],
+     "loss_bound": 21.512605199277754,
+     "sd_diff": 37.020965990944326,
+     "mde80": 11.89046891397344,
+     "p": 0.0006999300069993001,
+     "wins_losses_ties": [
+      13,
+      29,
+      34
+     ],
+     "p_holm": 0.0174982501749825,
+     "label": "established"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": -23.088972431077693,
+     "ci95": [
+      -36.246867167919795,
+      -9.49248120300752
+     ],
+     "ci90": [
+      -34.11732456140351,
+      -11.842105263157896
+     ],
+     "loss_bound": 34.11732456140351,
+     "sd_diff": 59.10074381428443,
+     "mde80": 18.98209672023017,
+     "p": 0.0006999300069993001,
+     "wins_losses_ties": [
+      9,
+      35,
+      32
+     ],
+     "p_holm": 0.014698530146985302,
+     "label": "established"
+    }
+   }
+  },
+  {
+   "family": "L",
+   "contrast": "H \u2212 C5",
+   "what": "all k-means: A's shape and sizes vs regular depth 5",
+   "runs": [
+    "results/part3/theoremqa_theorems_h_n76_Qwen_Qwen3.5-4B_H",
+    "results/part3/theoremqa_theorems_kmeans-d5_n76_Qwen_Qwen3.5-4B_C5"
+   ],
+   "by_metric": {
+    "nDCG@10": {
+     "n": 76,
+     "diff": 7.995816305199349,
+     "ci95": [
+      1.812001933126353,
+      14.223028669926535
+     ],
+     "ci90": [
+      2.846651983578782,
+      13.132438105249209
+     ],
+     "loss_bound": 0.0,
+     "sd_diff": 27.547667291358678,
+     "mde80": 8.847815631296768,
+     "p": 0.013998600139986002,
+     "wins_losses_ties": [
+      21,
+      13,
+      42
+     ],
+     "p_holm": 0.23797620237976203,
+     "label": "suggestive"
+    },
+    "Recall@100": {
+     "n": 76,
+     "diff": 13.157894736842106,
+     "ci95": [
+      3.3991228070175437,
+      22.916666666666668
+     ],
+     "ci90": [
+      4.934210526315791,
+      21.271929824561404
+     ],
+     "loss_bound": 0.0,
+     "sd_diff": 44.03834940507633,
+     "mde80": 14.144326346099323,
+     "p": 0.013998600139986002,
+     "wins_losses_ties": [
+      20,
+      9,
+      47
+     ],
+     "p_holm": 0.22397760223977603,
+     "label": "suggestive"
+    }
+   }
+  }
+ ]
+}
